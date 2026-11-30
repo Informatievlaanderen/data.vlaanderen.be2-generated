@@ -228,6 +228,7 @@ index.html check
 Directory check
 
 index.html check
+error: missing '/tmp/generated/doc/vocabularium/nutsvoorzieningen/erkendestandaard/pieter/index.html'
 
 #||#    + checking /home/circleci/project/config/dev/kindfiche.publication.json
 #||# 
