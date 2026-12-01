@@ -34,7 +34,61 @@
 
 #||# start translating json  
 
-#||# Number of calls: 0  
+#||# Number of calls: 35  
+
+An error occured while translating text, thrown by Azure Translator  
+
+error The server rejected the request because the client has exceeded request limits.  
+
+An error occured while translating text, thrown by Azure Translator  
+
+error The server rejected the request because the client has exceeded request limits.  
+
+An error occured while translating text, thrown by Azure Translator  
+
+error The server rejected the request because the client has exceeded request limits.  
+
+An error occured while translating text, thrown by Azure Translator  
+
+error The server rejected the request because the client has exceeded request limits.  
+
+An error occured while translating text, thrown by Azure Translator  
+
+error The server rejected the request because the client has exceeded request limits.  
+
+An error occured while translating text, thrown by Azure Translator  
+
+error The server rejected the request because the client has exceeded request limits.  
+
+An error occured while translating text, thrown by Azure Translator  
+
+error The server rejected the request because the client has exceeded request limits.  
+
+An error occured while translating text, thrown by Azure Translator  
+
+error The server rejected the request because the client has exceeded request limits.  
+
+#||# Retry translation  
+
+#||# Retry translation  
+
+#||# Retry translation  
+
+#||# Retry translation  
+
+#||# Retry translation  
+
+#||# Retry translation  
+
+An error occured while translating text, thrown by Azure Translator  
+
+error The server rejected the request because the client has exceeded request limits.  
+
+#||# Retry translation  
+
+#||# Retry translation  
+
+#||# Retry translation  
 
 #||# start writing file /tmp/workspace/report4/doc/applicatieprofiel/leermiddelen/erkendestandaard/2025-08-20/autotranslation/leermiddelen_en.json  
 

@@ -12,6 +12,206 @@
     }
   ],
   "paths": {
+    "/id/Agent/{id}": {
+      "get": {
+        "summary": "Iemand die of iets dat kan handelen of een effect kan teweeg brengen.",
+        "operationId": "AgentGET",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificator van een Agent object.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Agent object gevonden.",
+            "content": {
+              "application/ld+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Agent"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid data supplied.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "AgentGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid authorization.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "AgentGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "403": {
+            "description": "Authentication failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "AgentGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "AgentGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "412": {
+            "description": "Pre-condition failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "AgentGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected Server Error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "AgentGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "AgentGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "AgentGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "AgentGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          }
+        }
+      }
+    },
     "/id/Leeractiviteit/{id}": {
       "get": {
         "summary": "Elk proces dat leidt tot het verwerven van kennis,vaardigheden of verantwoordelijkheid en zelfstandigheid.",
@@ -3419,6 +3619,25 @@
           }
         }
       },
+      "Agent": {
+        "title": "Agent",
+        "type": "object",
+        "description": "Iemand die of iets dat kan handelen of een effect kan teweeg brengen.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Agent)",
+            "pattern": "^Agent$"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
       "Leeractiviteit": {
         "title": "Leeractiviteit",
         "type": "object",
@@ -3438,6 +3657,14 @@
             "description": "Kleinere activiteitseenheden, die bij combinatie deze activiteit vormen. Lijst van Leeractiviteit items.",
             "items": {
               "$ref": "#/components/schemas/Leeractiviteit"
+            },
+            "minItems": 1
+          },
+          "ingerichtDoor": {
+            "type": "array",
+            "description": "De organisatie, of een deel van een organisatie zoals een afdeling of faculteit, die de leeractiviteit heeft geleid. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
             },
             "minItems": 1
           },
@@ -3796,6 +4023,22 @@
           "publicatiedatum": {
             "$ref": "#/components/schemas/Leermiddel.publicatiedatum"
           },
+          "auteur": {
+            "type": "array",
+            "description": "De naam van de auteur van het Creatief Werk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "auteursrechtHouder": {
+            "type": "array",
+            "description": "De partij die het wettelijke auteursrecht op het CreatiefWerk bezit. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
           "taal": {
             "type": "array",
             "description": "De taal waarin het CreatiefWerk ontwikkeld werd. Lijst van Taal items.",
@@ -3815,6 +4058,22 @@
             },
             "minItems": 1
           },
+          "producent": {
+            "type": "array",
+            "description": "De Agent die het CreatiefWerk geproduceert heeft. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "uitgever": {
+            "type": "array",
+            "description": "De Agent die het CreatiefWerk uitgeeft. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
           "onderdeelVan": {
             "$ref": "#/components/schemas/Leermiddel"
           }
@@ -3825,7 +4084,8 @@
           "naam",
           "instructietaal",
           "niveau",
-          "vereisteTijd"
+          "vereisteTijd",
+          "producent"
         ]
       },
       "CreatiefWerk.auteursrechtJaar": {
@@ -3868,6 +4128,22 @@
           "publicatiedatum": {
             "$ref": "#/components/schemas/CreatiefWerk.publicatiedatum"
           },
+          "auteur": {
+            "type": "array",
+            "description": "De naam van de auteur van het Creatief Werk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "auteursrechtHouder": {
+            "type": "array",
+            "description": "De partij die het wettelijke auteursrecht op het CreatiefWerk bezit. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
           "taal": {
             "type": "array",
             "description": "De taal waarin het CreatiefWerk ontwikkeld werd. Lijst van Taal items.",
@@ -3886,11 +4162,28 @@
               "$ref": "#/components/schemas/Licentie"
             },
             "minItems": 1
+          },
+          "producent": {
+            "type": "array",
+            "description": "De Agent die het CreatiefWerk geproduceert heeft. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "uitgever": {
+            "type": "array",
+            "description": "De Agent die het CreatiefWerk uitgeeft. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
           }
         },
         "required": [
           "@type",
-          "vereisteTijd"
+          "vereisteTijd",
+          "producent"
         ]
       },
       "Doel.beschrijving": {
@@ -3926,6 +4219,14 @@
             "description": "Het (Opleiding)sniveau waartoe het Doel betrekking heeft. Dit verwijst bijvoorbeeld naar Leerlabel. Lijst van OpleidingsniveauType items.",
             "items": {
               "$ref": "#/components/schemas/OpleidingsniveauType"
+            },
+            "minItems": 1
+          },
+          "gedefinieerdDoor": {
+            "type": "array",
+            "description": "De entiteit die verantwoordelijk is voor het vaststellen van het Doel. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
             },
             "minItems": 1
           },
@@ -4017,6 +4318,7 @@
           "@type",
           "geldigheid",
           "identificator",
+          "gedefinieerdDoor",
           "type",
           "doelgroep"
         ]
@@ -4224,6 +4526,22 @@
           "publicatiedatum": {
             "$ref": "#/components/schemas/LeermiddelVerzameling.publicatiedatum"
           },
+          "auteur": {
+            "type": "array",
+            "description": "De naam van de auteur van het Creatief Werk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "auteursrechtHouder": {
+            "type": "array",
+            "description": "De partij die het wettelijke auteursrecht op het CreatiefWerk bezit. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
           "taal": {
             "type": "array",
             "description": "De taal waarin het CreatiefWerk ontwikkeld werd. Lijst van Taal items.",
@@ -4243,8 +4561,27 @@
             },
             "minItems": 1
           },
+          "producent": {
+            "type": "array",
+            "description": "De Agent die het CreatiefWerk geproduceert heeft. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "uitgever": {
+            "type": "array",
+            "description": "De Agent die het CreatiefWerk uitgeeft. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
           "onderdeelVan": {
             "$ref": "#/components/schemas/Leermiddel"
+          },
+          "gedefinieerdDoor": {
+            "$ref": "#/components/schemas/Agent"
           }
         },
         "required": [
@@ -4254,6 +4591,8 @@
           "instructietaal",
           "niveau",
           "vereisteTijd",
+          "producent",
+          "gedefinieerdDoor",
           "type"
         ]
       },
@@ -4354,6 +4693,22 @@
           "publicatiedatum": {
             "$ref": "#/components/schemas/Licentie.publicatiedatum"
           },
+          "auteur": {
+            "type": "array",
+            "description": "De naam van de auteur van het Creatief Werk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "auteursrechtHouder": {
+            "type": "array",
+            "description": "De partij die het wettelijke auteursrecht op het CreatiefWerk bezit. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
           "taal": {
             "type": "array",
             "description": "De taal waarin het CreatiefWerk ontwikkeld werd. Lijst van Taal items.",
@@ -4370,6 +4725,22 @@
             "description": "De licentie die rust op het gebruik van de Interactieve Resource. Lijst van Licentie items.",
             "items": {
               "$ref": "#/components/schemas/Licentie"
+            },
+            "minItems": 1
+          },
+          "producent": {
+            "type": "array",
+            "description": "De Agent die het CreatiefWerk geproduceert heeft. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "uitgever": {
+            "type": "array",
+            "description": "De Agent die het CreatiefWerk uitgeeft. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
             },
             "minItems": 1
           },
@@ -4508,6 +4879,7 @@
           "@type",
           "type",
           "vereisteTijd",
+          "producent",
           "beschrijving",
           "naam",
           "instructietaal",
@@ -4760,6 +5132,22 @@
           "publicatiedatum": {
             "$ref": "#/components/schemas/LeermiddelElement.publicatiedatum"
           },
+          "auteur": {
+            "type": "array",
+            "description": "De naam van de auteur van het Creatief Werk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "auteursrechtHouder": {
+            "type": "array",
+            "description": "De partij die het wettelijke auteursrecht op het CreatiefWerk bezit. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
           "taal": {
             "type": "array",
             "description": "De taal waarin het CreatiefWerk ontwikkeld werd. Lijst van Taal items.",
@@ -4778,6 +5166,22 @@
               "$ref": "#/components/schemas/Licentie"
             },
             "minItems": 1
+          },
+          "producent": {
+            "type": "array",
+            "description": "De Agent die het CreatiefWerk geproduceert heeft. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "uitgever": {
+            "type": "array",
+            "description": "De Agent die het CreatiefWerk uitgeeft. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -4786,7 +5190,8 @@
           "naam",
           "instructietaal",
           "niveau",
-          "vereisteTijd"
+          "vereisteTijd",
+          "producent"
         ]
       },
       "DoelCollectie.naam": {
@@ -4810,6 +5215,9 @@
           },
           "naam": {
             "$ref": "#/components/schemas/DoelCollectie.naam"
+          },
+          "gedefinieerdDoor": {
+            "$ref": "#/components/schemas/Agent"
           },
           "niveau": {
             "$ref": "#/components/schemas/OpleidingsniveauType"
@@ -4837,6 +5245,7 @@
         "required": [
           "@type",
           "naam",
+          "gedefinieerdDoor",
           "niveau",
           "type"
         ]
@@ -5143,6 +5552,9 @@
             "type": "string",
             "description": "Object type (klasse Identificator)",
             "pattern": "^Identificator$"
+          },
+          "toegekendDoor": {
+            "$ref": "#/components/schemas/Agent"
           }
         },
         "required": [
