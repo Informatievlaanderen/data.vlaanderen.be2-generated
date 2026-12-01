@@ -60,6 +60,14 @@ Directory check
 
 index.html check
 
+#||#    + checking /home/circleci/project/config/dev/consent.publication.json
+#||# 
+Directory check
+error: missing '/tmp/generated/doc/applicatieprofiel/consent/erkendestandaard/pieter'
+
+index.html check
+error: missing '/tmp/generated/doc/applicatieprofiel/consent/erkendestandaard/pieter/index.html'
+
 #||#    + checking /home/circleci/project/config/dev/contactvoorkeuren.publication.json
 #||# 
 Directory check
