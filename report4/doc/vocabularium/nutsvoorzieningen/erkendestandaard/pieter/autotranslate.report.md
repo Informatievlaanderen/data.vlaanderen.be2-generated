@@ -34,7 +34,7 @@
 
 #||# start translating json  
 
-#||# Number of calls: 0  
+#||# Number of calls: 36  
 
 #||# start writing file /tmp/workspace/report4/doc/vocabularium/nutsvoorzieningen/erkendestandaard/pieter/autotranslation/nutsvoorzieningen_en.json  
 
