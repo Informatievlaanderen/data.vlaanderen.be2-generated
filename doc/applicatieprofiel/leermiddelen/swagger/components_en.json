@@ -47,6 +47,22 @@
           "publicationDate": {
             "$ref": "#/components/schemas/CreativeWork.publicationDate"
           },
+          "author": {
+            "type": "array",
+            "description": "The name of the author of the Creative Work. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "copyrightHolder": {
+            "type": "array",
+            "description": "The party that holds the legal copyright to the CreatiefWerk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
           "language": {
             "type": "array",
             "description": "The language in which CreatiefWerk was developed. Lijst van Language items.",
@@ -65,11 +81,28 @@
               "$ref": "#/components/schemas/License"
             },
             "minItems": 1
+          },
+          "producer": {
+            "type": "array",
+            "description": "The Agent who produced the Creative Work. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "publisher": {
+            "type": "array",
+            "description": "The agent who publishes CreatiefWerk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
           }
         },
         "required": [
           "@type",
-          "requiredTime"
+          "requiredTime",
+          "producer"
         ]
       },
       "LearningMaterial.description": {
@@ -277,6 +310,22 @@
           "publicationDate": {
             "$ref": "#/components/schemas/LearningMaterial.publicationDate"
           },
+          "author": {
+            "type": "array",
+            "description": "The name of the author of the Creative Work. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "copyrightHolder": {
+            "type": "array",
+            "description": "The party that holds the legal copyright to the CreatiefWerk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
           "language": {
             "type": "array",
             "description": "The language in which CreatiefWerk was developed. Lijst van Language items.",
@@ -296,6 +345,22 @@
             },
             "minItems": 1
           },
+          "producer": {
+            "type": "array",
+            "description": "The Agent who produced the Creative Work. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "publisher": {
+            "type": "array",
+            "description": "The agent who publishes CreatiefWerk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
           "partOf": {
             "$ref": "#/components/schemas/LearningMaterial"
           }
@@ -306,7 +371,8 @@
           "name",
           "instructionalLanguage",
           "level",
-          "requiredTime"
+          "requiredTime",
+          "producer"
         ]
       },
       "Purpose.description": {
@@ -342,6 +408,14 @@
             "description": "The (Educational) level to which the Purpose relates. This refers, for example, to Leerlabel. Lijst van EducationLevelType items.",
             "items": {
               "$ref": "#/components/schemas/EducationLevelType"
+            },
+            "minItems": 1
+          },
+          "definedBy": {
+            "type": "array",
+            "description": "The entity responsible for determining the Purpose. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
             },
             "minItems": 1
           },
@@ -433,6 +507,7 @@
           "@type",
           "validity",
           "identifier",
+          "definedBy",
           "type",
           "targetAudience"
         ]
@@ -458,6 +533,9 @@
           },
           "name": {
             "$ref": "#/components/schemas/PurposeCollection.name"
+          },
+          "definedBy": {
+            "$ref": "#/components/schemas/Agent"
           },
           "level": {
             "$ref": "#/components/schemas/EducationLevelType"
@@ -485,6 +563,7 @@
         "required": [
           "@type",
           "name",
+          "definedBy",
           "level",
           "type"
         ]
@@ -508,6 +587,14 @@
             "description": "Smaller activity units, which together form this activity. Lijst van LearningActivity items.",
             "items": {
               "$ref": "#/components/schemas/LearningActivity"
+            },
+            "minItems": 1
+          },
+          "furnishedBy": {
+            "type": "array",
+            "description": "The organization, or a part of an organization such as a department or faculty, that led the learning activity. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
             },
             "minItems": 1
           },
@@ -564,6 +651,25 @@
               "$ref": "#/components/schemas/Purpose"
             },
             "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Agent": {
+        "title": "Agent",
+        "type": "object",
+        "description": "Someone who or something that can act or cause an effect.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Agent)",
+            "pattern": "^Agent$"
           }
         },
         "required": [
@@ -739,6 +845,22 @@
           "publicationDate": {
             "$ref": "#/components/schemas/License.publicationDate"
           },
+          "author": {
+            "type": "array",
+            "description": "The name of the author of the Creative Work. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "copyrightHolder": {
+            "type": "array",
+            "description": "The party that holds the legal copyright to the CreatiefWerk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
           "language": {
             "type": "array",
             "description": "The language in which CreatiefWerk was developed. Lijst van Language items.",
@@ -755,6 +877,22 @@
             "description": "The license that is based on the use of the Interactive Resource. Lijst van License items.",
             "items": {
               "$ref": "#/components/schemas/License"
+            },
+            "minItems": 1
+          },
+          "producer": {
+            "type": "array",
+            "description": "The Agent who produced the Creative Work. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "publisher": {
+            "type": "array",
+            "description": "The agent who publishes CreatiefWerk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
             },
             "minItems": 1
           },
@@ -893,6 +1031,7 @@
           "@type",
           "type",
           "requiredTime",
+          "producer",
           "description",
           "name",
           "instructionalLanguage",
@@ -1140,6 +1279,22 @@
           "publicationDate": {
             "$ref": "#/components/schemas/LearningResourceCollection.publicationDate"
           },
+          "author": {
+            "type": "array",
+            "description": "The name of the author of the Creative Work. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "copyrightHolder": {
+            "type": "array",
+            "description": "The party that holds the legal copyright to the CreatiefWerk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
           "language": {
             "type": "array",
             "description": "The language in which CreatiefWerk was developed. Lijst van Language items.",
@@ -1159,8 +1314,27 @@
             },
             "minItems": 1
           },
+          "producer": {
+            "type": "array",
+            "description": "The Agent who produced the Creative Work. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "publisher": {
+            "type": "array",
+            "description": "The agent who publishes CreatiefWerk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
           "partOf": {
             "$ref": "#/components/schemas/LearningMaterial"
+          },
+          "definedBy": {
+            "$ref": "#/components/schemas/Agent"
           }
         },
         "required": [
@@ -1170,6 +1344,8 @@
           "instructionalLanguage",
           "level",
           "requiredTime",
+          "producer",
+          "definedBy",
           "type"
         ]
       },
@@ -1381,6 +1557,22 @@
           "publicationDate": {
             "$ref": "#/components/schemas/LearningResourceElement.publicationDate"
           },
+          "author": {
+            "type": "array",
+            "description": "The name of the author of the Creative Work. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "copyrightHolder": {
+            "type": "array",
+            "description": "The party that holds the legal copyright to the CreatiefWerk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
           "language": {
             "type": "array",
             "description": "The language in which CreatiefWerk was developed. Lijst van Language items.",
@@ -1399,6 +1591,22 @@
               "$ref": "#/components/schemas/License"
             },
             "minItems": 1
+          },
+          "producer": {
+            "type": "array",
+            "description": "The Agent who produced the Creative Work. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
+          },
+          "publisher": {
+            "type": "array",
+            "description": "The agent who publishes CreatiefWerk. Lijst van Agent items.",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -1407,7 +1615,8 @@
           "name",
           "instructionalLanguage",
           "level",
-          "requiredTime"
+          "requiredTime",
+          "producer"
         ]
       },
       "Collection": {
@@ -1731,6 +1940,9 @@
             "type": "string",
             "description": "Object type (klasse Identifier)",
             "pattern": "^Identifier$"
+          },
+          "awardedBy": {
+            "$ref": "#/components/schemas/Agent"
           }
         },
         "required": [
