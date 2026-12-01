@@ -1,0 +1,47 @@
+{
+  "title": "DoelCollectie",
+  "type": "object",
+  "description": "Collectie van Doelen met dezelfde kenmerken.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse DoelCollectie)",
+      "pattern": "^DoelCollectie$"
+    },
+    "naam": {
+      "$ref": "#/components/schemas/DoelCollectie.naam"
+    },
+    "niveau": {
+      "$ref": "#/components/schemas/OpleidingsniveauType"
+    },
+    "type": {
+      "$ref": "#/components/schemas/DoelCollectieType"
+    },
+    "heeftLid": {
+      "type": "array",
+      "description": "Een DoelCollectie bestaat uit 0 tot oneindig aantal DoelCollecties. Lijst van DoelCollectie items.",
+      "items": {
+        "$ref": "#/components/schemas/DoelCollectie"
+      },
+      "minItems": 1
+    },
+    "isLidVan": {
+      "type": "array",
+      "description": "Een DoelCollectie is een onderdeel van een DoelCollectie. Lijst van DoelCollectie items.",
+      "items": {
+        "$ref": "#/components/schemas/DoelCollectie"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "naam",
+    "niveau",
+    "type"
+  ]
+}

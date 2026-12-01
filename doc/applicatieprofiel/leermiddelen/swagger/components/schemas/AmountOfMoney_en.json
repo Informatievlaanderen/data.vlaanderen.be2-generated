@@ -1,0 +1,44 @@
+{
+  "title": "AmountOfMoney",
+  "type": "object",
+  "description": "Monetary value.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse AmountOfMoney)",
+      "pattern": "^AmountOfMoney$"
+    },
+    "currency": {
+      "$ref": "#/components/schemas/Currency"
+    },
+    "value": {
+      "$ref": "#/components/schemas/AmountOfMoney.value"
+    },
+    "unit": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Unit"
+        },
+        {
+          "$ref": "#/components/schemas/Currency"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Unit": "#/components/schemas/Unit",
+          "Currency": "#/components/schemas/Currency"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type",
+    "currency",
+    "value"
+  ]
+}

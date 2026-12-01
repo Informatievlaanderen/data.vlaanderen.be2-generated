@@ -1,0 +1,44 @@
+{
+  "title": "Geldbedrag",
+  "type": "object",
+  "description": "Geldwaarde.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Geldbedrag)",
+      "pattern": "^Geldbedrag$"
+    },
+    "valuta": {
+      "$ref": "#/components/schemas/Valuta"
+    },
+    "waarde": {
+      "$ref": "#/components/schemas/Geldbedrag.waarde"
+    },
+    "eenheid": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Eenheid"
+        },
+        {
+          "$ref": "#/components/schemas/Valuta"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Eenheid": "#/components/schemas/Eenheid",
+          "Valuta": "#/components/schemas/Valuta"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type",
+    "valuta",
+    "waarde"
+  ]
+}

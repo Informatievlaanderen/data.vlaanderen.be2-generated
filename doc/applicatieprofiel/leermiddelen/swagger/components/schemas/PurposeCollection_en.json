@@ -1,0 +1,47 @@
+{
+  "title": "PurposeCollection",
+  "type": "object",
+  "description": "Collection of Goals with the same characteristics.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse PurposeCollection)",
+      "pattern": "^PurposeCollection$"
+    },
+    "name": {
+      "$ref": "#/components/schemas/PurposeCollection.name"
+    },
+    "level": {
+      "$ref": "#/components/schemas/EducationLevelType"
+    },
+    "type": {
+      "$ref": "#/components/schemas/GoalCollectionType"
+    },
+    "hasMember": {
+      "type": "array",
+      "description": "A TargetCollection consists of 0 to an infinite number of TargetCollections. Lijst van PurposeCollection items.",
+      "items": {
+        "$ref": "#/components/schemas/PurposeCollection"
+      },
+      "minItems": 1
+    },
+    "isMemberOf": {
+      "type": "array",
+      "description": "A GoalCollection is a component of a GoalCollection. Lijst van PurposeCollection items.",
+      "items": {
+        "$ref": "#/components/schemas/PurposeCollection"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "name",
+    "level",
+    "type"
+  ]
+}
