@@ -1,0 +1,114 @@
+{
+  "title": "PersonalDataHandling",
+  "type": "object",
+  "description": "A high-level Class to describe 'data handling'. This can consist of PersonalData being processed for a Purpose, involving Entities, using TechnicalOrganisationalMeasures, applicable Risks, Rights, and LegalBasis.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse PersonalDataHandling)",
+      "pattern": "^PersonalDataHandling$"
+    },
+    "hasRight": {
+      "type": "array",
+      "description": "Indicates the use or applicability of a Right with the PersonalDataHandling. Lijst van Right items.",
+      "items": {
+        "$ref": "#/components/schemas/Right"
+      },
+      "minItems": 1
+    },
+    "hasRisk": {
+      "type": "array",
+      "description": "Indicates the applicability of a Risk associated with the PersonalDataHandling. Lijst van Risk items.",
+      "items": {
+        "$ref": "#/components/schemas/Risk"
+      },
+      "minItems": 1
+    },
+    "hasDataSubject": {
+      "type": "array",
+      "description": "Indicates the association with the DataSubject. Lijst van DataSubject items.",
+      "items": {
+        "$ref": "#/components/schemas/DataSubject"
+      },
+      "minItems": 1
+    },
+    "hasProcessing": {
+      "type": "array",
+      "description": "Indicates the association with the Processing. Lijst van Processing items.",
+      "items": {
+        "$ref": "#/components/schemas/Processing"
+      },
+      "minItems": 1
+    },
+    "hasRecipient": {
+      "type": "array",
+      "description": "Indicates the Recipient of the PersonalData. Lijst van Recipient items.",
+      "items": {
+        "$ref": "#/components/schemas/Recipient"
+      },
+      "minItems": 1
+    },
+    "hasPurpose": {
+      "type": "array",
+      "description": "Indicates the association with the Purpose. Lijst van Purpose items.",
+      "items": {
+        "$ref": "#/components/schemas/Purpose"
+      },
+      "minItems": 1
+    },
+    "hasDataController": {
+      "$ref": "#/components/schemas/DataController"
+    },
+    "hasPersonalData": {
+      "type": "array",
+      "description": "Indicates the association with the PersonalData. Lijst van PersonalData items.",
+      "items": {
+        "$ref": "#/components/schemas/PersonalData"
+      },
+      "minItems": 1
+    },
+    "hasLegalBasis": {
+      "type": "array",
+      "description": "Indicates the use or applicability of a LegalBasis. Lijst van LegalBasis items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/LegalBasis"
+          },
+          {
+            "$ref": "#/components/schemas/Consent"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "LegalBasis": "#/components/schemas/LegalBasis",
+            "Consent": "#/components/schemas/Consent"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "hasDataProcessor": {
+      "type": "array",
+      "description": "Indicates the inclusion or applicability of a DataProcessor. Lijst van DataProcessor items.",
+      "items": {
+        "$ref": "#/components/schemas/DataProcessor"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "hasDataSubject",
+    "hasProcessing",
+    "hasPurpose",
+    "hasDataController",
+    "hasPersonalData",
+    "hasLegalBasis"
+  ]
+}

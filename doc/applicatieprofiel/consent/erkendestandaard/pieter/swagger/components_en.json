@@ -1,0 +1,1096 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Components of OpenAPI",
+    "description": "This",
+    "version": "1.0.0"
+  },
+  "components": {
+    "schemas": {
+      "PurposeType": {
+        "title": "PurposeType",
+        "type": "object",
+        "description": "Enumeratie van PurposeType",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "@id"
+        ]
+      },
+      "DataSubjectType": {
+        "title": "DataSubjectType",
+        "type": "object",
+        "description": "Enumeratie van DataSubjectType",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "@id"
+        ]
+      },
+      "ConsentStatus": {
+        "title": "ConsentStatus",
+        "type": "object",
+        "description": "Enumeratie van ConsentStatus",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "@id"
+        ]
+      },
+      "ProcessingType": {
+        "title": "ProcessingType",
+        "type": "object",
+        "description": "Enumeratie van ProcessingType",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "@id"
+        ]
+      },
+      "PersonalDataType": {
+        "title": "PersonalDataType",
+        "type": "object",
+        "description": "Enumeratie van PersonalDataType",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "@id"
+        ]
+      },
+      "TechnicalMeasure": {
+        "title": "TechnicalMeasure",
+        "type": "object",
+        "description": "Enumeratie van TechnicalMeasure",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "@id"
+        ]
+      },
+      "OrganisationalMeasure": {
+        "title": "OrganisationalMeasure",
+        "type": "object",
+        "description": "Enumeratie van OrganisationalMeasure",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "@id"
+        ]
+      },
+      "IndicationMethodType": {
+        "title": "IndicationMethodType",
+        "type": "object",
+        "description": "Enumeratie van IndicationMethodType",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "@id"
+        ]
+      },
+      "DurationType": {
+        "title": "DurationType",
+        "type": "object",
+        "description": "Enumeratie van DurationType",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "@id"
+        ]
+      },
+      "LiveDataType": {
+        "title": "LiveDataType",
+        "type": "object",
+        "description": "Enumeratie van LiveDataType",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "@id"
+        ]
+      },
+      "DataProcessor": {
+        "title": "DataProcessor",
+        "type": "object",
+        "description": "A 'processor' means a natural or legal person, public authority, agency or other body which processes personal data on behalf of the DataController.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse DataProcessor)",
+            "pattern": "^DataProcessor$"
+          },
+          "hasRelationWithDataSubject": {
+            "type": "array",
+            "description": "Indicates the relation between the Entity and a DataSubject. Typically used in case of Consent by delagation, that is, to specify that the Entity that indicated the Consent is related to the DataSubject. The kind of relationship is implied by the types of DataSubject and Entity (typically Child and Parent/Guardian of DataSubject respectively). Lijst van DataSubject items.",
+            "items": {
+              "$ref": "#/components/schemas/DataSubject"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "ConsentNotice": {
+        "title": "ConsentNotice",
+        "type": "object",
+        "description": "A Notice for information provision associated with a Consent.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse ConsentNotice)",
+            "pattern": "^ConsentNotice$"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "LegalBasis": {
+        "title": "LegalBasis",
+        "type": "object",
+        "description": "The legal basis used to justify the Processing of the PersonalData.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse LegalBasis)",
+            "pattern": "^LegalBasis$"
+          },
+          "hasPersonalDataHandling": {
+            "$ref": "#/components/schemas/PersonalDataHandling"
+          }
+        },
+        "required": [
+          "@type",
+          "hasPersonalDataHandling"
+        ]
+      },
+      "PersonalData": {
+        "title": "PersonalData",
+        "type": "object",
+        "description": "Data directly or indirectly associated or related to an individual.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse PersonalData)",
+            "pattern": "^PersonalData$"
+          },
+          "liveData": {
+            "$ref": "#/components/schemas/LiveDataType"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PersonalDataType"
+          }
+        },
+        "required": [
+          "@type",
+          "liveData",
+          "type"
+        ]
+      },
+      "LegalEntity": {
+        "title": "LegalEntity",
+        "type": "object",
+        "description": "A human or non-human 'thing' that constitutes as an entity and which is recognised and defined in law.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse LegalEntity)",
+            "pattern": "^LegalEntity$"
+          },
+          "hasRelationWithDataSubject": {
+            "type": "array",
+            "description": "Indicates the relation between the Entity and a DataSubject. Typically used in case of Consent by delagation, that is, to specify that the Entity that indicated the Consent is related to the DataSubject. The kind of relationship is implied by the types of DataSubject and Entity (typically Child and Parent/Guardian of DataSubject respectively). Lijst van DataSubject items.",
+            "items": {
+              "$ref": "#/components/schemas/DataSubject"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Risk": {
+        "title": "Risk",
+        "type": "object",
+        "description": "A risk or possibility or uncertainty of negative effects, impacts, or consequences.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Risk)",
+            "pattern": "^Risk$"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Right": {
+        "title": "Right",
+        "type": "object",
+        "description": "The right(s) applicable, provided, or expected.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Right)",
+            "pattern": "^Right$"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "DataController": {
+        "title": "DataController",
+        "type": "object",
+        "description": "The individual or organisation that decides (or controls) the purpose(s) of processing the PersonalData.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse DataController)",
+            "pattern": "^DataController$"
+          },
+          "hasRelationWithDataSubject": {
+            "type": "array",
+            "description": "Indicates the relation between the Entity and a DataSubject. Typically used in case of Consent by delagation, that is, to specify that the Entity that indicated the Consent is related to the DataSubject. The kind of relationship is implied by the types of DataSubject and Entity (typically Child and Parent/Guardian of DataSubject respectively). Lijst van DataSubject items.",
+            "items": {
+              "$ref": "#/components/schemas/DataSubject"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Purpose": {
+        "title": "Purpose",
+        "type": "object",
+        "description": "The purpose of processing the PersonalData.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Purpose)",
+            "pattern": "^Purpose$"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PurposeType"
+          }
+        },
+        "required": [
+          "@type",
+          "type"
+        ]
+      },
+      "Recipient": {
+        "title": "Recipient",
+        "type": "object",
+        "description": "Entitiy that receives the PersonalData.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Recipient)",
+            "pattern": "^Recipient$"
+          },
+          "hasRelationWithDataSubject": {
+            "type": "array",
+            "description": "Indicates the relation between the Entity and a DataSubject. Typically used in case of Consent by delagation, that is, to specify that the Entity that indicated the Consent is related to the DataSubject. The kind of relationship is implied by the types of DataSubject and Entity (typically Child and Parent/Guardian of DataSubject respectively). Lijst van DataSubject items.",
+            "items": {
+              "$ref": "#/components/schemas/DataSubject"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Processing": {
+        "title": "Processing",
+        "type": "object",
+        "description": "The processing performed on the Personal Data.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Processing)",
+            "pattern": "^Processing$"
+          },
+          "hasStorageCondition": {
+            "$ref": "#/components/schemas/StorageDuration"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ProcessingType"
+          }
+        },
+        "required": [
+          "@type",
+          "type"
+        ]
+      },
+      "PersonalDataHandling": {
+        "title": "PersonalDataHandling",
+        "type": "object",
+        "description": "A high-level Class to describe 'data handling'. This can consist of PersonalData being processed for a Purpose, involving Entities, using TechnicalOrganisationalMeasures, applicable Risks, Rights, and LegalBasis.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse PersonalDataHandling)",
+            "pattern": "^PersonalDataHandling$"
+          },
+          "hasRight": {
+            "type": "array",
+            "description": "Indicates the use or applicability of a Right with the PersonalDataHandling. Lijst van Right items.",
+            "items": {
+              "$ref": "#/components/schemas/Right"
+            },
+            "minItems": 1
+          },
+          "hasRisk": {
+            "type": "array",
+            "description": "Indicates the applicability of a Risk associated with the PersonalDataHandling. Lijst van Risk items.",
+            "items": {
+              "$ref": "#/components/schemas/Risk"
+            },
+            "minItems": 1
+          },
+          "hasDataSubject": {
+            "type": "array",
+            "description": "Indicates the association with the DataSubject. Lijst van DataSubject items.",
+            "items": {
+              "$ref": "#/components/schemas/DataSubject"
+            },
+            "minItems": 1
+          },
+          "hasProcessing": {
+            "type": "array",
+            "description": "Indicates the association with the Processing. Lijst van Processing items.",
+            "items": {
+              "$ref": "#/components/schemas/Processing"
+            },
+            "minItems": 1
+          },
+          "hasRecipient": {
+            "type": "array",
+            "description": "Indicates the Recipient of the PersonalData. Lijst van Recipient items.",
+            "items": {
+              "$ref": "#/components/schemas/Recipient"
+            },
+            "minItems": 1
+          },
+          "hasPurpose": {
+            "type": "array",
+            "description": "Indicates the association with the Purpose. Lijst van Purpose items.",
+            "items": {
+              "$ref": "#/components/schemas/Purpose"
+            },
+            "minItems": 1
+          },
+          "hasDataController": {
+            "$ref": "#/components/schemas/DataController"
+          },
+          "hasPersonalData": {
+            "type": "array",
+            "description": "Indicates the association with the PersonalData. Lijst van PersonalData items.",
+            "items": {
+              "$ref": "#/components/schemas/PersonalData"
+            },
+            "minItems": 1
+          },
+          "hasLegalBasis": {
+            "type": "array",
+            "description": "Indicates the use or applicability of a LegalBasis. Lijst van LegalBasis items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/LegalBasis"
+                },
+                {
+                  "$ref": "#/components/schemas/Consent"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "LegalBasis": "#/components/schemas/LegalBasis",
+                  "Consent": "#/components/schemas/Consent"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "hasDataProcessor": {
+            "type": "array",
+            "description": "Indicates the inclusion or applicability of a DataProcessor. Lijst van DataProcessor items.",
+            "items": {
+              "$ref": "#/components/schemas/DataProcessor"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type",
+          "hasDataSubject",
+          "hasProcessing",
+          "hasPurpose",
+          "hasDataController",
+          "hasPersonalData",
+          "hasLegalBasis"
+        ]
+      },
+      "StorageDuration": {
+        "title": "StorageDuration",
+        "type": "object",
+        "description": "Duration or temporal limitation on the storage of the PersonalData.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse StorageDuration)",
+            "pattern": "^StorageDuration$"
+          },
+          "hasDuration": {
+            "$ref": "#/components/schemas/Duration"
+          }
+        },
+        "required": [
+          "@type",
+          "hasDuration"
+        ]
+      },
+      "Consent.isIndicatedAtTime": {
+        "title": "Consent.isIndicatedAtTime",
+        "description": "Moment when this stage of the Consent was created. To be updated when the ConsentStatus changes.",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Consent": {
+        "title": "Consent",
+        "type": "object",
+        "description": "Consent of the DataSubject for the specified Processing of their PersonalData.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Consent)",
+            "pattern": "^Consent$"
+          },
+          "isIndicatedAtTime": {
+            "$ref": "#/components/schemas/Consent.isIndicatedAtTime"
+          },
+          "hasConsentStatus": {
+            "$ref": "#/components/schemas/ConsentStatus"
+          },
+          "hasDuration": {
+            "$ref": "#/components/schemas/Duration"
+          },
+          "hasLocation": {
+            "$ref": "#/components/schemas/Location"
+          },
+          "hasNotice": {
+            "type": "array",
+            "description": "Reference to the applied or used ConsentNotice. Lijst van ConsentNotice items.",
+            "items": {
+              "$ref": "#/components/schemas/ConsentNotice"
+            },
+            "minItems": 1
+          },
+          "hasIndicationMethod": {
+            "$ref": "#/components/schemas/IndicationMethodType"
+          },
+          "isIndicatedBy": {
+            "$ref": "#/components/schemas/LegalEntity"
+          },
+          "hasDataSubject": {
+            "$ref": "#/components/schemas/DataSubject"
+          },
+          "hasPersonalDataHandling": {
+            "$ref": "#/components/schemas/PersonalDataHandling"
+          }
+        },
+        "required": [
+          "@type",
+          "isIndicatedAtTime",
+          "hasConsentStatus",
+          "hasLocation",
+          "hasDataSubject",
+          "hasPersonalDataHandling"
+        ]
+      },
+      "DataSubject": {
+        "title": "DataSubject",
+        "type": "object",
+        "description": "The individual (or category of individuals) whose PersonalData is being processed.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse DataSubject)",
+            "pattern": "^DataSubject$"
+          },
+          "type": {
+            "$ref": "#/components/schemas/DataSubjectType"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "RegisteredPerson.fullName": {
+        "title": "RegisteredPerson.fullName",
+        "description": "The full name of the person, in a general a combination of the first and last name.",
+        "type": "string"
+      },
+      "RegisteredPerson": {
+        "title": "RegisteredPerson",
+        "type": "object",
+        "description": "Person whose information is recorded in a register.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse RegisteredPerson)",
+            "pattern": "^RegisteredPerson$"
+          },
+          "fullName": {
+            "$ref": "#/components/schemas/RegisteredPerson.fullName"
+          },
+          "registration": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "hasRelationWithDataSubject": {
+            "type": "array",
+            "description": "Indicates the relation between the Entity and a DataSubject. Typically used in case of Consent by delagation, that is, to specify that the Entity that indicated the Consent is related to the DataSubject. The kind of relationship is implied by the types of DataSubject and Entity (typically Child and Parent/Guardian of DataSubject respectively). Lijst van DataSubject items.",
+            "items": {
+              "$ref": "#/components/schemas/DataSubject"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type",
+          "fullName",
+          "registration"
+        ]
+      },
+      "RegisteredOrganisation.legalName": {
+        "title": "RegisteredOrganisation.legalName",
+        "description": "The legal name of the organisation.",
+        "type": "string"
+      },
+      "RegisteredOrganisation": {
+        "title": "RegisteredOrganisation",
+        "type": "object",
+        "description": "An organization that is legally registered.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse RegisteredOrganisation)",
+            "pattern": "^RegisteredOrganisation$"
+          },
+          "legalName": {
+            "$ref": "#/components/schemas/RegisteredOrganisation.legalName"
+          },
+          "registration": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "hasRelationWithDataSubject": {
+            "type": "array",
+            "description": "Indicates the relation between the Entity and a DataSubject. Typically used in case of Consent by delagation, that is, to specify that the Entity that indicated the Consent is related to the DataSubject. The kind of relationship is implied by the types of DataSubject and Entity (typically Child and Parent/Guardian of DataSubject respectively). Lijst van DataSubject items.",
+            "items": {
+              "$ref": "#/components/schemas/DataSubject"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type",
+          "legalName",
+          "registration"
+        ]
+      },
+      "Person": {
+        "title": "Person",
+        "type": "object",
+        "description": "A natural person.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Person)",
+            "pattern": "^Person$"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Organisation": {
+        "title": "Organisation",
+        "type": "object",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Organisation)",
+            "pattern": "^Organisation$"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Identifier.attributedAt": {
+        "title": "Identifier.attributedAt",
+        "description": "The date on which the identifier was issued.",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Identifier.attributedByAsString": {
+        "title": "Identifier.attributedByAsString",
+        "description": "Name of the Agent that issued the identifier.",
+        "type": "string"
+      },
+      "Identifier.identifier": {
+        "title": "Identifier.identifier",
+        "description": "String used to uniquely identify the object. The type of the string refers to the identification system (including its version), the string itself refers to the actual identifier.",
+        "type": "string"
+      },
+      "Identifier": {
+        "title": "Identifier",
+        "type": "object",
+        "description": "Information used to uniquely identify of an object.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Identifier)",
+            "pattern": "^Identifier$"
+          },
+          "attributedAt": {
+            "$ref": "#/components/schemas/Identifier.attributedAt"
+          },
+          "attributedByAsString": {
+            "$ref": "#/components/schemas/Identifier.attributedByAsString"
+          },
+          "identifier": {
+            "$ref": "#/components/schemas/Identifier.identifier"
+          },
+          "attributedBy": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RegisteredPerson"
+              },
+              {
+                "$ref": "#/components/schemas/RegisteredOrganisation"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "@type",
+              "mapping": {
+                "RegisteredPerson": "#/components/schemas/RegisteredPerson",
+                "RegisteredOrganisation": "#/components/schemas/RegisteredOrganisation"
+              }
+            }
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Duration": {
+        "title": "Duration",
+        "type": "object",
+        "description": "The duration or temporal limitation.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Duration)",
+            "pattern": "^Duration$"
+          },
+          "type": {
+            "$ref": "#/components/schemas/DurationType"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Location": {
+        "title": "Location",
+        "type": "object",
+        "description": "A location can be an identifiable geographic place (ISO 19112), but it can also be a non-geographic place such as a directory, row, or column. As such, there are numerous ways in which location can be expressed, such as by a coordinate, address, landmark, and so forth.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Location)",
+            "pattern": "^Location$"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      }
+    },
+    "links": {
+      "DataProcessor.hasRelationWithDataSubject": {
+        "operationId": "DataProcessorGET",
+        "parameters": {
+          "id": "$response.body#/DataProcessor.hasRelationWithDataSubject/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DataSubject` op te halen."
+      },
+      "LegalBasis.hasPersonalDataHandling": {
+        "operationId": "LegalBasisGET",
+        "parameters": {
+          "id": "$response.body#/LegalBasis.hasPersonalDataHandling/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `PersonalDataHandling` op te halen."
+      },
+      "PersonalData.liveData": {
+        "operationId": "PersonalDataGET",
+        "parameters": {
+          "id": "$response.body#/PersonalData.liveData/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `LiveDataType` op te halen."
+      },
+      "PersonalData.type": {
+        "operationId": "PersonalDataGET",
+        "parameters": {
+          "id": "$response.body#/PersonalData.type/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `PersonalDataType` op te halen."
+      },
+      "LegalEntity.hasRelationWithDataSubject": {
+        "operationId": "LegalEntityGET",
+        "parameters": {
+          "id": "$response.body#/LegalEntity.hasRelationWithDataSubject/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DataSubject` op te halen."
+      },
+      "DataController.hasRelationWithDataSubject": {
+        "operationId": "DataControllerGET",
+        "parameters": {
+          "id": "$response.body#/DataController.hasRelationWithDataSubject/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DataSubject` op te halen."
+      },
+      "Purpose.type": {
+        "operationId": "PurposeGET",
+        "parameters": {
+          "id": "$response.body#/Purpose.type/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `PurposeType` op te halen."
+      },
+      "Recipient.hasRelationWithDataSubject": {
+        "operationId": "RecipientGET",
+        "parameters": {
+          "id": "$response.body#/Recipient.hasRelationWithDataSubject/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DataSubject` op te halen."
+      },
+      "Processing.hasStorageCondition": {
+        "operationId": "ProcessingGET",
+        "parameters": {
+          "id": "$response.body#/Processing.hasStorageCondition/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `StorageCondition` op te halen."
+      },
+      "Processing.type": {
+        "operationId": "ProcessingGET",
+        "parameters": {
+          "id": "$response.body#/Processing.type/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `ProcessingType` op te halen."
+      },
+      "PersonalDataHandling.hasRight": {
+        "operationId": "PersonalDataHandlingGET",
+        "parameters": {
+          "id": "$response.body#/PersonalDataHandling.hasRight/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Right` op te halen."
+      },
+      "PersonalDataHandling.hasRisk": {
+        "operationId": "PersonalDataHandlingGET",
+        "parameters": {
+          "id": "$response.body#/PersonalDataHandling.hasRisk/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Risk` op te halen."
+      },
+      "PersonalDataHandling.hasDataSubject": {
+        "operationId": "PersonalDataHandlingGET",
+        "parameters": {
+          "id": "$response.body#/PersonalDataHandling.hasDataSubject/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DataSubject` op te halen."
+      },
+      "PersonalDataHandling.hasProcessing": {
+        "operationId": "PersonalDataHandlingGET",
+        "parameters": {
+          "id": "$response.body#/PersonalDataHandling.hasProcessing/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Processing` op te halen."
+      },
+      "PersonalDataHandling.hasRecipient": {
+        "operationId": "PersonalDataHandlingGET",
+        "parameters": {
+          "id": "$response.body#/PersonalDataHandling.hasRecipient/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Recipient` op te halen."
+      },
+      "PersonalDataHandling.hasPurpose": {
+        "operationId": "PersonalDataHandlingGET",
+        "parameters": {
+          "id": "$response.body#/PersonalDataHandling.hasPurpose/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Purpose` op te halen."
+      },
+      "PersonalDataHandling.hasDataController": {
+        "operationId": "PersonalDataHandlingGET",
+        "parameters": {
+          "id": "$response.body#/PersonalDataHandling.hasDataController/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DataController` op te halen."
+      },
+      "PersonalDataHandling.hasPersonalData": {
+        "operationId": "PersonalDataHandlingGET",
+        "parameters": {
+          "id": "$response.body#/PersonalDataHandling.hasPersonalData/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `PersonalData` op te halen."
+      },
+      "PersonalDataHandling.hasLegalBasis": {
+        "operationId": "PersonalDataHandlingGET",
+        "parameters": {
+          "id": "$response.body#/PersonalDataHandling.hasLegalBasis/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `LegalBasis` op te halen."
+      },
+      "PersonalDataHandling.hasDataProcessor": {
+        "operationId": "PersonalDataHandlingGET",
+        "parameters": {
+          "id": "$response.body#/PersonalDataHandling.hasDataProcessor/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DataProcessor` op te halen."
+      },
+      "StorageDuration.hasDuration": {
+        "operationId": "StorageDurationGET",
+        "parameters": {
+          "id": "$response.body#/StorageDuration.hasDuration/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Duration` op te halen."
+      },
+      "Consent.hasConsentStatus": {
+        "operationId": "ConsentGET",
+        "parameters": {
+          "id": "$response.body#/Consent.hasConsentStatus/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `ConsentStatus` op te halen."
+      },
+      "Consent.hasDuration": {
+        "operationId": "ConsentGET",
+        "parameters": {
+          "id": "$response.body#/Consent.hasDuration/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Duration` op te halen."
+      },
+      "Consent.hasLocation": {
+        "operationId": "ConsentGET",
+        "parameters": {
+          "id": "$response.body#/Consent.hasLocation/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Location` op te halen."
+      },
+      "Consent.hasNotice": {
+        "operationId": "ConsentGET",
+        "parameters": {
+          "id": "$response.body#/Consent.hasNotice/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `ConsentNotice` op te halen."
+      },
+      "Consent.hasIndicationMethod": {
+        "operationId": "ConsentGET",
+        "parameters": {
+          "id": "$response.body#/Consent.hasIndicationMethod/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `IndicationMethodType` op te halen."
+      },
+      "Consent.isIndicatedBy": {
+        "operationId": "ConsentGET",
+        "parameters": {
+          "id": "$response.body#/Consent.isIndicatedBy/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Entity` op te halen."
+      },
+      "Consent.hasDataSubject": {
+        "operationId": "ConsentGET",
+        "parameters": {
+          "id": "$response.body#/Consent.hasDataSubject/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DataSubject` op te halen."
+      },
+      "Consent.hasPersonalDataHandling": {
+        "operationId": "ConsentGET",
+        "parameters": {
+          "id": "$response.body#/Consent.hasPersonalDataHandling/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `PersonalDataHandling` op te halen."
+      },
+      "DataSubject.type": {
+        "operationId": "DataSubjectGET",
+        "parameters": {
+          "id": "$response.body#/DataSubject.type/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DataSubjectType` op te halen."
+      },
+      "RegisteredPerson.registration": {
+        "operationId": "RegisteredPersonGET",
+        "parameters": {
+          "id": "$response.body#/RegisteredPerson.registration/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Identifier` op te halen."
+      },
+      "RegisteredPerson.hasRelationWithDataSubject": {
+        "operationId": "RegisteredPersonGET",
+        "parameters": {
+          "id": "$response.body#/RegisteredPerson.hasRelationWithDataSubject/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DataSubject` op te halen."
+      },
+      "RegisteredOrganisation.registration": {
+        "operationId": "RegisteredOrganisationGET",
+        "parameters": {
+          "id": "$response.body#/RegisteredOrganisation.registration/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Identifier` op te halen."
+      },
+      "RegisteredOrganisation.hasRelationWithDataSubject": {
+        "operationId": "RegisteredOrganisationGET",
+        "parameters": {
+          "id": "$response.body#/RegisteredOrganisation.hasRelationWithDataSubject/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DataSubject` op te halen."
+      }
+    }
+  }
+}

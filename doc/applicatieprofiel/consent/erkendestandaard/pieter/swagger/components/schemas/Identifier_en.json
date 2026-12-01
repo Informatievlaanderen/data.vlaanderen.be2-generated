@@ -1,0 +1,45 @@
+{
+  "title": "Identifier",
+  "type": "object",
+  "description": "Information used to uniquely identify of an object.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Identifier)",
+      "pattern": "^Identifier$"
+    },
+    "attributedAt": {
+      "$ref": "#/components/schemas/Identifier.attributedAt"
+    },
+    "attributedByAsString": {
+      "$ref": "#/components/schemas/Identifier.attributedByAsString"
+    },
+    "identifier": {
+      "$ref": "#/components/schemas/Identifier.identifier"
+    },
+    "attributedBy": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/RegisteredPerson"
+        },
+        {
+          "$ref": "#/components/schemas/RegisteredOrganisation"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "RegisteredPerson": "#/components/schemas/RegisteredPerson",
+          "RegisteredOrganisation": "#/components/schemas/RegisteredOrganisation"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}
