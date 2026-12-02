@@ -4,13 +4,13 @@
 
 #||# command: oslo-webuniversum-json-generator --input /tmp/workspace/report4/doc/applicatieprofiel/leermiddelen/erkendestandaard/2025-08-20/merged/merged_leermiddelen_nl.jsonld --output /tmp/workspace/report4/html/doc/applicatieprofiel/leermiddelen/erkendestandaard/2025-08-20/html/int_leermiddelen_nl.json --specificationType ApplicationProfile --language nl --publicationEnvironment https://data.test-vlaanderen.be  
 
-2026-12-01T15:14:01.378Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#locatorDesignator which acts as a parent. Using original URI as fallback.
+2026-12-02T10:20:06.489Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#locatorDesignator which acts as a parent. Using original URI as fallback.
 
-2026-12-01T15:14:01.380Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#postName which acts as a parent. Using original URI as fallback.
+2026-12-02T10:20:06.490Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#postName which acts as a parent. Using original URI as fallback.
 
-2026-12-01T15:14:01.380Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#adminUnitL1 which acts as a parent. Using original URI as fallback.
+2026-12-02T10:20:06.491Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#adminUnitL1 which acts as a parent. Using original URI as fallback.
 
-2026-12-01T15:14:01.381Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#locatorDesignator which acts as a parent. Using original URI as fallback.
+2026-12-02T10:20:06.491Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#locatorDesignator which acts as a parent. Using original URI as fallback.
 
 #||# oslo-webuniversum-json-generator for language en  
 
@@ -18,13 +18,13 @@
 
 #||# command: oslo-webuniversum-json-generator --input /tmp/workspace/report4/doc/applicatieprofiel/leermiddelen/erkendestandaard/2025-08-20/merged/merged_leermiddelen_en.jsonld --output /tmp/workspace/report4/html/doc/applicatieprofiel/leermiddelen/erkendestandaard/2025-08-20/html/int_leermiddelen_en.json --specificationType ApplicationProfile --language en --publicationEnvironment https://data.test-vlaanderen.be  
 
-2026-12-01T15:14:03.681Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#locatorDesignator which acts as a parent. Using original URI as fallback.
+2026-12-02T10:20:08.514Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#locatorDesignator which acts as a parent. Using original URI as fallback.
 
-2026-12-01T15:14:03.682Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#postName which acts as a parent. Using original URI as fallback.
+2026-12-02T10:20:08.515Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#postName which acts as a parent. Using original URI as fallback.
 
-2026-12-01T15:14:03.683Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#adminUnitL1 which acts as a parent. Using original URI as fallback.
+2026-12-02T10:20:08.515Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#adminUnitL1 which acts as a parent. Using original URI as fallback.
 
-2026-12-01T15:14:03.683Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#locatorDesignator which acts as a parent. Using original URI as fallback.
+2026-12-02T10:20:08.516Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/locn#locatorDesignator which acts as a parent. Using original URI as fallback.
 
 #||# command: node /app/report_lines_links.js -i /tmp/workspace/report4/doc/applicatieprofiel/leermiddelen/erkendestandaard/2025-08-20/all-leermiddelen.jsonld -o /tmp/reportlines  
 
