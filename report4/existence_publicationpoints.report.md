@@ -65,6 +65,7 @@ index.html check
 Directory check
 
 index.html check
+error: missing '/tmp/generated/doc/vocabularium/consent/erkendestandaard/pieter/index.html'
 
 #||#    + checking /home/circleci/project/config/dev/contactvoorkeuren.publication.json
 #||# 
