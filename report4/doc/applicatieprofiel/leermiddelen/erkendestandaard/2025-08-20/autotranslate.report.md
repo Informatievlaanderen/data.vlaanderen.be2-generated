@@ -34,7 +34,7 @@
 
 #||# start translating json  
 
-#||# Number of calls: 0  
+#||# Number of calls: 34  
 
 #||# start writing file /tmp/workspace/report4/doc/applicatieprofiel/leermiddelen/erkendestandaard/2025-08-20/autotranslation/leermiddelen_en.json  
 
