@@ -441,6 +441,32 @@
             },
             "minItems": 1
           },
+          "hasTechnicalOrganisationalMeasure": {
+            "type": "array",
+            "description": "Indicates the use or applicability of a Technical Organisational Measure. Refers to the type of the Technical Organisational Measure that has been taken to protect the the PersonalData. Examples of TechnicalMeasures are Anonymisation, Encryption, WebSecurityProtocols. OrganisationalMeasures could be measures like ConsentNotices, Privacy Notices, CredentialManagement. Lijst van TechnicalOrganisationalMeasure items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/TechnicalOrganisationalMeasure"
+                },
+                {
+                  "$ref": "#/components/schemas/TechnicalMeasure"
+                },
+                {
+                  "$ref": "#/components/schemas/OrganisationalMeasure"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "TechnicalOrganisationalMeasure": "#/components/schemas/TechnicalOrganisationalMeasure",
+                  "TechnicalMeasure": "#/components/schemas/TechnicalMeasure",
+                  "OrganisationalMeasure": "#/components/schemas/OrganisationalMeasure"
+                }
+              }
+            },
+            "minItems": 1
+          },
           "hasDataSubject": {
             "type": "array",
             "description": "Indicates the association with the DataSubject. Lijst van DataSubject items.",
@@ -626,6 +652,14 @@
           },
           "type": {
             "$ref": "#/components/schemas/DataSubjectType"
+          },
+          "hasRelationWithDataSubject": {
+            "type": "array",
+            "description": "Indicates the relation between the Entity and a DataSubject. Typically used in case of Consent by delagation, that is, to specify that the Entity that indicated the Consent is related to the DataSubject. The kind of relationship is implied by the types of DataSubject and Entity (typically Child and Parent/Guardian of DataSubject respectively). Lijst van DataSubject items.",
+            "items": {
+              "$ref": "#/components/schemas/DataSubject"
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -734,6 +768,7 @@
       "Organisation": {
         "title": "Organisation",
         "type": "object",
+        "description": "A number of people organized into a community or other social, commercial, or political structure.",
         "properties": {
           "@id": {
             "type": "string",
@@ -937,6 +972,13 @@
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Risk` op te halen."
       },
+      "PersonalDataHandling.hasTechnicalOrganisationalMeasure": {
+        "operationId": "PersonalDataHandlingGET",
+        "parameters": {
+          "id": "$response.body#/PersonalDataHandling.hasTechnicalOrganisationalMeasure/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `TechnicalOrganisationalMeasure` op te halen."
+      },
       "PersonalDataHandling.hasDataSubject": {
         "operationId": "PersonalDataHandlingGET",
         "parameters": {
@@ -1062,6 +1104,13 @@
           "id": "$response.body#/DataSubject.type/@id"
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DataSubjectType` op te halen."
+      },
+      "DataSubject.hasRelationWithDataSubject": {
+        "operationId": "DataSubjectGET",
+        "parameters": {
+          "id": "$response.body#/DataSubject.hasRelationWithDataSubject/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DataSubject` op te halen."
       },
       "RegisteredPerson.registration": {
         "operationId": "RegisteredPersonGET",
