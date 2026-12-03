@@ -1,0 +1,86 @@
+{
+  "title": "InformeerActie",
+  "type": "object",
+  "description": "Kennisgeving van informatie aan zij die het aanbelangt. Deze informatie kan via meerdere kanalen naar een individu of naar een doelgroep genotificeerd worden.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse InformeerActie)",
+      "pattern": "^InformeerActie$"
+    },
+    "doelgroep": {
+      "type": "array",
+      "description": "De bestemmeling(en) die de informatie dien(t)(en) te ontvangen. Lijst van Doelgroep items.",
+      "items": {
+        "$ref": "#/components/schemas/Doelgroep"
+      },
+      "minItems": 1
+    },
+    "inhoud": {
+      "type": "array",
+      "description": "De inhoud van een Notificatiebericht. De inhoudt van een Notificatiebericht wordt gevormd door een aantal key-value pairs. Lijst van SleutelWaardePaar items.",
+      "items": {
+        "$ref": "#/components/schemas/SleutelWaardePaar"
+      },
+      "minItems": 1
+    },
+    "notificatiekanaal": {
+      "type": "array",
+      "description": "Het notificatiekanaal duidt het technisch medium aan waarlangs het Notificatiebericht wordt verzonden. Er wordt verwacht dat het notificatiekanaal gedefinieerd is in een codelijst. Het bepalen en ontlsuiten van deze codelijst kan applicatie-specifiek worden ingevuld. Mogelijke waarden zijn sms en e-mail. Lijst van Code items.",
+      "items": {
+        "$ref": "#/components/schemas/Code"
+      },
+      "minItems": 1
+    },
+    "onderwerp": {
+      "type": "array",
+      "description": "Het onderwerp van de informeer actie. Er wordt verwacht dat de notificatiecategorie gedefinieerd is in een codelijst. Het bepalen en ontlsuiten van deze codelijst kan applicatie-specifiek worden ingevuld. Lijst van Code items.",
+      "items": {
+        "$ref": "#/components/schemas/Code"
+      },
+      "minItems": 1
+    },
+    "periodeVerzending": {
+      "$ref": "#/components/schemas/TijdsInterval"
+    },
+    "isGerelateerdMet": {
+      "type": "array",
+      "description": "Een relatie tussen twee Informeer Acties. Bijvoorbeeld wanneer een Informeer Actie aangemaakt wordt om aan te geven dat ramen en deuren gesloten moeten blijven wegens een brand in de buurt, kan deze gelinkt wordt met een tweede Informeer Actie om inwoners op de hoogte te brengen dat het gevaar geweken is. Lijst van InformeerActie items.",
+      "items": {
+        "$ref": "#/components/schemas/InformeerActie"
+      },
+      "minItems": 1
+    },
+    "resulteertIn": {
+      "type": "array",
+      "description": "De relatie tussen een Informeer Actie en het (de) Notificatiebericht(en) die hier uit voortkomen. Lijst van Notificatiebericht items.",
+      "items": {
+        "$ref": "#/components/schemas/Notificatiebericht"
+      },
+      "minItems": 1
+    },
+    "agent": {
+      "$ref": "#/components/schemas/PubliekeOrganisatie"
+    },
+    "kadertBinnen": {
+      "type": "array",
+      "description": "Verwijst naar de publieke dienstverlening in de context waarvan de Informeer Actie plaatsvindt. Bijvoorbeeld een Informeer Actie over een statuswijziging in een aanvraag voor een bouwvergunning. Lijst van PubliekeDienstverlening items.",
+      "items": {
+        "$ref": "#/components/schemas/PubliekeDienstverlening"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "doelgroep",
+    "notificatiekanaal",
+    "onderwerp",
+    "periodeVerzending",
+    "agent"
+  ]
+}

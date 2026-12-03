@@ -1,0 +1,623 @@
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix schemas: <https://schema.org/> .
+@prefix shacl: <http://www.w3.org/ns/shacl#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#> rdfs:member <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#PubliekeDienstverleningShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#PubliekeOrganisatieShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#AgentShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#NotificatieberichtShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#AdministratieveEenheidShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#InformeerActieShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#MerkShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#ContactinfoShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#StringShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#URIShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#TijdsIntervalShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#GeometrieShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#DateTimeShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#GeografischeNaamShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#DoelgroepShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#SleutelWaardePaarShape> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#AdministratieveEenheidShape> a shacl:NodeShape;
+  rdfs:label "AdministratieveEenheid"@nl;
+  rdfs:comment "Een geografisch gebied,dat typisch onder de jurisdictie van een bepaalde publieke administratie valt."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#AdministratieveEenheid>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "naam"@nl;
+    rdfs:comment "Naam van de Administratieve Eenheid."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#AdministratieveEenheid.Naam>;
+    shacl:datatype rdf:langString;
+    shacl:description "Naam van de Administratieve Eenheid."@nl;
+    shacl:maxCount 1;
+    shacl:name "naam"@nl;
+    shacl:path schemas:name
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "geometrie"@nl;
+    rdfs:comment "De geometrische voorstelling van het object."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#AdministratieveEenheid.Geometrie>;
+    shacl:class <http://www.w3.org/ns/locn#Geometry>;
+    shacl:description "De geometrische voorstelling van het object."@nl;
+    shacl:maxCount 1;
+    shacl:name "geometrie"@nl;
+    shacl:path <http://www.w3.org/ns/locn#geometry>
+  ];
+  shacl:targetClass schemas:AdministrativeArea .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#AgentShape> a shacl:NodeShape;
+  rdfs:label "Agent"@nl;
+  rdfs:comment "Iemand die of iets dat kan handelen of een effect kan teweeg brengen."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Agent>;
+  shacl:closed false;
+  shacl:targetClass dc:Agent .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#ContactinfoShape> a shacl:NodeShape;
+  rdfs:label "Contactinfo"@nl;
+  <http://purl.org/vocab/vann/usageNote> "Bijvoorbeeld een persoon of organisatie of dienstverlening... Mogelijke vormen van contact: bellen, mailen etc."@nl;
+  rdfs:comment "Informatie zoals email, telefoon, adres die toelaat om iemand of iets te contacteren."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Contactinfo>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "aanschrijfvorm"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Bijvoorbeeld De heer/Mevrouw, Excellentie, Dokter..."@nl;
+    rdfs:comment "Titel waarmee iemand wordt aangeschreven of aangesproken of waarmee naar iemand wordt verwezen."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Contactinfo.Aanschrijfvorm>;
+    shacl:datatype rdf:langString;
+    shacl:description "Titel waarmee iemand wordt aangeschreven of aangesproken of waarmee naar iemand wordt verwezen."@nl;
+    shacl:maxCount 1;
+    shacl:name "aanschrijfvorm"@nl;
+    shacl:path vcard:honorific-prefix
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "contactnaam"@nl;
+    rdfs:comment "Naam van bijvoorbeeld de persoon die men kan contacteren."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Contactinfo.Contactnaam>;
+    shacl:datatype xsd:string;
+    shacl:description "Naam van bijvoorbeeld de persoon die men kan contacteren."@nl;
+    shacl:maxCount 1;
+    shacl:name "contactnaam"@nl;
+    shacl:path foaf:name
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "email"@nl;
+    rdfs:comment "Email-adres waarnaar men kan mailen."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Contactinfo.Email>;
+    shacl:datatype xsd:string;
+    shacl:description "Email-adres waarnaar men kan mailen."@nl;
+    shacl:maxCount 1;
+    shacl:name "email"@nl;
+    shacl:path schemas:email
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "fax"@nl;
+    rdfs:comment "Faxnummer waarnaar men kan faxen."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Contactinfo.Fax>;
+    shacl:datatype xsd:string;
+    shacl:description "Faxnummer waarnaar men kan faxen."@nl;
+    shacl:maxCount 1;
+    shacl:name "fax"@nl;
+    shacl:path schemas:faxNumber
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "openingsuren"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Syntax volgens schema.org voor openingsuren. Bijvoorbeeld als contact kan worden opgenomen tussen 8 en 20u maandag tot zaterdag en tussen 8 en 18u op zondag wordt dit gecodeerd als Ma-za 08:00-20:00, zo 08:00-18:00."@nl;
+    rdfs:comment "Uren waarbinnen contact kan worden opgenomen."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Contactinfo.Openingsuren>;
+    shacl:description "Uren waarbinnen contact kan worden opgenomen."@nl;
+    shacl:maxCount 1;
+    shacl:name "openingsuren"@nl;
+    shacl:nodeKind shacl:Literal;
+    shacl:path schemas:openingHours
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "telefoon"@nl;
+    rdfs:comment "Telefoonnummer waarop men kan bellen."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Contactinfo.Telefoon>;
+    shacl:datatype xsd:string;
+    shacl:description "Telefoonnummer waarop men kan bellen."@nl;
+    shacl:maxCount 1;
+    shacl:name "telefoon"@nl;
+    shacl:path schemas:telephone
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "website"@nl;
+    rdfs:comment "Website waarnaar men kan surfen."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Contactinfo.Website>;
+    shacl:datatype xsd:anyURI;
+    shacl:description "Website waarnaar men kan surfen."@nl;
+    shacl:maxCount 1;
+    shacl:name "website"@nl;
+    shacl:path foaf:page
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "adres"@nl;
+    rdfs:comment "Adres dat men kan aanschrijven of bezoeken."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Contactinfo.Adres>;
+    shacl:class <http://www.w3.org/ns/locn#Address>;
+    shacl:description "Adres dat men kan aanschrijven of bezoeken."@nl;
+    shacl:maxCount 1;
+    shacl:name "adres"@nl;
+    shacl:path <http://www.w3.org/ns/locn#address>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "beschikbaarheid"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Bijvoorbeeld aanduiding van het seizoen waarin contact kan worden opgenomen. Begin- en einddatum volgens ISO8601 syntax."@nl;
+    rdfs:comment "Periode waarin contact kan worden opgenomen."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Contactinfo.Beschikbaarheid>;
+    shacl:class schema:OpeningHoursSpecification;
+    shacl:description "Periode waarin contact kan worden opgenomen."@nl;
+    shacl:maxCount 1;
+    shacl:name "beschikbaarheid"@nl;
+    shacl:path schemas:hoursAvailable
+  ];
+  shacl:targetClass schemas:ContactPoint .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#DateTimeShape> a shacl:NodeShape;
+  rdfs:label "DateTime";
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#DateTime>;
+  shacl:closed false;
+  shacl:targetClass xsd:dateTime .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#DoelgroepShape> a shacl:NodeShape;
+  rdfs:label "Doelgroep"@nl;
+  rdfs:comment "De beoogde doelgroep van een informeer actie."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Doelgroep>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "doelgroepType"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Er wordt verwacht dat het type doelgroep gedefinieerd is in een codelijst. Het bepalen en ontlsuiten van deze codelijst kan applicatie-specifiek worden ingevuld. Voorbeelden zijn leerkrachten, vastgoedeigenaars, personen die een auto bezitten,..."@nl;
+    rdfs:comment "Een typering van de doelgroep."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Doelgroep.DoelgroepType>;
+    shacl:datatype xsd:string;
+    shacl:description "Een typering van de doelgroep."@nl;
+    shacl:maxCount 1;
+    shacl:name "doelgroepType"@nl;
+    shacl:path schemas:audienceType
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "identificator"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Kan bijvoorbeeld een specifieke persoon of organisatie identificeren, of een groep van personen of organisaties."@nl;
+    rdfs:comment "Een identificator voor de doelgroep."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Doelgroep.Identificator>;
+    shacl:class <http://www.w3.org/ns/adms#Identifier>;
+    shacl:description "Een identificator voor de doelgroep."@nl;
+    shacl:maxCount 1;
+    shacl:name "identificator"@nl;
+    shacl:path <http://www.w3.org/ns/adms#identifier>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "geografischGebied"@nl;
+    rdfs:comment "Het geografisch gebied geassocieerd met de doelgroep."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Doelgroep.GeografischGebied>;
+    shacl:class schemas:AdministrativeArea;
+    shacl:description "Het geografisch gebied geassocieerd met de doelgroep."@nl;
+    shacl:name "geografischGebied"@nl;
+    shacl:path schemas:geographicArea
+  ];
+  shacl:targetClass schemas:Audience .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#GeografischeNaamShape> a shacl:NodeShape;
+  rdfs:label "GeografischeNaam"@nl;
+  rdfs:comment "Benaming toegekend aan of gebruikt voor een geografisch object."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#GeografischeNaam>;
+  shacl:closed false;
+  shacl:targetClass rdf:langString .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#GeometrieShape> a shacl:NodeShape;
+  rdfs:label "Geometrie"@nl;
+  <http://purl.org/vocab/vann/usageNote> "Beschrijft deze kenmerken door middel van punten, lijnen, polygonen en coördinaten."@nl;
+  rdfs:comment "Vorm- en positiekenmerken van een object."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Geometrie>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "gml"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Gebruik http://www.opengis.net/ont/geosparql#gmlLiteral als datatype."@nl;
+    rdfs:comment "Geometrie uitgedrukt in gml-formaat."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Geometrie.Gml>;
+    shacl:description "Geometrie uitgedrukt in gml-formaat."@nl;
+    shacl:maxCount 1;
+    shacl:name "gml"@nl;
+    shacl:nodeKind shacl:Literal;
+    shacl:path <http://www.opengis.net/ont/geosparql#asGML>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "wkt"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Gebruik http://www.opengis.net/ont/geosparql#wktLiteral als datatype."@nl;
+    rdfs:comment "Geometrie uitgedrukt in wkt-formaat."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Geometrie.Wkt>;
+    shacl:description "Geometrie uitgedrukt in wkt-formaat."@nl;
+    shacl:maxCount 1;
+    shacl:name "wkt"@nl;
+    shacl:nodeKind shacl:Literal;
+    shacl:path <http://www.opengis.net/ont/geosparql#asWKT>
+  ];
+  shacl:targetClass <http://www.w3.org/ns/locn#Geometry> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#InformeerActieShape> a shacl:NodeShape;
+  rdfs:label "InformeerActie"@nl;
+  rdfs:comment "Kennisgeving van informatie aan zij die het aanbelangt. Deze informatie kan via meerdere kanalen naar een individu of naar een doelgroep genotificeerd worden."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#InformeerActie>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "doelgroep"@nl;
+    rdfs:comment "De bestemmeling(en) die de informatie dien(t)(en) te ontvangen."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#InformeerActie.Doelgroep>;
+    shacl:class schemas:Audience;
+    shacl:description "De bestemmeling(en) die de informatie dien(t)(en) te ontvangen."@nl;
+    shacl:minCount 1;
+    shacl:name "doelgroep"@nl;
+    shacl:path schemas:recipient
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "inhoud"@nl;
+    <http://purl.org/vocab/vann/usageNote> "De inhoudt van een Notificatiebericht wordt gevormd door een aantal key-value pairs."@nl;
+    rdfs:comment "De inhoud van een Notificatiebericht."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#InformeerActie.Inhoud>;
+    shacl:class schemas:PropertyValue;
+    shacl:description "De inhoud van een Notificatiebericht."@nl;
+    shacl:name "inhoud"@nl;
+    shacl:path <https://data.vlaanderen.be/ns/notificatie#inhoud>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "notificatiekanaal"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Er wordt verwacht dat het notificatiekanaal gedefinieerd is in een codelijst. Het bepalen en ontlsuiten van deze codelijst kan applicatie-specifiek worden ingevuld. Mogelijke waarden zijn sms en e-mail."@nl;
+    rdfs:comment "Het notificatiekanaal duidt het technisch medium aan waarlangs het Notificatiebericht wordt verzonden."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#InformeerActie.Notificatiekanaal>;
+    shacl:description "Het notificatiekanaal duidt het technisch medium aan waarlangs het Notificatiebericht wordt verzonden."@nl;
+    shacl:minCount 1;
+    shacl:name "notificatiekanaal"@nl;
+    shacl:nodeKind shacl:BlankNodeOrIRI;
+    shacl:path <https://data.vlaanderen.be/ns/notificatie#notificatiekanaal>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "onderwerp"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Er wordt verwacht dat de notificatiecategorie gedefinieerd is in een codelijst. Het bepalen en ontlsuiten van deze codelijst kan applicatie-specifiek worden ingevuld."@nl;
+    rdfs:comment "Het onderwerp van de informeer actie."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#InformeerActie.Onderwerp>;
+    shacl:description "Het onderwerp van de informeer actie."@nl;
+    shacl:minCount 1;
+    shacl:name "onderwerp"@nl;
+    shacl:nodeKind shacl:BlankNodeOrIRI;
+    shacl:path schemas:about
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "periodeVerzending"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Bijvoorbeeld, wanneer het stedelijk zwembad een week gesloten is, kan de periode voor verzending van de Informeer Actie beginnen een maand voor de sluiting en eindigen op de laatste dag van de sluitingsperiode."@nl;
+    rdfs:comment "Het tijdsinterval waarbinnen de Informeer Actie relevant is en bijgevolg kan resulteren in de verzending van notificatieberichten."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#InformeerActie.PeriodeVerzending>;
+    shacl:class <http://data.europa.eu/m8g/PeriodOfTime>;
+    shacl:description "Het tijdsinterval waarbinnen de Informeer Actie relevant is en bijgevolg kan resulteren in de verzending van notificatieberichten."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "periodeVerzending"@nl;
+    shacl:path <https://data.vlaanderen.be/ns/notificatie#periodeVerzending>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "isGerelateerdMet"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Bijvoorbeeld wanneer een Informeer Actie aangemaakt wordt om aan te geven dat ramen en deuren gesloten moeten blijven wegens een brand in de buurt, kan deze gelinkt wordt met een tweede Informeer Actie om inwoners op de hoogte te brengen dat het gevaar geweken is."@nl;
+    rdfs:comment "Een relatie tussen twee Informeer Acties."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#InformeerActie.IsGerelateerdMet>;
+    shacl:class schemas:InformAction;
+    shacl:description "Een relatie tussen twee Informeer Acties."@nl;
+    shacl:name "isGerelateerdMet"@nl;
+    shacl:path dc:relation
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "resulteertIn"@nl;
+    rdfs:comment "De relatie tussen een Informeer Actie en het (de) Notificatiebericht(en) die hier uit voortkomen."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#InformeerActie.ResulteertIn>;
+    shacl:class <https://data.vlaanderen.be/ns/notificatie#Notificatiebericht>;
+    shacl:description "De relatie tussen een Informeer Actie en het (de) Notificatiebericht(en) die hier uit voortkomen."@nl;
+    shacl:name "resulteertIn"@nl;
+    shacl:path <https://data.vlaanderen.be/ns/notificatie#resulteertIn>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "agent"@nl;
+    rdfs:comment "Duidt de agent aan die aanleiding gaf tot de InformeerActie."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#InformeerActie.Agent>;
+    shacl:class <http://data.europa.eu/m8g/PublicOrganisation>;
+    shacl:description "Duidt de agent aan die aanleiding gaf tot de InformeerActie."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "agent"@nl;
+    shacl:path schemas:agent
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "kadertBinnen"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Bijvoorbeeld een Informeer Actie over een statuswijziging in een aanvraag voor een bouwvergunning."@nl;
+    rdfs:comment "Verwijst naar de publieke dienstverlening in de context waarvan de Informeer Actie plaatsvindt."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#InformeerActie.KadertBinnen>;
+    shacl:class <http://purl.org/vocab/cpsv#PublicService>;
+    shacl:description "Verwijst naar de publieke dienstverlening in de context waarvan de Informeer Actie plaatsvindt."@nl;
+    shacl:name "kadertBinnen"@nl;
+    shacl:path <http://todo.com/kadertBinnen>
+  ];
+  shacl:targetClass schemas:InformAction .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#MerkShape> a shacl:NodeShape;
+  rdfs:label "Merk"@nl;
+  rdfs:comment "De naam gebruikt door een Publieke Organisatie om te communiceren over een bepaalde Publieke Dienstverlening."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Merk>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "naam"@nl;
+    rdfs:comment "De naam van het Merk."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Merk.Naam>;
+    shacl:datatype xsd:string;
+    shacl:description "De naam van het Merk."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "naam"@nl;
+    shacl:path schemas:name
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "contactinfo"@nl;
+    rdfs:comment "Informatie zoals email, telefoon... die toelaat de entiteit te contacteren."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Merk.Contactinfo>;
+    shacl:class schemas:ContactPoint;
+    shacl:description "Informatie zoals email, telefoon... die toelaat de entiteit te contacteren."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "contactinfo"@nl;
+    shacl:path schemas:contactPoint
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "isGerelateerdMet"@nl;
+    rdfs:comment "De Publieke Dienstverlening waar het Merk aan gerelateerd is."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Merk.IsGerelateerdMet>;
+    shacl:class <http://purl.org/vocab/cpsv#PublicService>;
+    shacl:description "De Publieke Dienstverlening waar het Merk aan gerelateerd is."@nl;
+    shacl:name "isGerelateerdMet"@nl;
+    shacl:path dc:relation
+  ];
+  shacl:targetClass schemas:Brand .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#NotificatieberichtShape> a shacl:NodeShape;
+  rdfs:label "Notificatiebericht"@nl;
+  rdfs:comment "Een bericht van een afzender naar een bestemmeling met als doel het informeren van de bestemmeling."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Notificatiebericht>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "datumCreatie"@nl;
+    rdfs:comment "De datum waarop het Notificatiebericht gecreëerd werd."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Notificatiebericht.DatumCreatie>;
+    shacl:datatype xsd:dateTime;
+    shacl:description "De datum waarop het Notificatiebericht gecreëerd werd."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "datumCreatie"@nl;
+    shacl:path schemas:dateCreated
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "datumGelezen"@nl;
+    rdfs:comment "De datum waarop het Notificatiebericht werd gelezen door de bestemmeling."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Notificatiebericht.DatumGelezen>;
+    shacl:datatype xsd:dateTime;
+    shacl:description "De datum waarop het Notificatiebericht werd gelezen door de bestemmeling."@nl;
+    shacl:maxCount 1;
+    shacl:name "datumGelezen"@nl;
+    shacl:path schemas:dateRead
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "datumOntvangen"@nl;
+    rdfs:comment "De datum waarop het Notificatiebericht werd ontvangen door de bestemmeling."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Notificatiebericht.DatumOntvangen>;
+    shacl:datatype xsd:dateTime;
+    shacl:description "De datum waarop het Notificatiebericht werd ontvangen door de bestemmeling."@nl;
+    shacl:maxCount 1;
+    shacl:name "datumOntvangen"@nl;
+    shacl:path schemas:dateReceived
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "datumVerzending"@nl;
+    rdfs:comment "De datum waarop het Notificatiebericht werd verzonden naar de bestemmeling."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Notificatiebericht.DatumVerzending>;
+    shacl:datatype xsd:dateTime;
+    shacl:description "De datum waarop het Notificatiebericht werd verzonden naar de bestemmeling."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "datumVerzending"@nl;
+    shacl:path schemas:dateSent
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "tekst"@nl;
+    <http://purl.org/vocab/vann/usageNote> "De tekst wordt afgeleid van de inhoud van een InformeerActie.In praktijk kan dit gebeuren door het vastleggen van sjablonen voor verschillende kanalen. De verderedere uitwerking hiervan is applicatie-specifiek."@nl;
+    rdfs:comment "De tekstuele inhoud van het Notificatiebericht."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Notificatiebericht.Tekst>;
+    shacl:datatype xsd:string;
+    shacl:description "De tekstuele inhoud van het Notificatiebericht."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "tekst"@nl;
+    shacl:path schemas:text
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "titel"@nl;
+    <http://purl.org/vocab/vann/usageNote> "De titel kan in praktijk automatisch worden samengesteld aan de hand van een aantal andere beschikbare velden."@nl;
+    rdfs:comment "Een titel voor het Notificatiebericht."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Notificatiebericht.Titel>;
+    shacl:datatype xsd:string;
+    shacl:description "Een titel voor het Notificatiebericht."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "titel"@nl;
+    shacl:path schemas:name
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "url"@nl;
+    <http://purl.org/vocab/vann/usageNote> "De url kan gebruikt worden om een doorverwijzing mee te geven naar een resource waarop het Notificatiebericht betrekking heeft."@nl;
+    rdfs:comment "Een url voor het Notificatiebericht."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Notificatiebericht.Url>;
+    shacl:datatype xsd:anyURI;
+    shacl:description "Een url voor het Notificatiebericht."@nl;
+    shacl:maxCount 1;
+    shacl:name "url"@nl;
+    shacl:path schemas:url
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "vervalt"@nl;
+    rdfs:comment "De datum waarop een Notificatiebericht vervalt."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Notificatiebericht.Vervalt>;
+    shacl:datatype xsd:dateTime;
+    shacl:description "De datum waarop een Notificatiebericht vervalt."@nl;
+    shacl:maxCount 1;
+    shacl:name "vervalt"@nl;
+    shacl:path schemas:expires
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "notificatiekanaal"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Er wordt verwacht dat het notificatiekanaal gedefinieerd is in een codelijst. Het bepalen en ontlsuiten van deze codelijst kan applicatie-specifiek worden ingevuld. Mogelijke waarden zijn sms en e-mail."@nl;
+    rdfs:comment "Het notificatiekanaal duidt het technisch medium aan waarlangs het Notificatiebericht wordt verzonden."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Notificatiebericht.Notificatiekanaal>;
+    shacl:description "Het notificatiekanaal duidt het technisch medium aan waarlangs het Notificatiebericht wordt verzonden."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "notificatiekanaal"@nl;
+    shacl:nodeKind shacl:BlankNodeOrIRI;
+    shacl:path <https://data.vlaanderen.be/ns/notificatie#notificatiekanaal>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "bestemmeling"@nl;
+    rdfs:comment "De agent die het notificatiebericht ontvangt."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Notificatiebericht.Bestemmeling>;
+    shacl:class dc:Agent;
+    shacl:description "De agent die het notificatiebericht ontvangt."@nl;
+    shacl:name "bestemmeling"@nl;
+    shacl:path schemas:recipient
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "afzender"@nl;
+    rdfs:comment "De afzender van het Notificatiebericht."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#Notificatiebericht.Afzender>;
+    shacl:class schemas:Brand;
+    shacl:description "De afzender van het Notificatiebericht."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "afzender"@nl;
+    shacl:path schemas:sender
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/notificatie#Notificatiebericht> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#PubliekeDienstverleningShape> a shacl:NodeShape;
+  rdfs:label "PubliekeDienstverlening"@nl;
+  <http://purl.org/vocab/vann/usageNote> "De dienstverlening vormt een aanbod (dat dus niet noodzakelijk wordt gebruikt). Ze houdt niet noodzakelijk het opnemen van een recht in,de dienstverlening kan de gebruiker ook toelaten een verplichting te vervullen."@nl;
+  rdfs:comment "Een Publieke Dienstverlening is een geheel van verplichte of optioneel uitgevoerde of uitvoerbare acties door of in naam van een publieke organisatie. De dienstverlening is ten bate van een individu, een bedrijf, een andere publieke organisatie of groepen hiervan."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#PubliekeDienstverlening>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "heeftVerantwoordelijkeAutoriteit"@nl;
+    rdfs:comment "Publieke Organisatie die verantwoordelijk is voor het aanbieden en beheren van de Publieke dienstverlening."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#PubliekeDienstverlening.HeeftVerantwoordelijkeAutoriteit>;
+    shacl:class <http://data.europa.eu/m8g/PublicOrganisation>;
+    shacl:description "Publieke Organisatie die verantwoordelijk is voor het aanbieden en beheren van de Publieke dienstverlening."@nl;
+    shacl:name "heeftVerantwoordelijkeAutoriteit"@nl;
+    shacl:path <http://data.europa.eu/m8g/hasCompetentAuthority>
+  ];
+  shacl:targetClass <http://purl.org/vocab/cpsv#PublicService> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#PubliekeOrganisatieShape> a shacl:NodeShape;
+  rdfs:label "PubliekeOrganisatie"@nl;
+  <http://purl.org/vocab/vann/usageNote> """De overheids- en semioverheidsorganisaties die tot men zo tot de publieke sector kan rekenen worden in Europese richtlijn 2003/98/EG \"openbaar lichaam\" genoemd en gedefinieerd als: \"de staat, zijn territoriale lichamen, publiekrechtelijke instellingen, en verenigingen gevormd door een of meer van deze lichamen of een of meer van deze publiekrechtelijke instellingen\". En onder een publiekrechtelijke instelling verstaat men \" iedere instelling die a) is opgericht met het specifieke doel te voorzien in behoeften van algemeen belang die niet van industriële of commerciële aard zijn, en b) rechtspersoonlijkheid heeft, en c) waarvan hetzij de activiteiten in hoofdzaak door de staat of zijn territoriale lichamen of andere publiekrechtelijke instellingen worden gefinancierd, hetzij het beheer is onderworpen aan toezicht door deze laatste, hetzij de leden van het bestuursorgaan, het leidinggevend orgaan of het toezichthoudend orgaan voor meer dan de helft door de staat, zijn territoriale lichamen of andere publiekrechtelijke instellingen zijn aangewezen.\".
+."""@nl;
+  rdfs:comment "Een Organisatie die volgens een wettelijk kader behoort tot de publieke sector,ongeacht het bestuursniveau waarop dat kader van kracht is."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#PubliekeOrganisatie>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "heeftMerk"@nl;
+    rdfs:comment "Het merk dat geassocieerd is met één of meerdere Publieke Organisatie(s), in de context van Publieke Dienstverlening."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#PubliekeOrganisatie.HeeftMerk>;
+    shacl:class schemas:Brand;
+    shacl:description "Het merk dat geassocieerd is met één of meerdere Publieke Organisatie(s), in de context van Publieke Dienstverlening."@nl;
+    shacl:minCount 1;
+    shacl:name "heeftMerk"@nl;
+    shacl:path schemas:brand
+  ];
+  shacl:targetClass <http://data.europa.eu/m8g/PublicOrganisation> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#SleutelWaardePaarShape> a shacl:NodeShape;
+  rdfs:label "SleutelWaardePaar"@nl;
+  rdfs:comment "Een open data structuur dat uitbreiding toelaat aan de hand van een sleutel en een waarde."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#SleutelWaardePaar>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "naam"@nl;
+    rdfs:comment "Het label is de sleutel van het sleutel/waarde paar."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#SleutelWaardePaar.Naam>;
+    shacl:datatype xsd:string;
+    shacl:description "Het label is de sleutel van het sleutel/waarde paar."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "naam"@nl;
+    shacl:path schemas:name
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "waarde"@nl;
+    rdfs:comment "De waarde van het sleutel/waarde paar."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#SleutelWaardePaar.Waarde>;
+    shacl:datatype xsd:string;
+    shacl:description "De waarde van het sleutel/waarde paar."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "waarde"@nl;
+    shacl:path schemas:value
+  ];
+  shacl:targetClass schemas:PropertyValue .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#StringShape> a shacl:NodeShape;
+  rdfs:label "String";
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#String>;
+  shacl:closed false;
+  shacl:targetClass xsd:string .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#TijdsIntervalShape> a shacl:NodeShape;
+  rdfs:label "TijdsInterval"@nl;
+  rdfs:comment "De tijdsperiode tussen twee momenten in de tijd."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#TijdsInterval>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "begin"@nl;
+    rdfs:comment "Moment waarop het tijdsinterval begint."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#TijdsInterval.Begin>;
+    shacl:description "Moment waarop het tijdsinterval begint."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "begin"@nl;
+    shacl:nodeKind shacl:Literal;
+    shacl:path <http://data.europa.eu/m8g/startTime>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "einde"@nl;
+    rdfs:comment "Moment waarop het tijdsinterval eindigt."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#TijdsInterval.Einde>;
+    shacl:description "Moment waarop het tijdsinterval eindigt."@nl;
+    shacl:maxCount 1;
+    shacl:name "einde"@nl;
+    shacl:nodeKind shacl:Literal;
+    shacl:path <http://data.europa.eu/m8g/endTime>
+  ];
+  shacl:targetClass <http://data.europa.eu/m8g/PeriodOfTime> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#URIShape> a shacl:NodeShape;
+  rdfs:label "URI";
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/notificatie/pieter#URI>;
+  shacl:closed false;
+  shacl:targetClass xsd:anyURI .
