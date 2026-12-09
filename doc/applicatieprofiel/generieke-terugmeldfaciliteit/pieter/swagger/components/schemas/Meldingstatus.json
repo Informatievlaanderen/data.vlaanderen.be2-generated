@@ -1,0 +1,57 @@
+{
+  "title": "Meldingstatus",
+  "type": "object",
+  "description": "De Status van de Melding in het verwerkingsproces op een bepaald tijdstip.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Meldingstatus)",
+      "pattern": "^Meldingstatus$"
+    },
+    "beschrijving": {
+      "$ref": "#/components/schemas/Meldingstatus.beschrijving"
+    },
+    "statusdatum": {
+      "$ref": "#/components/schemas/Meldingstatus.statusdatum"
+    },
+    "statusType": {
+      "$ref": "#/components/schemas/Concept"
+    },
+    "statuswijzigingDoor": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Applicatie"
+        },
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        },
+        {
+          "$ref": "#/components/schemas/Hoedanigheid"
+        },
+        {
+          "$ref": "#/components/schemas/Persoon"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Applicatie": "#/components/schemas/Applicatie",
+          "Organisatie": "#/components/schemas/Organisatie",
+          "Hoedanigheid": "#/components/schemas/Hoedanigheid",
+          "Persoon": "#/components/schemas/Persoon"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type",
+    "beschrijving",
+    "statusdatum",
+    "statusType",
+    "statuswijzigingDoor"
+  ]
+}

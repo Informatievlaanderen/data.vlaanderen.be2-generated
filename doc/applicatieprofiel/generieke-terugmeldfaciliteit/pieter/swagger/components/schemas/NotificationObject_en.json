@@ -1,0 +1,72 @@
+{
+  "title": "NotificationObject",
+  "type": "object",
+  "description": "The Notification object identifies a resource, a specific part of a resource, a particular representation of a resource, or a combination of these used within the Notification.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse NotificationObject)",
+      "pattern": "^NotificationObject$"
+    },
+    "relatedBody": {
+      "$ref": "#/components/schemas/Codelijst"
+    },
+    "hasProperty": {
+      "type": "array",
+      "description": "Refers to a Property that is part of the Notification Object. Lijst van MessageObjectAttribute items.",
+      "items": {
+        "$ref": "#/components/schemas/MessageObjectAttribute"
+      },
+      "minItems": 1
+    },
+    "hasStatus": {
+      "type": "array",
+      "description": "The Status associated with the Notification object. When multiple Notification Objects were provided for the notification, each handled by different Agents, this property allows a status to be assigned per Notification Object. The Status of the Notification can only be handled once all Notification Objects have been handled. Lijst van MessageStatus items.",
+      "items": {
+        "$ref": "#/components/schemas/MessageStatus"
+      },
+      "minItems": 1
+    },
+    "practitioner": {
+      "type": "array",
+      "description": "Agent designated to follow up and handle the notification object. Lijst van Organization items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organization"
+          },
+          {
+            "$ref": "#/components/schemas/OrganizationalUnit"
+          },
+          {
+            "$ref": "#/components/schemas/PublicOrganization"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organization": "#/components/schemas/Organization",
+            "OrganizationalUnit": "#/components/schemas/OrganizationalUnit",
+            "PublicOrganization": "#/components/schemas/PublicOrganization"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "hasCondition": {
+      "$ref": "#/components/schemas/TimeStatus"
+    },
+    "hasSource": {
+      "$ref": "#/components/schemas/Dataset"
+    }
+  },
+  "required": [
+    "@type",
+    "practitioner",
+    "hasSource"
+  ]
+}

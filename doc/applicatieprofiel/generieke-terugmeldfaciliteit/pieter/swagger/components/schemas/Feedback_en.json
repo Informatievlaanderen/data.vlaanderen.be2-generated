@@ -1,0 +1,193 @@
+{
+  "title": "Feedback",
+  "type": "object",
+  "description": "Feedback can be used, for example, to report an incorrect address on a website or an error in the digital display of a diploma.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Feedback)",
+      "pattern": "^Feedback$"
+    },
+    "summary": {
+      "$ref": "#/components/schemas/Feedback.summary"
+    },
+    "title": {
+      "$ref": "#/components/schemas/Feedback.title"
+    },
+    "webpage": {
+      "$ref": "#/components/schemas/Feedback.webpage"
+    },
+    "hasBody": {
+      "type": "array",
+      "description": "The object of this association is a resource that describes the body of the Notification (Notification Body). Lijst van MessageBody items.",
+      "items": {
+        "$ref": "#/components/schemas/MessageBody"
+      },
+      "minItems": 1
+    },
+    "hasStatus": {
+      "type": "array",
+      "description": "The Status associated with the Notification. Lijst van MessageStatus items.",
+      "items": {
+        "$ref": "#/components/schemas/MessageStatus"
+      },
+      "minItems": 1
+    },
+    "messageType": {
+      "type": "array",
+      "description": "The relationship between the Notification and the Notification type used to categorize the notification. It is expected that the notification type is defined in a code list. Determining and extracting this code list can be completed application-specifically. Lijst van MessageType items.",
+      "items": {
+        "$ref": "#/components/schemas/MessageType"
+      },
+      "minItems": 1
+    },
+    "notificationApplication": {
+      "$ref": "#/components/schemas/Application"
+    },
+    "hasTarget": {
+      "type": "array",
+      "description": "The relationship between the Notification and the target, the Notification object to which the notification applies. Lijst van NotificationObject items.",
+      "items": {
+        "$ref": "#/components/schemas/NotificationObject"
+      },
+      "minItems": 1
+    },
+    "melder": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organization"
+        },
+        {
+          "$ref": "#/components/schemas/Application"
+        },
+        {
+          "$ref": "#/components/schemas/Status"
+        },
+        {
+          "$ref": "#/components/schemas/Person"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organization": "#/components/schemas/Organization",
+          "Application": "#/components/schemas/Application",
+          "Status": "#/components/schemas/Status",
+          "Person": "#/components/schemas/Person"
+        }
+      }
+    },
+    "practitioner": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organization"
+        },
+        {
+          "$ref": "#/components/schemas/Application"
+        },
+        {
+          "$ref": "#/components/schemas/Status"
+        },
+        {
+          "$ref": "#/components/schemas/Person"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organization": "#/components/schemas/Organization",
+          "Application": "#/components/schemas/Application",
+          "Status": "#/components/schemas/Status",
+          "Person": "#/components/schemas/Person"
+        }
+      }
+    },
+    "indian": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organization"
+        },
+        {
+          "$ref": "#/components/schemas/Application"
+        },
+        {
+          "$ref": "#/components/schemas/Status"
+        },
+        {
+          "$ref": "#/components/schemas/Person"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organization": "#/components/schemas/Organization",
+          "Application": "#/components/schemas/Application",
+          "Status": "#/components/schemas/Status",
+          "Person": "#/components/schemas/Person"
+        }
+      }
+    },
+    "personInvolved": {
+      "type": "array",
+      "description": "Agent who has a third interest in the Report or is affected by its handling. For example, if the report was created by a third party, such as a municipal official at the request of a citizen. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organization"
+          },
+          {
+            "$ref": "#/components/schemas/Application"
+          },
+          {
+            "$ref": "#/components/schemas/Status"
+          },
+          {
+            "$ref": "#/components/schemas/Person"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organization": "#/components/schemas/Organization",
+            "Application": "#/components/schemas/Application",
+            "Status": "#/components/schemas/Status",
+            "Person": "#/components/schemas/Person"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "reportingOrganization": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organization"
+        },
+        {
+          "$ref": "#/components/schemas/OrganizationalUnit"
+        },
+        {
+          "$ref": "#/components/schemas/PublicOrganization"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organization": "#/components/schemas/Organization",
+          "OrganizationalUnit": "#/components/schemas/OrganizationalUnit",
+          "PublicOrganization": "#/components/schemas/PublicOrganization"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type",
+    "title",
+    "messageType",
+    "practitioner",
+    "indian"
+  ]
+}

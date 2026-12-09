@@ -1,0 +1,49 @@
+{
+  "title": "OrganisatieEenheid",
+  "type": "object",
+  "description": "Een organisatie zoals een afdeling of dienst die deel uitmaakt van de grotere organisatie en zijn bestaansreden daaraan ontleent. Heeft geen juridische status op zich.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse OrganisatieEenheid)",
+      "pattern": "^OrganisatieEenheid$"
+    },
+    "isEenheidVan": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        },
+        {
+          "$ref": "#/components/schemas/OrganisatieEenheid"
+        },
+        {
+          "$ref": "#/components/schemas/PubliekeOrganisatie"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organisatie": "#/components/schemas/Organisatie",
+          "OrganisatieEenheid": "#/components/schemas/OrganisatieEenheid",
+          "PubliekeOrganisatie": "#/components/schemas/PubliekeOrganisatie"
+        }
+      }
+    },
+    "heeftEenheid": {
+      "type": "array",
+      "description": "Verwijst naar een organisatie-eenheid die deel uitmaakt van de organisatie, bijvoorbeeld een afdeling.\t. Lijst van OrganisatieEenheid items.",
+      "items": {
+        "$ref": "#/components/schemas/OrganisatieEenheid"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "isEenheidVan"
+  ]
+}

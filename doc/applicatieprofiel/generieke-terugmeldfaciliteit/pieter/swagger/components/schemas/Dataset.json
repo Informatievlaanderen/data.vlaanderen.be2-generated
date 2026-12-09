@@ -1,0 +1,56 @@
+{
+  "title": "Dataset",
+  "type": "object",
+  "description": "De Dataset klasse beschrijft de gegevensbron waarop de terugmelding betrekking heeft.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Dataset)",
+      "pattern": "^Dataset$"
+    },
+    "beschrijving": {
+      "$ref": "#/components/schemas/Dataset.beschrijving"
+    },
+    "titel": {
+      "$ref": "#/components/schemas/Dataset.titel"
+    },
+    "bronhouder": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        },
+        {
+          "$ref": "#/components/schemas/OrganisatieEenheid"
+        },
+        {
+          "$ref": "#/components/schemas/PubliekeOrganisatie"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organisatie": "#/components/schemas/Organisatie",
+          "OrganisatieEenheid": "#/components/schemas/OrganisatieEenheid",
+          "PubliekeOrganisatie": "#/components/schemas/PubliekeOrganisatie"
+        }
+      }
+    },
+    "eigenschap": {
+      "type": "array",
+      "description": "Verwijst naar de Eigenschap die deel uitmaakt van de Dataset. Lijst van Eigenschap items.",
+      "items": {
+        "$ref": "#/components/schemas/Eigenschap"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "beschrijving",
+    "titel"
+  ]
+}

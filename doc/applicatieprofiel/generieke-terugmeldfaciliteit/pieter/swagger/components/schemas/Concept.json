@@ -1,0 +1,44 @@
+{
+  "title": "Concept",
+  "type": "object",
+  "description": "Een mogelijke waarde voor de Eigenschap.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Concept)",
+      "pattern": "^Concept$"
+    },
+    "label": {
+      "$ref": "#/components/schemas/Concept.label"
+    },
+    "bronhouder": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        },
+        {
+          "$ref": "#/components/schemas/OrganisatieEenheid"
+        },
+        {
+          "$ref": "#/components/schemas/PubliekeOrganisatie"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organisatie": "#/components/schemas/Organisatie",
+          "OrganisatieEenheid": "#/components/schemas/OrganisatieEenheid",
+          "PubliekeOrganisatie": "#/components/schemas/PubliekeOrganisatie"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type",
+    "label"
+  ]
+}

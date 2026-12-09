@@ -1,0 +1,49 @@
+{
+  "title": "OrganizationalUnit",
+  "type": "object",
+  "description": "An organization such as a department or service that is part of the larger organization and derives its reason for existence from it. Does not have legal status in itself.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse OrganizationalUnit)",
+      "pattern": "^OrganizationalUnit$"
+    },
+    "isUnitOf": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organization"
+        },
+        {
+          "$ref": "#/components/schemas/OrganizationalUnit"
+        },
+        {
+          "$ref": "#/components/schemas/PublicOrganization"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organization": "#/components/schemas/Organization",
+          "OrganizationalUnit": "#/components/schemas/OrganizationalUnit",
+          "PublicOrganization": "#/components/schemas/PublicOrganization"
+        }
+      }
+    },
+    "hasUnity": {
+      "type": "array",
+      "description": "Refers to an organizational unit that is part of the organization, for example a department. . Lijst van OrganizationalUnit items.",
+      "items": {
+        "$ref": "#/components/schemas/OrganizationalUnit"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "isUnitOf"
+  ]
+}

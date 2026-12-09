@@ -1,0 +1,59 @@
+{
+  "title": "Property",
+  "type": "object",
+  "description": "The class for describing the data fields that make up a dataset.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Property)",
+      "pattern": "^Property$"
+    },
+    "label": {
+      "$ref": "#/components/schemas/Property.label"
+    },
+    "reportable": {
+      "$ref": "#/components/schemas/Property.reportable"
+    },
+    "mandatory": {
+      "$ref": "#/components/schemas/Property.mandatory"
+    },
+    "sourceHolder": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organization"
+        },
+        {
+          "$ref": "#/components/schemas/OrganizationalUnit"
+        },
+        {
+          "$ref": "#/components/schemas/PublicOrganization"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organization": "#/components/schemas/Organization",
+          "OrganizationalUnit": "#/components/schemas/OrganizationalUnit",
+          "PublicOrganization": "#/components/schemas/PublicOrganization"
+        }
+      }
+    },
+    "possibleValues": {
+      "type": "array",
+      "description": "Associates the Property with an exhaustive list of possible values (for example, a code list). It is recommended to represent the possible values as a skos:ConceptScheme (https://www.w3.org/TR/skos-primer/). Lijst van Concept items.",
+      "items": {
+        "$ref": "#/components/schemas/Concept"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "label",
+    "reportable"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Concept",
+  "type": "object",
+  "description": "A possible value for the Property.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Concept)",
+      "pattern": "^Concept$"
+    },
+    "label": {
+      "$ref": "#/components/schemas/Concept.label"
+    },
+    "sourceHolder": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organization"
+        },
+        {
+          "$ref": "#/components/schemas/OrganizationalUnit"
+        },
+        {
+          "$ref": "#/components/schemas/PublicOrganization"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organization": "#/components/schemas/Organization",
+          "OrganizationalUnit": "#/components/schemas/OrganizationalUnit",
+          "PublicOrganization": "#/components/schemas/PublicOrganization"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type",
+    "label"
+  ]
+}

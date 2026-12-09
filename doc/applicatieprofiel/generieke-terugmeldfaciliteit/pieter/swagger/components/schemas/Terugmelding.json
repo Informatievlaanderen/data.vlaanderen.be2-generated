@@ -1,0 +1,193 @@
+{
+  "title": "Terugmelding",
+  "type": "object",
+  "description": "Een terugmelding kan gebruikt worden om bijvoorbeeld een foutief adres te melden op een website of een fout in de digitale weergave van een diploma.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Terugmelding)",
+      "pattern": "^Terugmelding$"
+    },
+    "samenvatting": {
+      "$ref": "#/components/schemas/Terugmelding.samenvatting"
+    },
+    "titel": {
+      "$ref": "#/components/schemas/Terugmelding.titel"
+    },
+    "webpagina": {
+      "$ref": "#/components/schemas/Terugmelding.webpagina"
+    },
+    "heeftBody": {
+      "type": "array",
+      "description": "Het object van deze associatie is een resource die de body van de Melding beschrijft (MeldingBody). Lijst van MeldingBody items.",
+      "items": {
+        "$ref": "#/components/schemas/MeldingBody"
+      },
+      "minItems": 1
+    },
+    "heeftStatus": {
+      "type": "array",
+      "description": "De Status verbonden aan de Melding. Lijst van Meldingstatus items.",
+      "items": {
+        "$ref": "#/components/schemas/Meldingstatus"
+      },
+      "minItems": 1
+    },
+    "meldingstype": {
+      "type": "array",
+      "description": "De relatie tussen de Melding en het Meldingstype dat gebruikt worden om de melding te categoriseren. Er wordt verwacht dat het meldingstype gedefinieerd is in een codelijst. Het bepalen en ontlsuiten van deze codelijst kan applicatie-specifiek worden ingevuld. Lijst van Meldingstype items.",
+      "items": {
+        "$ref": "#/components/schemas/Meldingstype"
+      },
+      "minItems": 1
+    },
+    "meldingsapplicatie": {
+      "$ref": "#/components/schemas/Applicatie"
+    },
+    "heeftDoelwit": {
+      "type": "array",
+      "description": "De relatie tussen de Melding en het doelwit, het Meldingsobject waarop de melding slaat. Lijst van Meldingsobject items.",
+      "items": {
+        "$ref": "#/components/schemas/Meldingsobject"
+      },
+      "minItems": 1
+    },
+    "melder": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Applicatie"
+        },
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        },
+        {
+          "$ref": "#/components/schemas/Hoedanigheid"
+        },
+        {
+          "$ref": "#/components/schemas/Persoon"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Applicatie": "#/components/schemas/Applicatie",
+          "Organisatie": "#/components/schemas/Organisatie",
+          "Hoedanigheid": "#/components/schemas/Hoedanigheid",
+          "Persoon": "#/components/schemas/Persoon"
+        }
+      }
+    },
+    "behandelaar": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Applicatie"
+        },
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        },
+        {
+          "$ref": "#/components/schemas/Hoedanigheid"
+        },
+        {
+          "$ref": "#/components/schemas/Persoon"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Applicatie": "#/components/schemas/Applicatie",
+          "Organisatie": "#/components/schemas/Organisatie",
+          "Hoedanigheid": "#/components/schemas/Hoedanigheid",
+          "Persoon": "#/components/schemas/Persoon"
+        }
+      }
+    },
+    "indiener": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Applicatie"
+        },
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        },
+        {
+          "$ref": "#/components/schemas/Hoedanigheid"
+        },
+        {
+          "$ref": "#/components/schemas/Persoon"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Applicatie": "#/components/schemas/Applicatie",
+          "Organisatie": "#/components/schemas/Organisatie",
+          "Hoedanigheid": "#/components/schemas/Hoedanigheid",
+          "Persoon": "#/components/schemas/Persoon"
+        }
+      }
+    },
+    "betrokkene": {
+      "type": "array",
+      "description": "Agent die als derde belang heeft bij de Melding of geïmpacteerd is door de behandeling ervan. Bijvoorbeeld indien de melding werd aangemaakt door een derde, bijvoorbeeld een ambtenaar van de gemeente op vraag van een burger. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Applicatie"
+          },
+          {
+            "$ref": "#/components/schemas/Organisatie"
+          },
+          {
+            "$ref": "#/components/schemas/Hoedanigheid"
+          },
+          {
+            "$ref": "#/components/schemas/Persoon"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Applicatie": "#/components/schemas/Applicatie",
+            "Organisatie": "#/components/schemas/Organisatie",
+            "Hoedanigheid": "#/components/schemas/Hoedanigheid",
+            "Persoon": "#/components/schemas/Persoon"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "meldingsorganisatie": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        },
+        {
+          "$ref": "#/components/schemas/OrganisatieEenheid"
+        },
+        {
+          "$ref": "#/components/schemas/PubliekeOrganisatie"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organisatie": "#/components/schemas/Organisatie",
+          "OrganisatieEenheid": "#/components/schemas/OrganisatieEenheid",
+          "PubliekeOrganisatie": "#/components/schemas/PubliekeOrganisatie"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type",
+    "titel",
+    "meldingstype",
+    "behandelaar",
+    "indiener"
+  ]
+}

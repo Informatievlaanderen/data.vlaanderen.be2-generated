@@ -1,0 +1,72 @@
+{
+  "title": "Meldingsobject",
+  "type": "object",
+  "description": "Het Meldingsobject identificeert een resource,een specifiek deel van een resource,een bepaalde representatie van een resource of een combinatie hiervan welke gebruikt wordt binnen de Melding.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Meldingsobject)",
+      "pattern": "^Meldingsobject$"
+    },
+    "gerelateerdeBody": {
+      "$ref": "#/components/schemas/Codelijst"
+    },
+    "heeftEigenschap": {
+      "type": "array",
+      "description": "Refereert naar een Eigenschap die deel uitmaakt van het Meldingsobject. Lijst van MeldingsobjectAttribuut items.",
+      "items": {
+        "$ref": "#/components/schemas/MeldingsobjectAttribuut"
+      },
+      "minItems": 1
+    },
+    "heeftStatus": {
+      "type": "array",
+      "description": "De Status verbonden aan het Meldingsobject. Wanneer voor de melding meerdere Meldingsobjecten werden meegegeven die elk door andere Agents worden afgehandeld laat deze eigenschap toe om per Meldingsobject een status mee te geven. De Status van de Melding kan pas behandeld zijn als alle Meldingsobjecten behandeld werden. Lijst van Meldingstatus items.",
+      "items": {
+        "$ref": "#/components/schemas/Meldingstatus"
+      },
+      "minItems": 1
+    },
+    "behandelaar": {
+      "type": "array",
+      "description": "Agent die werd aangewezen om het meldingsobject op te volgen en af te handelen. Lijst van Organisatie items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organisatie"
+          },
+          {
+            "$ref": "#/components/schemas/OrganisatieEenheid"
+          },
+          {
+            "$ref": "#/components/schemas/PubliekeOrganisatie"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organisatie": "#/components/schemas/Organisatie",
+            "OrganisatieEenheid": "#/components/schemas/OrganisatieEenheid",
+            "PubliekeOrganisatie": "#/components/schemas/PubliekeOrganisatie"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "heeftToestand": {
+      "$ref": "#/components/schemas/TijdToestand"
+    },
+    "heeftBron": {
+      "$ref": "#/components/schemas/Dataset"
+    }
+  },
+  "required": [
+    "@type",
+    "behandelaar",
+    "heeftBron"
+  ]
+}

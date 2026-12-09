@@ -1,0 +1,56 @@
+{
+  "title": "Dataset",
+  "type": "object",
+  "description": "The Dataset class describes the data source to which the feedback relates.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Dataset)",
+      "pattern": "^Dataset$"
+    },
+    "description": {
+      "$ref": "#/components/schemas/Dataset.description"
+    },
+    "title": {
+      "$ref": "#/components/schemas/Dataset.title"
+    },
+    "sourceHolder": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organization"
+        },
+        {
+          "$ref": "#/components/schemas/OrganizationalUnit"
+        },
+        {
+          "$ref": "#/components/schemas/PublicOrganization"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organization": "#/components/schemas/Organization",
+          "OrganizationalUnit": "#/components/schemas/OrganizationalUnit",
+          "PublicOrganization": "#/components/schemas/PublicOrganization"
+        }
+      }
+    },
+    "property": {
+      "type": "array",
+      "description": "Refers to the Property that is part of the Dataset. Lijst van Property items.",
+      "items": {
+        "$ref": "#/components/schemas/Property"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "description",
+    "title"
+  ]
+}

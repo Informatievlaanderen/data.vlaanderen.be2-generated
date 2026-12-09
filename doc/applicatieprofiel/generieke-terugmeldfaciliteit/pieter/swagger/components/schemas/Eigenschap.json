@@ -1,0 +1,59 @@
+{
+  "title": "Eigenschap",
+  "type": "object",
+  "description": "De klasse voor het beschrijven van de data velden waaruit een dataset bestaat.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Eigenschap)",
+      "pattern": "^Eigenschap$"
+    },
+    "label": {
+      "$ref": "#/components/schemas/Eigenschap.label"
+    },
+    "meldbaar": {
+      "$ref": "#/components/schemas/Eigenschap.meldbaar"
+    },
+    "verplicht": {
+      "$ref": "#/components/schemas/Eigenschap.verplicht"
+    },
+    "bronhouder": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        },
+        {
+          "$ref": "#/components/schemas/OrganisatieEenheid"
+        },
+        {
+          "$ref": "#/components/schemas/PubliekeOrganisatie"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organisatie": "#/components/schemas/Organisatie",
+          "OrganisatieEenheid": "#/components/schemas/OrganisatieEenheid",
+          "PubliekeOrganisatie": "#/components/schemas/PubliekeOrganisatie"
+        }
+      }
+    },
+    "mogelijkeWaarden": {
+      "type": "array",
+      "description": "Associeert de Eigenschap met een exhaustieve lijst aan mogelijk waarden (bijvoorbeeld een codelijst). Het is aangeraden de mogelijke waarden voor te stellen als een skos:ConceptScheme (https://www.w3.org/TR/skos-primer/). Lijst van Concept items.",
+      "items": {
+        "$ref": "#/components/schemas/Concept"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "label",
+    "meldbaar"
+  ]
+}
