@@ -2,6 +2,28 @@
 
 #||# -------------------------------------  
 
+#||#  update the translation file from the memory
+
+#||# 
+
+#||# command: node /app/translation-json-generator.js -i /tmp/workspace/report4/doc/vocabularium/melding/pieter/all-melding.jsonld -t /tmp/workspace/autotranslation/doc/vocabularium/melding/pieter/melding_en.json -m nl -g en-t-nl -o /tmp/workspace/report4/doc/vocabularium/melding/pieter/translation_input/melding_en.json -p '#||# '  
+
+#||# start reading  
+
+#||# done  
+
+#||# start processing  
+
+#||# create new translation file with existing translations included  
+
+http://www.w3.org/2004/02/skos/core#Concept
+
+new term introduced, no translation found
+
+#||# Write complete  
+
+#||# the file was saved to: /tmp/workspace/report4/doc/vocabularium/melding/pieter/translation_input/melding_en.json  
+
 #||# 
 
 #||#  autotranslate the translation file for language en
@@ -16,7 +38,7 @@
 
 #||# start translating json  
 
-#||# Number of calls: 38  
+#||# Number of calls: 2  
 
 #||# start writing file /tmp/workspace/report4/doc/vocabularium/melding/pieter/autotranslation/melding_en.json  
 
@@ -26,59 +48,17 @@
 
 #||# 
 
-#||# command: node /app/autotranslateJ2.js -i generieke-terugmeldfaciliteit-ap.j2 -o /tmp/workspace/report4/doc/vocabularium/melding/pieter/autotranslation/generieke-terugmeldfaciliteit-ap_en.j2 -s *** -m nl -g en -p '#||# '  
-
-start reading file generieke-terugmeldfaciliteit-ap.j2
-
-#||#  start converting filename in extend blocks
-
-#||# ap2
-
-#||#  filename does not contains language reference
-
-start translating blocks
-
-start writing file /tmp/workspace/report4/doc/vocabularium/melding/pieter/autotranslation/generieke-terugmeldfaciliteit-ap_en.j2
-
 #||# 
 
 #||#  autotranslate the J2 templates for language en
 
 #||# 
 
-#||# command: node /app/autotranslateJ2.js -i issue-tracking-voor-burgers-en-organisaties-ap.j2 -o /tmp/workspace/report4/doc/vocabularium/melding/pieter/autotranslation/issue-tracking-voor-burgers-en-organisaties-ap_en.j2 -s *** -m nl -g en -p '#||# '  
-
-start reading file issue-tracking-voor-burgers-en-organisaties-ap.j2
-
-#||#  start converting filename in extend blocks
-
-#||# ap2
-
-#||#  filename does not contains language reference
-
-start translating blocks
-
-start writing file /tmp/workspace/report4/doc/vocabularium/melding/pieter/autotranslation/issue-tracking-voor-burgers-en-organisaties-ap_en.j2
-
 #||# 
 
 #||#  autotranslate the J2 templates for language en
 
 #||# 
-
-#||# command: node /app/autotranslateJ2.js -i melding-voc.j2 -o /tmp/workspace/report4/doc/vocabularium/melding/pieter/autotranslation/melding-voc_en.j2 -s *** -m nl -g en -p '#||# '  
-
-start reading file melding-voc.j2
-
-#||#  start converting filename in extend blocks
-
-#||# voc2
-
-#||#  filename does not contains language reference
-
-start translating blocks
-
-start writing file /tmp/workspace/report4/doc/vocabularium/melding/pieter/autotranslation/melding-voc_en.j2
 
 #||# command: node /app/report_lines_links.js -i /tmp/workspace/report4/doc/vocabularium/melding/pieter/all-melding.jsonld -o /tmp/reportlines  
 
