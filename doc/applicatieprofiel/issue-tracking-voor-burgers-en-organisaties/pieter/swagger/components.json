@@ -1,0 +1,608 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Components of OpenAPI",
+    "description": "This",
+    "version": "1.0.0"
+  },
+  "components": {
+    "schemas": {
+      "Applicatie": {
+        "title": "Applicatie",
+        "type": "object",
+        "description": "Een artificiële agent in een softwareomgeving.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Applicatie)",
+            "pattern": "^Applicatie$"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Melding.samenvatting": {
+        "title": "Melding.samenvatting",
+        "description": "Een samenvatting van de Melding. Deze eigenschap kan gebruikt worden als een tekstveld om de Melding en de informatie die eraan gekoppeld is samen te vatten en de behandeling ervan te vergemakkelijken.",
+        "type": "string"
+      },
+      "Melding.titel": {
+        "title": "Melding.titel",
+        "description": "De titel van de Melding.",
+        "type": "string"
+      },
+      "Melding.webpagina": {
+        "title": "Melding.webpagina",
+        "description": "Een doorverwijzing naar een webpagina over deze Melding. Deze eigenschap kan gebruikt worden om een gebruiker door te verwijzen naar een applicatie waar de actuele status van de Melding kan geraadpleegd worden.",
+        "type": "string",
+        "format": "uri"
+      },
+      "Melding": {
+        "title": "Melding",
+        "type": "object",
+        "description": "Beschrijft de melding van een probleem of een vaststelling die mogelijks aanleiding geeft tot een actie van de overheid.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Melding)",
+            "pattern": "^Melding$"
+          },
+          "samenvatting": {
+            "$ref": "#/components/schemas/Melding.samenvatting"
+          },
+          "titel": {
+            "$ref": "#/components/schemas/Melding.titel"
+          },
+          "webpagina": {
+            "$ref": "#/components/schemas/Melding.webpagina"
+          },
+          "heeftBody": {
+            "type": "array",
+            "description": "Het object van deze associatie is een resource die de body van de Melding beschrijft (MeldingBody). Lijst van MeldingBody items.",
+            "items": {
+              "$ref": "#/components/schemas/MeldingBody"
+            },
+            "minItems": 1
+          },
+          "heeftStatus": {
+            "type": "array",
+            "description": "De Status verbonden aan de Melding. Lijst van Meldingstatus items.",
+            "items": {
+              "$ref": "#/components/schemas/Meldingstatus"
+            },
+            "minItems": 1
+          },
+          "meldingstype": {
+            "type": "array",
+            "description": "De relatie tussen de Melding en het Meldingstype dat gebruikt worden om de melding te categoriseren. Er wordt verwacht dat het meldingstype gedefinieerd is in een codelijst. Het bepalen en ontlsuiten van deze codelijst kan applicatie-specifiek worden ingevuld. Lijst van Meldingstype items.",
+            "items": {
+              "$ref": "#/components/schemas/Meldingstype"
+            },
+            "minItems": 1
+          },
+          "meldingsapplicatie": {
+            "$ref": "#/components/schemas/Applicatie"
+          },
+          "indiener": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Applicatie"
+              },
+              {
+                "$ref": "#/components/schemas/Hoedanigheid"
+              },
+              {
+                "$ref": "#/components/schemas/Organisatie"
+              },
+              {
+                "$ref": "#/components/schemas/Persoon"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "@type",
+              "mapping": {
+                "Applicatie": "#/components/schemas/Applicatie",
+                "Hoedanigheid": "#/components/schemas/Hoedanigheid",
+                "Organisatie": "#/components/schemas/Organisatie",
+                "Persoon": "#/components/schemas/Persoon"
+              }
+            }
+          },
+          "betrokkene": {
+            "type": "array",
+            "description": "Agent die belang heeft bij de Melding of geïmpacteerd is door de behandeling ervan. Bijvoorbeeld indien de melding werd aangemaakt door een derde, bijvoorbeeld een ambtenaar van de gemeente op vraag van een burger. Lijst van Agent items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Applicatie"
+                },
+                {
+                  "$ref": "#/components/schemas/Hoedanigheid"
+                },
+                {
+                  "$ref": "#/components/schemas/Organisatie"
+                },
+                {
+                  "$ref": "#/components/schemas/Persoon"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Applicatie": "#/components/schemas/Applicatie",
+                  "Hoedanigheid": "#/components/schemas/Hoedanigheid",
+                  "Organisatie": "#/components/schemas/Organisatie",
+                  "Persoon": "#/components/schemas/Persoon"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "behandelaar": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Applicatie"
+              },
+              {
+                "$ref": "#/components/schemas/Hoedanigheid"
+              },
+              {
+                "$ref": "#/components/schemas/Organisatie"
+              },
+              {
+                "$ref": "#/components/schemas/Persoon"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "@type",
+              "mapping": {
+                "Applicatie": "#/components/schemas/Applicatie",
+                "Hoedanigheid": "#/components/schemas/Hoedanigheid",
+                "Organisatie": "#/components/schemas/Organisatie",
+                "Persoon": "#/components/schemas/Persoon"
+              }
+            }
+          },
+          "meldingsorganisatie": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Organisatie"
+              },
+              {
+                "$ref": "#/components/schemas/OrganisatieEenheid"
+              },
+              {
+                "$ref": "#/components/schemas/PubliekeOrganisatie"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "@type",
+              "mapping": {
+                "Organisatie": "#/components/schemas/Organisatie",
+                "OrganisatieEenheid": "#/components/schemas/OrganisatieEenheid",
+                "PubliekeOrganisatie": "#/components/schemas/PubliekeOrganisatie"
+              }
+            }
+          }
+        },
+        "required": [
+          "@type",
+          "titel",
+          "meldingstype",
+          "indiener",
+          "behandelaar"
+        ]
+      },
+      "Hoedanigheid": {
+        "title": "Hoedanigheid",
+        "type": "object",
+        "description": "Agent met een Functie.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Hoedanigheid)",
+            "pattern": "^Hoedanigheid$"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Organisatie": {
+        "title": "Organisatie",
+        "type": "object",
+        "description": "Een aantal mensen georganiseerd in een gemeenschap of andere sociale, commerciële of politieke structuur. De groep heeft een gemeenschappelijk doel of bestaanreden die de individuele leden ervan overstijgt en kan handelen als Agent. Een organisatie heeft dikwijls een hiërarchische structuur.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Organisatie)",
+            "pattern": "^Organisatie$"
+          },
+          "heeftEenheid": {
+            "type": "array",
+            "description": "Verwijst naar een organisatie-eenheid die deel uitmaakt van de organisatie, bijvoorbeeld een afdeling.\t. Lijst van OrganisatieEenheid items.",
+            "items": {
+              "$ref": "#/components/schemas/OrganisatieEenheid"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "OrganisatieEenheid": {
+        "title": "OrganisatieEenheid",
+        "type": "object",
+        "description": "Een organisatie zoals een afdeling of dienst die deel uitmaakt van de grotere organisatie en zijn bestaansreden daaraan ontleent. Heeft geen juridische status op zich.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse OrganisatieEenheid)",
+            "pattern": "^OrganisatieEenheid$"
+          },
+          "isEenheidVan": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Organisatie"
+              },
+              {
+                "$ref": "#/components/schemas/OrganisatieEenheid"
+              },
+              {
+                "$ref": "#/components/schemas/PubliekeOrganisatie"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "@type",
+              "mapping": {
+                "Organisatie": "#/components/schemas/Organisatie",
+                "OrganisatieEenheid": "#/components/schemas/OrganisatieEenheid",
+                "PubliekeOrganisatie": "#/components/schemas/PubliekeOrganisatie"
+              }
+            }
+          },
+          "heeftEenheid": {
+            "type": "array",
+            "description": "Verwijst naar een organisatie-eenheid die deel uitmaakt van de organisatie, bijvoorbeeld een afdeling.\t. Lijst van OrganisatieEenheid items.",
+            "items": {
+              "$ref": "#/components/schemas/OrganisatieEenheid"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type",
+          "isEenheidVan"
+        ]
+      },
+      "PubliekeOrganisatie": {
+        "title": "PubliekeOrganisatie",
+        "type": "object",
+        "description": "Een Organisatie die volgens een wettelijk kader behoort tot de publieke sector,ongeacht het bestuursniveau waarop dat kader van kracht is.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse PubliekeOrganisatie)",
+            "pattern": "^PubliekeOrganisatie$"
+          },
+          "heeftEenheid": {
+            "type": "array",
+            "description": "Verwijst naar een organisatie-eenheid die deel uitmaakt van de organisatie, bijvoorbeeld een afdeling.\t. Lijst van OrganisatieEenheid items.",
+            "items": {
+              "$ref": "#/components/schemas/OrganisatieEenheid"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "GeregistreerdPersoon": {
+        "title": "GeregistreerdPersoon",
+        "type": "object",
+        "description": "Persoon waarvan de gegevens zijn ingeschreven in een register.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse GeregistreerdPersoon)",
+            "pattern": "^GeregistreerdPersoon$"
+          },
+          "registratie": {
+            "$ref": "#/components/schemas/Identificator"
+          }
+        },
+        "required": [
+          "@type",
+          "registratie"
+        ]
+      },
+      "Persoon": {
+        "title": "Persoon",
+        "type": "object",
+        "description": "Natuurlijk persoon.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Persoon)",
+            "pattern": "^Persoon$"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Meldingstatus.beschrijving": {
+        "title": "Meldingstatus.beschrijving",
+        "description": "Een beschrijving van de Status.",
+        "type": "string"
+      },
+      "Meldingstatus.statusdatum": {
+        "title": "Meldingstatus.statusdatum",
+        "description": "De datum van een Status.",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Meldingstatus": {
+        "title": "Meldingstatus",
+        "type": "object",
+        "description": "De Status van de Melding in het verwerkingsproces op een bepaald tijdstip.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Meldingstatus)",
+            "pattern": "^Meldingstatus$"
+          },
+          "beschrijving": {
+            "$ref": "#/components/schemas/Meldingstatus.beschrijving"
+          },
+          "statusdatum": {
+            "$ref": "#/components/schemas/Meldingstatus.statusdatum"
+          },
+          "statusType": {
+            "$ref": "#/components/schemas/Concept"
+          },
+          "statuswijzigingDoor": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Applicatie"
+              },
+              {
+                "$ref": "#/components/schemas/Hoedanigheid"
+              },
+              {
+                "$ref": "#/components/schemas/Organisatie"
+              },
+              {
+                "$ref": "#/components/schemas/Persoon"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "@type",
+              "mapping": {
+                "Applicatie": "#/components/schemas/Applicatie",
+                "Hoedanigheid": "#/components/schemas/Hoedanigheid",
+                "Organisatie": "#/components/schemas/Organisatie",
+                "Persoon": "#/components/schemas/Persoon"
+              }
+            }
+          }
+        },
+        "required": [
+          "@type",
+          "beschrijving",
+          "statusdatum",
+          "statusType",
+          "statuswijzigingDoor"
+        ]
+      },
+      "Geometrie.gml": {
+        "title": "Geometrie.gml",
+        "description": "Geometrie uitgedrukt in gml-formaat. Gebruik http://www.opengis.net/ont/geosparql#gmlLiteral als datatype.",
+        "type": "string"
+      },
+      "Geometrie.wkt": {
+        "title": "Geometrie.wkt",
+        "description": "Geometrie uitgedrukt in wkt-formaat. Gebruik http://www.opengis.net/ont/geosparql#wktLiteral als datatype.",
+        "type": "string"
+      },
+      "Geometrie": {
+        "title": "Geometrie",
+        "type": "object",
+        "description": "Vorm- en positiekenmerken van een object.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Geometrie)",
+            "pattern": "^Geometrie$"
+          },
+          "gml": {
+            "$ref": "#/components/schemas/Geometrie.gml"
+          },
+          "wkt": {
+            "$ref": "#/components/schemas/Geometrie.wkt"
+          }
+        },
+        "required": [
+          "@type",
+          "gml",
+          "wkt"
+        ]
+      },
+      "MeldingBody.beschrijving": {
+        "title": "MeldingBody.beschrijving",
+        "description": "Een tekstuele beschrijving van de melding. Deze eigenschap kan gebruikt worden om extra beschrijvende tekst mee te geven over het Meldingsobject.",
+        "type": "string"
+      },
+      "MeldingBody.bijlage": {
+        "title": "MeldingBody.bijlage",
+        "description": "Identificeert een resource die aan de MeldingsBody verbonden is en mogelijks speciale verwerking vraagt.\n. Via deze eigenschap is het mogelijk om bijvoorbeeld Foto's of PDF documenten te koppelen aan de Melding.",
+        "type": "string",
+        "format": "uri"
+      },
+      "MeldingBody": {
+        "title": "MeldingBody",
+        "type": "object",
+        "description": "De body van de Melding,deze omvat relevante informatie voor de verdere afhandeling van een melding.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse MeldingBody)",
+            "pattern": "^MeldingBody$"
+          },
+          "beschrijving": {
+            "$ref": "#/components/schemas/MeldingBody.beschrijving"
+          },
+          "bijlage": {
+            "$ref": "#/components/schemas/MeldingBody.bijlage"
+          },
+          "geometrie": {
+            "$ref": "#/components/schemas/Geometrie"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      }
+    },
+    "links": {
+      "Melding.heeftBody": {
+        "operationId": "MeldingGET",
+        "parameters": {
+          "id": "$response.body#/Melding.heeftBody/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `MeldingBody` op te halen."
+      },
+      "Melding.heeftStatus": {
+        "operationId": "MeldingGET",
+        "parameters": {
+          "id": "$response.body#/Melding.heeftStatus/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Meldingstatus` op te halen."
+      },
+      "Melding.meldingstype": {
+        "operationId": "MeldingGET",
+        "parameters": {
+          "id": "$response.body#/Melding.meldingstype/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Meldingstype` op te halen."
+      },
+      "Melding.meldingsapplicatie": {
+        "operationId": "MeldingGET",
+        "parameters": {
+          "id": "$response.body#/Melding.meldingsapplicatie/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Applicatie` op te halen."
+      },
+      "Melding.indiener": {
+        "operationId": "MeldingGET",
+        "parameters": {
+          "id": "$response.body#/Melding.indiener/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Agent` op te halen."
+      },
+      "Melding.betrokkene": {
+        "operationId": "MeldingGET",
+        "parameters": {
+          "id": "$response.body#/Melding.betrokkene/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Agent` op te halen."
+      },
+      "Melding.behandelaar": {
+        "operationId": "MeldingGET",
+        "parameters": {
+          "id": "$response.body#/Melding.behandelaar/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Agent` op te halen."
+      },
+      "Melding.meldingsorganisatie": {
+        "operationId": "MeldingGET",
+        "parameters": {
+          "id": "$response.body#/Melding.meldingsorganisatie/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Organisatie` op te halen."
+      },
+      "Organisatie.heeftEenheid": {
+        "operationId": "OrganisatieGET",
+        "parameters": {
+          "id": "$response.body#/Organisatie.heeftEenheid/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `OrganisatieEenheid` op te halen."
+      },
+      "OrganisatieEenheid.isEenheidVan": {
+        "operationId": "OrganisatieEenheidGET",
+        "parameters": {
+          "id": "$response.body#/OrganisatieEenheid.isEenheidVan/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Organisatie` op te halen."
+      },
+      "OrganisatieEenheid.heeftEenheid": {
+        "operationId": "OrganisatieEenheidGET",
+        "parameters": {
+          "id": "$response.body#/OrganisatieEenheid.heeftEenheid/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `OrganisatieEenheid` op te halen."
+      },
+      "PubliekeOrganisatie.heeftEenheid": {
+        "operationId": "PubliekeOrganisatieGET",
+        "parameters": {
+          "id": "$response.body#/PubliekeOrganisatie.heeftEenheid/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `OrganisatieEenheid` op te halen."
+      },
+      "GeregistreerdPersoon.registratie": {
+        "operationId": "GeregistreerdPersoonGET",
+        "parameters": {
+          "id": "$response.body#/GeregistreerdPersoon.registratie/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Identificator` op te halen."
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "title": "MessageStatus",
+  "type": "object",
+  "description": "The Status of the Notification in the processing process at a specific point in time.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse MessageStatus)",
+      "pattern": "^MessageStatus$"
+    },
+    "description": {
+      "$ref": "#/components/schemas/MessageStatus.description"
+    },
+    "statusDate": {
+      "$ref": "#/components/schemas/MessageStatus.statusDate"
+    },
+    "statusType": {
+      "$ref": "#/components/schemas/Concept"
+    },
+    "statusChangeBy": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organization"
+        },
+        {
+          "$ref": "#/components/schemas/Application"
+        },
+        {
+          "$ref": "#/components/schemas/Status"
+        },
+        {
+          "$ref": "#/components/schemas/Person"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organization": "#/components/schemas/Organization",
+          "Application": "#/components/schemas/Application",
+          "Status": "#/components/schemas/Status",
+          "Person": "#/components/schemas/Person"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type",
+    "description",
+    "statusDate",
+    "statusType",
+    "statusChangeBy"
+  ]
+}

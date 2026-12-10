@@ -1,0 +1,38 @@
+{% extends "ap2_en.j2" %}
+
+{% block summary %}
+<p>This application profile describes an information model for the government to receive feedback in a structured way from citizens and entrepreneurs. A feedback report describes errors or incompleteness in digital data sources that may lead to government action, such as modifying a record in a particular database.</p>
+<p>A Report, like the generic <a href="https://data.vlaanderen.be/ns/melding#Melding">Report</a> of which it is a specialization, also consists of, among other things, a title, a summary, and a body. The Reporting Body allows you to provide extra information regarding the report, for example a geometry of a location or affected area, extra descriptive text, or attachments in the form of photos or scanned documents. A report can also go through one or more Report statuses. As a proposed code list, reference is made to the list of possible statuses from the Generic Reporting Facility (GTMF) of Information Flanders. Furthermore, various Agents act for reports that play a role in handling the report, such as a reporter, submitter, handler...</p>
+
+<p>Specific to a Feedback is the relationship with a Notification object that is the target of the Feedback. A Notification Object identifies a resource or a specific part of a resource to which the Feedback applies, and allows a suggested or corrected value to be provided. For example, a Feedback regarding an error in the Address Register will contain as a Notification Object a particular record in which the error was determined, or a specific part of it, such as the house number. A Notification Object therefore has a certain source (in our example, the Address Register), specified in this model as a Dataset. Additionally, a Notification Object has a TimeState that provides information about the time at which the Notification Object should be interpreted, based on a date of determination (of the error or incompleteness). A Reporting Object can have a specific handler who is responsible for its follow-up and handling. When a Feedback relates to multiple Reporting Objects, each Reporting Object can be assigned a different handler. In the latter case, a status at the Reporting Object level will also be possible, which must be translated into a status at the Feedback level via certain business rules. These business rules are application-specific and therefore fall outside the scope of this information model. The proposed code list again refers to the list of possible statuses from the Generic Feedback Facility (GTMF) of Information Flanders.</p>
+
+<p>In this information model, the Dataset is further specified using a title and a description. Additionally, a Dataset can contain a number of Properties, which may or may not be reported on. This description of the dataset and its underlying structure allow (1) automatic input forms for new feedback to be generated in a front-end application and (2) automatic dispatch of feedback based on the source holder assigned to a particular property or based on the content of a particular Property. The content of a Property can be defined as a list of possible values, displayed in the Information Model as Drafts.</p>
+{% endblock %}
+
+{% block status %}
+<p>This application profile is intended to clarify the specific use of entities relevant to the described application.</p>
+<p>On 08/11/2018, this document was recognized as a Standard by the OSLO Data Standards working group. This standard has the status of 'voluntary to be applied'.</p>
+<p>Feedback on this specification can be given as a topic in our <a href="https://github.com/Informatievlaanderen/OSLO-Public-Discussion">public review discussion list</a>.</p>
+{% endblock %}
+
+{% block conformance %}
+<p>An application profile is a data exchange specification that introduces additional restrictions for applying vocabulary. 
+Such additional restrictions may include the following elements:</p>
+<p>
+<ul>
+<li>refinement of terminology (classes and properties) consistent with the semantics from the relevant specifications with a specific purpose of use;</li>
+<li>External terminology (classes and properties) used for new/additional terms that do not appear in existing vocabularies.</li>
+</ul>
+</p>
+<p>To comply with this application profile, an implementation requires that:</p>
+<p>
+<ul>
+<li>MUST For each class, always contain the properties that have at least cardinality 1.</li>
+<li>MAY NOT contain more than 1 instance of properties with 1 as maximum cardinality.</li>
+<li>MAY use terminology (classes and properties) in a way consistent with its semantics (definition, usage, domain, and scope).</li>
+<li>MAY NOT use terminology from other controlled vocabularies than that defined in this application profile.</li>
+<li>MAG can be extended with classes and properties from other data models (vocabularia) that do not overlap with terminology from this application profile.</li>
+</ul>
+</p>  
+{% endblock %}
+

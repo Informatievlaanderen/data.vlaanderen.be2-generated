@@ -1,0 +1,160 @@
+{
+  "title": "Melding",
+  "type": "object",
+  "description": "Beschrijft de melding van een probleem of een vaststelling die mogelijks aanleiding geeft tot een actie van de overheid.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Melding)",
+      "pattern": "^Melding$"
+    },
+    "samenvatting": {
+      "$ref": "#/components/schemas/Melding.samenvatting"
+    },
+    "titel": {
+      "$ref": "#/components/schemas/Melding.titel"
+    },
+    "webpagina": {
+      "$ref": "#/components/schemas/Melding.webpagina"
+    },
+    "heeftBody": {
+      "type": "array",
+      "description": "Het object van deze associatie is een resource die de body van de Melding beschrijft (MeldingBody). Lijst van MeldingBody items.",
+      "items": {
+        "$ref": "#/components/schemas/MeldingBody"
+      },
+      "minItems": 1
+    },
+    "heeftStatus": {
+      "type": "array",
+      "description": "De Status verbonden aan de Melding. Lijst van Meldingstatus items.",
+      "items": {
+        "$ref": "#/components/schemas/Meldingstatus"
+      },
+      "minItems": 1
+    },
+    "meldingstype": {
+      "type": "array",
+      "description": "De relatie tussen de Melding en het Meldingstype dat gebruikt worden om de melding te categoriseren. Er wordt verwacht dat het meldingstype gedefinieerd is in een codelijst. Het bepalen en ontlsuiten van deze codelijst kan applicatie-specifiek worden ingevuld. Lijst van Meldingstype items.",
+      "items": {
+        "$ref": "#/components/schemas/Meldingstype"
+      },
+      "minItems": 1
+    },
+    "meldingsapplicatie": {
+      "$ref": "#/components/schemas/Applicatie"
+    },
+    "indiener": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Applicatie"
+        },
+        {
+          "$ref": "#/components/schemas/Hoedanigheid"
+        },
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        },
+        {
+          "$ref": "#/components/schemas/Persoon"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Applicatie": "#/components/schemas/Applicatie",
+          "Hoedanigheid": "#/components/schemas/Hoedanigheid",
+          "Organisatie": "#/components/schemas/Organisatie",
+          "Persoon": "#/components/schemas/Persoon"
+        }
+      }
+    },
+    "betrokkene": {
+      "type": "array",
+      "description": "Agent die belang heeft bij de Melding of geïmpacteerd is door de behandeling ervan. Bijvoorbeeld indien de melding werd aangemaakt door een derde, bijvoorbeeld een ambtenaar van de gemeente op vraag van een burger. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Applicatie"
+          },
+          {
+            "$ref": "#/components/schemas/Hoedanigheid"
+          },
+          {
+            "$ref": "#/components/schemas/Organisatie"
+          },
+          {
+            "$ref": "#/components/schemas/Persoon"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Applicatie": "#/components/schemas/Applicatie",
+            "Hoedanigheid": "#/components/schemas/Hoedanigheid",
+            "Organisatie": "#/components/schemas/Organisatie",
+            "Persoon": "#/components/schemas/Persoon"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "behandelaar": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Applicatie"
+        },
+        {
+          "$ref": "#/components/schemas/Hoedanigheid"
+        },
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        },
+        {
+          "$ref": "#/components/schemas/Persoon"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Applicatie": "#/components/schemas/Applicatie",
+          "Hoedanigheid": "#/components/schemas/Hoedanigheid",
+          "Organisatie": "#/components/schemas/Organisatie",
+          "Persoon": "#/components/schemas/Persoon"
+        }
+      }
+    },
+    "meldingsorganisatie": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        },
+        {
+          "$ref": "#/components/schemas/OrganisatieEenheid"
+        },
+        {
+          "$ref": "#/components/schemas/PubliekeOrganisatie"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organisatie": "#/components/schemas/Organisatie",
+          "OrganisatieEenheid": "#/components/schemas/OrganisatieEenheid",
+          "PubliekeOrganisatie": "#/components/schemas/PubliekeOrganisatie"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type",
+    "titel",
+    "meldingstype",
+    "indiener",
+    "behandelaar"
+  ]
+}

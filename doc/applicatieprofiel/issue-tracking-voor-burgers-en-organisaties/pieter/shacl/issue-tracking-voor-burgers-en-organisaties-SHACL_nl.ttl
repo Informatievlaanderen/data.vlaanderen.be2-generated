@@ -1,0 +1,399 @@
+@prefix as: <https://www.w3.org/ns/activitystreams#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix shacl: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#> rdfs:member <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#ApplicatieShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#AgentShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#MeldingShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#HoedanigheidShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#OrganisatieShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#OrganisatieEenheidShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#PubliekeOrganisatieShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#GeregistreerdPersoonShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#PersoonShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#StringShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#URIShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#MeldingstatusShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#DateTimeShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#GeometrieShape>,
+    <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#MeldingBodyShape> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#AgentShape> a shacl:NodeShape;
+  rdfs:label "Agent"@nl;
+  rdfs:comment "Iemand die of iets dat kan handelen of een effect kan teweeg brengen."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Agent>;
+  shacl:closed false;
+  shacl:targetClass <https://data.vlaanderen.be/ns/melding#Applicatie>,
+    dc:Agent,
+    <https://data.vlaanderen.be/ns/organisatie#Hoedanigheid>,
+    <https://www.w3.org/ns/org#Organization>,
+    org:OrganizationalUnit,
+    <http://data.europa.eu/m8g/PublicOrganisation>,
+    <http://www.w3.org/ns/person#Person>,
+    <https://data.vlaanderen.be/ns/persoon#GeregistreerdPersoon> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#ApplicatieShape> a shacl:NodeShape;
+  rdfs:label "Applicatie"@nl;
+  rdfs:comment "Een artificiële agent in een softwareomgeving."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Applicatie>;
+  shacl:closed false;
+  shacl:targetClass <https://data.vlaanderen.be/ns/melding#Applicatie> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#DateTimeShape> a shacl:NodeShape;
+  rdfs:label "DateTime";
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#DateTime>;
+  shacl:closed false;
+  shacl:targetClass xsd:dateTime .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#GeometrieShape> a shacl:NodeShape;
+  rdfs:label "Geometrie"@nl;
+  <http://purl.org/vocab/vann/usageNote> "Beschrijft deze kenmerken door middel van punten,lijnen,polygonen en coördinaten."@nl;
+  rdfs:comment "Vorm- en positiekenmerken van een object."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Geometrie>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "gml"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Gebruik http://www.opengis.net/ont/geosparql#gmlLiteral als datatype."@nl;
+    rdfs:comment "Geometrie uitgedrukt in gml-formaat."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Geometrie.Gml>;
+    shacl:description "Geometrie uitgedrukt in gml-formaat."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "gml"@nl;
+    shacl:nodeKind shacl:Literal;
+    shacl:path <http://www.opengis.net/ont/geosparql#asGML>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "wkt"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Gebruik http://www.opengis.net/ont/geosparql#wktLiteral als datatype."@nl;
+    rdfs:comment "Geometrie uitgedrukt in wkt-formaat."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Geometrie.Wkt>;
+    shacl:description "Geometrie uitgedrukt in wkt-formaat."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "wkt"@nl;
+    shacl:nodeKind shacl:Literal;
+    shacl:path <http://www.opengis.net/ont/geosparql#asWKT>
+  ];
+  shacl:targetClass <http://www.w3.org/ns/locn#Geometry> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#GeregistreerdPersoonShape> a shacl:NodeShape;
+  rdfs:label "GeregistreerdPersoon"@nl;
+  <http://purl.org/vocab/vann/usageNote> "Doorgaans is dit register een bevolkingsregister maar het kan bijvoorbeeld ook een kiesregister zijn. De ingeschreven gegevens hebben betrekking op de identeit (bijvoorbeeld naam en voornaam) en de Verblijfplaats van de persoon en op belangrijke levensgebeurtenissen zoals geboor."@nl;
+  rdfs:comment "Persoon waarvan de gegevens zijn ingeschreven in een register."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#GeregistreerdPersoon>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "registratie"@nl;
+    rdfs:comment "Identificatiecode van de persoon in het register."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#GeregistreerdPersoon.Registratie>;
+    shacl:class <http://www.w3.org/ns/adms#Identifier>;
+    shacl:description "Identificatiecode van de persoon in het register."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "registratie"@nl;
+    shacl:path <http://data.vlaanderen.be/ns/persoon#registratie>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/persoon#GeregistreerdPersoon> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#HoedanigheidShape> a shacl:NodeShape;
+  rdfs:label "Hoedanigheid"@nl;
+  <http://purl.org/vocab/vann/usageNote> "Laat een Functie toe om te handelen,bijvoorbeeld in het kader van een Dienstverlening (bijvoorbeeld diversiteitsplan wordt opgemaakt door diversieteitsambtenaar)."@nl;
+  rdfs:comment "Agent met een Functie."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Hoedanigheid>;
+  shacl:closed false;
+  shacl:targetClass <https://data.vlaanderen.be/ns/organisatie#Hoedanigheid> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#MeldingBodyShape> a shacl:NodeShape;
+  rdfs:label "MeldingBody"@nl;
+  rdfs:comment "De body van de Melding,deze omvat relevante informatie voor de verdere afhandeling van een melding."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#MeldingBody>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "beschrijving"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Deze eigenschap kan gebruikt worden om extra beschrijvende tekst mee te geven over het Meldingsobject."@nl;
+    rdfs:comment "Een tekstuele beschrijving van de melding."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#MeldingBody.Beschrijving>;
+    shacl:datatype xsd:string;
+    shacl:description "Een tekstuele beschrijving van de melding."@nl;
+    shacl:maxCount 1;
+    shacl:name "beschrijving"@nl;
+    shacl:path dc:description
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "bijlage"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Via deze eigenschap is het mogelijk om bijvoorbeeld Foto's of PDF documenten te koppelen aan de Melding."@nl;
+    rdfs:comment """Identificeert een resource die aan de MeldingsBody verbonden is en mogelijks speciale verwerking vraagt.
+."""@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#MeldingBody.Bijlage>;
+    shacl:datatype xsd:anyURI;
+    shacl:description """Identificeert een resource die aan de MeldingsBody verbonden is en mogelijks speciale verwerking vraagt.
+."""@nl;
+    shacl:maxCount 1;
+    shacl:name "bijlage"@nl;
+    shacl:path as:attachment
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "geometrie"@nl;
+    <http://purl.org/vocab/vann/usageNote> """Wanneer een Agent een Melding aanmaakt kan deze bijvoorbeeld een bounding box tekenen op een map. De geometrie hiervan kan weegegeven worden via de eigenschap geometrie van MeldingBody.
+."""@nl;
+    rdfs:comment "De relatie tussen de MeldingBody en een geometrie."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#MeldingBody.Geometrie>;
+    shacl:class <http://www.w3.org/ns/locn#Geometry>;
+    shacl:description "De relatie tussen de MeldingBody en een geometrie."@nl;
+    shacl:maxCount 1;
+    shacl:name "geometrie"@nl;
+    shacl:path <http://www.w3.org/ns/locn#geometry>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/melding#MeldingBody> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#MeldingShape> a shacl:NodeShape;
+  rdfs:label "Melding"@nl;
+  <http://purl.org/vocab/vann/usageNote> "De Melding kan gebruikt worden voor het capteren van feedback dat slaat op reële wereld objecten zoals een put in de weg of sluikstort."@nl;
+  rdfs:comment "Beschrijft de melding van een probleem of een vaststelling die mogelijks aanleiding geeft tot een actie van de overheid."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Melding>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "samenvatting"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Deze eigenschap kan gebruikt worden als een tekstveld om de Melding en de informatie die eraan gekoppeld is samen te vatten en de behandeling ervan te vergemakkelijken."@nl;
+    rdfs:comment "Een samenvatting van de Melding."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Melding.Samenvatting>;
+    shacl:datatype xsd:string;
+    shacl:description "Een samenvatting van de Melding."@nl;
+    shacl:maxCount 1;
+    shacl:name "samenvatting"@nl;
+    shacl:path as:summary
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "titel"@nl;
+    rdfs:comment "De titel van de Melding."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Melding.Titel>;
+    shacl:datatype xsd:string;
+    shacl:description "De titel van de Melding."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "titel"@nl;
+    shacl:path dc:title
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "webpagina"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Deze eigenschap kan gebruikt worden om een gebruiker door te verwijzen naar een applicatie waar de actuele status van de Melding kan geraadpleegd worden."@nl;
+    rdfs:comment "Een doorverwijzing naar een webpagina over deze Melding."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Melding.Webpagina>;
+    shacl:datatype xsd:anyURI;
+    shacl:description "Een doorverwijzing naar een webpagina over deze Melding."@nl;
+    shacl:maxCount 1;
+    shacl:name "webpagina"@nl;
+    shacl:path <https://data.vlaanderen.be/ns/melding#webpagina>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "heeftBody"@nl;
+    rdfs:comment "Het object van deze associatie is een resource die de body van de Melding beschrijft (MeldingBody)."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Melding.HeeftBody>;
+    shacl:class <https://data.vlaanderen.be/ns/melding#MeldingBody>;
+    shacl:description "Het object van deze associatie is een resource die de body van de Melding beschrijft (MeldingBody)."@nl;
+    shacl:name "heeftBody"@nl;
+    shacl:path oa:hasBody
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "heeftStatus"@nl;
+    rdfs:comment "De Status verbonden aan de Melding."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Melding.HeeftStatus>;
+    shacl:class <https://data.vlaanderen.be/ns/melding#Meldingstatus>;
+    shacl:description "De Status verbonden aan de Melding."@nl;
+    shacl:name "heeftStatus"@nl;
+    shacl:path <https://data.vlaanderen.be/ns/melding#heeftStatus>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "meldingstype"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Er wordt verwacht dat het meldingstype gedefinieerd is in een codelijst. Het bepalen en ontlsuiten van deze codelijst kan applicatie-specifiek worden ingevuld."@nl;
+    rdfs:comment "De relatie tussen de Melding en het Meldingstype dat gebruikt worden om de melding te categoriseren."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Melding.Meldingstype>;
+    shacl:description "De relatie tussen de Melding en het Meldingstype dat gebruikt worden om de melding te categoriseren."@nl;
+    shacl:minCount 1;
+    shacl:name "meldingstype"@nl;
+    shacl:nodeKind shacl:BlankNodeOrIRI;
+    shacl:path oa:motivatedBy
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "meldingsapplicatie"@nl;
+    rdfs:comment "De applicatie dat de Melding creëerde."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Melding.Meldingsapplicatie>;
+    shacl:class <https://data.vlaanderen.be/ns/melding#Applicatie>;
+    shacl:description "De applicatie dat de Melding creëerde."@nl;
+    shacl:maxCount 1;
+    shacl:name "meldingsapplicatie"@nl;
+    shacl:path <https://data.vlaanderen.be/ns/melding#meldingsapplicatie>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "indiener"@nl;
+    rdfs:comment "Agent die de Melding heeft aangemaakt en/of ingediend."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Melding.Indiener>;
+    shacl:description "Agent die de Melding heeft aangemaakt en/of ingediend."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "indiener"@nl;
+    shacl:or ([shacl:class dc:Agent] [shacl:class <https://data.vlaanderen.be/ns/melding#Applicatie>] [shacl:class <https://data.vlaanderen.be/ns/organisatie#Hoedanigheid>] [shacl:class <https://www.w3.org/ns/org#Organization>] [shacl:class org:OrganizationalUnit] [shacl:class <http://data.europa.eu/m8g/PublicOrganisation>] [shacl:class <http://www.w3.org/ns/person#Person>] [shacl:class <https://data.vlaanderen.be/ns/persoon#GeregistreerdPersoon>]);
+    shacl:path <https://data.vlaanderen.be/ns/melding#indiener>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "betrokkene"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Bijvoorbeeld indien de melding werd aangemaakt door een derde, bijvoorbeeld een ambtenaar van de gemeente op vraag van een burger."@nl;
+    rdfs:comment "Agent die belang heeft bij de Melding of geïmpacteerd is door de behandeling ervan."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Melding.Betrokkene>;
+    shacl:description "Agent die belang heeft bij de Melding of geïmpacteerd is door de behandeling ervan."@nl;
+    shacl:name "betrokkene"@nl;
+    shacl:or ([shacl:class dc:Agent] [shacl:class <https://data.vlaanderen.be/ns/melding#Applicatie>] [shacl:class <https://data.vlaanderen.be/ns/organisatie#Hoedanigheid>] [shacl:class <https://www.w3.org/ns/org#Organization>] [shacl:class org:OrganizationalUnit] [shacl:class <http://data.europa.eu/m8g/PublicOrganisation>] [shacl:class <http://www.w3.org/ns/person#Person>] [shacl:class <https://data.vlaanderen.be/ns/persoon#GeregistreerdPersoon>]);
+    shacl:path <https://data.vlaanderen.be/ns/melding#betrokkene>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "behandelaar"@nl;
+    rdfs:comment "Agent die werd aangewezen om de melding op te volgen en af te handelen."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Melding.Behandelaar>;
+    shacl:description "Agent die werd aangewezen om de melding op te volgen en af te handelen."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "behandelaar"@nl;
+    shacl:or ([shacl:class dc:Agent] [shacl:class <https://data.vlaanderen.be/ns/melding#Applicatie>] [shacl:class <https://data.vlaanderen.be/ns/organisatie#Hoedanigheid>] [shacl:class <https://www.w3.org/ns/org#Organization>] [shacl:class org:OrganizationalUnit] [shacl:class <http://data.europa.eu/m8g/PublicOrganisation>] [shacl:class <http://www.w3.org/ns/person#Person>] [shacl:class <https://data.vlaanderen.be/ns/persoon#GeregistreerdPersoon>]);
+    shacl:path <https://data.vlaanderen.be/ns/melding#behandelaar>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "meldingsorganisatie"@nl;
+    rdfs:comment "De organisatie die verantwoordelijk is voor de applicatie die werd gebruikt voor de creatie van de melding."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Melding.Meldingsorganisatie>;
+    shacl:description "De organisatie die verantwoordelijk is voor de applicatie die werd gebruikt voor de creatie van de melding."@nl;
+    shacl:maxCount 1;
+    shacl:name "meldingsorganisatie"@nl;
+    shacl:or ([shacl:class <https://www.w3.org/ns/org#Organization>] [shacl:class org:OrganizationalUnit] [shacl:class <http://data.europa.eu/m8g/PublicOrganisation>]);
+    shacl:path <https://data.vlaanderen.be/ns/melding#meldingsorganisatie>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/melding#Melding> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#MeldingstatusShape> a shacl:NodeShape;
+  rdfs:label "Meldingstatus"@nl;
+  <http://purl.org/vocab/vann/usageNote> "De Melding kan gelinkt zijn aan meerdere Status objecten,elk ervan geeft de status op een bepaald tijdstip weer."@nl;
+  rdfs:comment "De Status van de Melding in het verwerkingsproces op een bepaald tijdstip."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Meldingstatus>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "beschrijving"@nl;
+    rdfs:comment "Een beschrijving van de Status."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Meldingstatus.Beschrijving>;
+    shacl:datatype xsd:string;
+    shacl:description "Een beschrijving van de Status."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "beschrijving"@nl;
+    shacl:path dc:description
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "statusdatum"@nl;
+    rdfs:comment "De datum van een Status."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Meldingstatus.Statusdatum>;
+    shacl:datatype xsd:dateTime;
+    shacl:description "De datum van een Status."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "statusdatum"@nl;
+    shacl:path <https://data.vlaanderen.be/ns/melding#statusdatum>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "statusType"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Er wordt verwacht dat het status type gedefinieerd is in een codelijst. Het bepalen en ontlsuiten van deze codelijst kan applicatie-specifiek worden ingevuld."@nl;
+    rdfs:comment "Het type van de Status."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Meldingstatus.StatusType>;
+    shacl:description "Het type van de Status."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "statusType"@nl;
+    shacl:nodeKind shacl:BlankNodeOrIRI;
+    shacl:path <https://data.vlaanderen.be/ns/melding#statuswaarde>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "statuswijzigingDoor"@nl;
+    rdfs:comment "De Agent die deze status heeft geactiveerd."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Meldingstatus.StatuswijzigingDoor>;
+    shacl:description "De Agent die deze status heeft geactiveerd."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "statuswijzigingDoor"@nl;
+    shacl:or ([shacl:class dc:Agent] [shacl:class <https://data.vlaanderen.be/ns/melding#Applicatie>] [shacl:class <https://data.vlaanderen.be/ns/organisatie#Hoedanigheid>] [shacl:class <https://www.w3.org/ns/org#Organization>] [shacl:class org:OrganizationalUnit] [shacl:class <http://data.europa.eu/m8g/PublicOrganisation>] [shacl:class <http://www.w3.org/ns/person#Person>] [shacl:class <https://data.vlaanderen.be/ns/persoon#GeregistreerdPersoon>]);
+    shacl:path <https://data.vlaanderen.be/ns/melding#statuswijzigingDoor>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/melding#Meldingstatus> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#OrganisatieEenheidShape> a shacl:NodeShape;
+  rdfs:label "OrganisatieEenheid"@nl;
+  rdfs:comment "Een organisatie zoals een afdeling of dienst die deel uitmaakt van de grotere organisatie en zijn bestaansreden daaraan ontleent. Heeft geen juridische status op zich."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#OrganisatieEenheid>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "isEenheidVan"@nl;
+    rdfs:comment "Organisatie waarvan de organisatie-eenheid deel uitmaakt."@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#OrganisatieEenheid.IsEenheidVan>;
+    shacl:description "Organisatie waarvan de organisatie-eenheid deel uitmaakt."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "isEenheidVan"@nl;
+    shacl:or ([shacl:class <https://www.w3.org/ns/org#Organization>] [shacl:class org:OrganizationalUnit] [shacl:class <http://data.europa.eu/m8g/PublicOrganisation>]);
+    shacl:path org:unitOf
+  ];
+  shacl:targetClass org:OrganizationalUnit .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#OrganisatieShape> a shacl:NodeShape;
+  rdfs:label "Organisatie"@nl;
+  rdfs:comment "Een aantal mensen georganiseerd in een gemeenschap of andere sociale, commerciële of politieke structuur. De groep heeft een gemeenschappelijk doel of bestaanreden die de individuele leden ervan overstijgt en kan handelen als Agent. Een organisatie heeft dikwijls een hiërarchische structuur."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Organisatie>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "heeftEenheid"@nl;
+    rdfs:comment """Verwijst naar een organisatie-eenheid die deel uitmaakt van de organisatie, bijvoorbeeld een afdeling.	."""@nl;
+    rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Organisatie.HeeftEenheid>;
+    shacl:class org:OrganizationalUnit;
+    shacl:description """Verwijst naar een organisatie-eenheid die deel uitmaakt van de organisatie, bijvoorbeeld een afdeling.	."""@nl;
+    shacl:name "heeftEenheid"@nl;
+    shacl:path org:hasUnit
+  ];
+  shacl:targetClass <https://www.w3.org/ns/org#Organization>,
+    org:OrganizationalUnit,
+    <http://data.europa.eu/m8g/PublicOrganisation> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#PersoonShape> a shacl:NodeShape;
+  rdfs:label "Persoon"@nl;
+  <http://purl.org/vocab/vann/usageNote> "In de rechtspraak betreft het een persoon (in de wettelijke betekenis, het is te zeggen met eigen rechtspersoonlijkheid) van de menselijke soort, het is te zeggen een fysiek persoon. Tegenhanger is de rechtspersoon, een juridische constructie die een private of publieke Organisatie dezelfde rechtspersoonlijkheid geeft als een natuurlijk persoon (kan bijvoorbeeld ook schulden hebben, contracten afsluiten, aangeklaagd worden etc)."@nl;
+  rdfs:comment "Natuurlijk persoon."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#Persoon>;
+  shacl:closed false;
+  shacl:targetClass <http://www.w3.org/ns/person#Person>,
+    <https://data.vlaanderen.be/ns/persoon#GeregistreerdPersoon> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#PubliekeOrganisatieShape> a shacl:NodeShape;
+  rdfs:label "PubliekeOrganisatie"@nl;
+  rdfs:comment "Een Organisatie die volgens een wettelijk kader behoort tot de publieke sector,ongeacht het bestuursniveau waarop dat kader van kracht is."@nl;
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#PubliekeOrganisatie>;
+  shacl:closed false;
+  shacl:targetClass <http://data.europa.eu/m8g/PublicOrganisation> .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#StringShape> a shacl:NodeShape;
+  rdfs:label "String";
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#String>;
+  shacl:closed false;
+  shacl:targetClass xsd:string .
+
+<https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#URIShape> a shacl:NodeShape;
+  rdfs:label "URI";
+  rdfs:seeAlso <https://data.dev-vlaanderen.be/doc/applicatieprofiel/issue-tracking-voor-burgers-en-organisaties/pieter#URI>;
+  shacl:closed false;
+  shacl:targetClass xsd:anyURI .
