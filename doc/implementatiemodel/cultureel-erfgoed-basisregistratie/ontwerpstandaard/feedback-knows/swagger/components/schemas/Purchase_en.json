@@ -1,0 +1,279 @@
+{
+  "title": "Purchase",
+  "type": "object",
+  "description": "Transfer of ownership of a Material Thing between Agents where one Agent is compensated by another by payment of a Monetary Amount.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Purchase)",
+      "pattern": "^Purchase$"
+    },
+    "hasPurchasePrice": {
+      "$ref": "#/components/schemas/AmountOfMoney"
+    },
+    "transferredFrom": {
+      "type": "array",
+      "description": "Officer giving up his possession. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organization"
+          },
+          {
+            "$ref": "#/components/schemas/Person"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organization": "#/components/schemas/Organization",
+            "Person": "#/components/schemas/Person"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "transferredTo": {
+      "type": "array",
+      "description": "Officer who becomes owner. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organization"
+          },
+          {
+            "$ref": "#/components/schemas/Person"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organization": "#/components/schemas/Organization",
+            "Person": "#/components/schemas/Person"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "transferFrom": {
+      "type": "array",
+      "description": "Material thing that was acquired. Lijst van EquipmentThing items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MaterialObject"
+          },
+          {
+            "$ref": "#/components/schemas/Man-MadeObject"
+          },
+          {
+            "$ref": "#/components/schemas/MaterialHuman-MadeThing"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MaterialObject": "#/components/schemas/MaterialObject",
+            "Man-MadeObject": "#/components/schemas/Man-MadeObject",
+            "MaterialHuman-MadeThing": "#/components/schemas/MaterialHuman-MadeThing"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "usedTechnique": {
+      "type": "array",
+      "description": "Technique or method used in the Activity. For example, embroidery, painting, carbon dating, etc. Lijst van TypeTechnology items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeTechnology"
+      },
+      "minItems": 1
+    },
+    "usedObject": {
+      "type": "array",
+      "description": "Material or intangible Thing used and essential for the execution or result of the Activity. For example, tools, instruments, raw materials, loose objects without which the Activity could not take place. For example, if the Activity is writing a text, then a computer and software are needed for that, or if the Activity is an exhibition, the objects being exhibited. Lijst van Thing items.",
+      "items": {
+        "$ref": "#/components/schemas/Thing"
+      },
+      "minItems": 1
+    },
+    "about": {
+      "type": "array",
+      "description": "The subject of the Activity. For example, to refer to the subject of an exhibition or performance. Lijst van Entity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EquipmentThing"
+          },
+          {
+            "$ref": "#/components/schemas/ConceptualObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "EquipmentThing": "#/components/schemas/EquipmentThing",
+            "ConceptualObject": "#/components/schemas/ConceptualObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "executedBy": {
+      "type": "array",
+      "description": "Agent who actively participated in the Activity. Implies informal or legal responsibility for the Activity performed. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organization"
+          },
+          {
+            "$ref": "#/components/schemas/Person"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organization": "#/components/schemas/Organization",
+            "Person": "#/components/schemas/Person"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "description": {
+      "type": "array",
+      "description": "Description of the Entity. Lijst van LanguageString items.",
+      "items": {
+        "$ref": "#/components/schemas/Purchase.description"
+      },
+      "minItems": 1
+    },
+    "type": {
+      "type": "array",
+      "description": "Type of Entity. Allows an Entity (and thus its subclasses) to be further (or otherwise) specialized, typically according to some hierarchical system, for example a taxonomy or a thesaurus. Lijst van TypeEntity items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeEntity"
+      },
+      "minItems": 1
+    },
+    "consistsOf": {
+      "type": "array",
+      "description": "Reference to another Event that occurred during this Event. For example, a performance as part of a festival, an activity related to intangible heritage, etc. Lijst van Period items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Period"
+          },
+          {
+            "$ref": "#/components/schemas/Event"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Period": "#/components/schemas/Period",
+            "Event": "#/components/schemas/Event"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "place": {
+      "type": "array",
+      "description": "Location where the Event took place. Lijst van Location items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Location"
+          },
+          {
+            "$ref": "#/components/schemas/Location"
+          },
+          {
+            "$ref": "#/components/schemas/GeographicName"
+          },
+          {
+            "$ref": "#/components/schemas/AddressRepresentation"
+          },
+          {
+            "$ref": "#/components/schemas/Geometry"
+          },
+          {
+            "$ref": "#/components/schemas/BelgianAddress"
+          },
+          {
+            "$ref": "#/components/schemas/SpatialObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Location": "#/components/schemas/Location",
+            "GeographicName": "#/components/schemas/GeographicName",
+            "AddressRepresentation": "#/components/schemas/AddressRepresentation",
+            "Geometry": "#/components/schemas/Geometry",
+            "BelgianAddress": "#/components/schemas/BelgianAddress",
+            "SpatialObject": "#/components/schemas/SpatialObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "identifier": {
+      "type": "array",
+      "description": "Identifier of the Entity. When implemented in RDF, the URI of the Entity is the identifier. Primarily intended for commonly used identifiers, it does not necessarily have to be a technical ID but can also be, for example, a name. Lijst van Identifier items.",
+      "items": {
+        "$ref": "#/components/schemas/Identifier"
+      },
+      "minItems": 1
+    },
+    "time": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/TemporalEntity"
+        },
+        {
+          "$ref": "#/components/schemas/Moment"
+        },
+        {
+          "$ref": "#/components/schemas/Period"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "TemporalEntity": "#/components/schemas/TemporalEntity",
+          "Moment": "#/components/schemas/Moment",
+          "Period": "#/components/schemas/Period"
+        }
+      }
+    },
+    "classification": {
+      "type": "array",
+      "description": "The Activity for which the Entity was classified. Lijst van Classification items.",
+      "items": {
+        "$ref": "#/components/schemas/Classification"
+      },
+      "minItems": 1
+    },
+    "memberOf": {
+      "type": "array",
+      "description": "Set to which the Entity belongs. Lijst van Set items.",
+      "items": {
+        "$ref": "#/components/schemas/Set"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "transferFrom",
+    "executedBy",
+    "place"
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "title": "Productie",
+  "type": "object",
+  "description": "Activiteit die leidt tot en slaagt in het ontstaan van een Materieel Ding.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Productie)",
+      "pattern": "^Productie$"
+    },
+    "product": {
+      "type": "array",
+      "description": "Verwijzing naar het Materieel Mensgemaakt Ding dat is geproduceerd. In dit model beperkt tot het geproduceerd Mensgemaakt Object. Lijst van MaterieelMensgemaaktDing items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MaterieelMensgemaaktDing"
+          },
+          {
+            "$ref": "#/components/schemas/MensgemaaktObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MaterieelMensgemaaktDing": "#/components/schemas/MaterieelMensgemaaktDing",
+            "MensgemaaktObject": "#/components/schemas/MensgemaaktObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "gebruikteTechniek": {
+      "type": "array",
+      "description": "Techniek of methode die gebruikt werd bij de Activiteit. Bijvoorbeeld borduren, schilderen, koolstofdatering etc. Lijst van TypeTechniek items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeTechniek"
+      },
+      "minItems": 1
+    },
+    "gebruiktObject": {
+      "type": "array",
+      "description": "Materieel of immaterieel Ding gebruikt en essentieel voor de uitvoering of het resultaat van de Activiteit. Bijvoorbeeld tools, instrumenten, ruwe materialen, losse voorwerpen zonder dewelke de Activiteit niet zou kunnen plaatsvinden. Bijvoorbeeld als de Activiteit het schrijven van een tekst is dan is daarvoor een computer en software nodig of als de Activiteit een expo is de objecten die worden tentoongesteld. Lijst van Ding items.",
+      "items": {
+        "$ref": "#/components/schemas/Ding"
+      },
+      "minItems": 1
+    },
+    "gaatOver": {
+      "type": "array",
+      "description": "Het onderwerp van de Activiteit. Bijvoorbeeld om naar het onderwerp van een tentoonstelling of voorstelling te verwijzen. Lijst van Entiteit items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MaterieelDing"
+          },
+          {
+            "$ref": "#/components/schemas/ConceptueelObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MaterieelDing": "#/components/schemas/MaterieelDing",
+            "ConceptueelObject": "#/components/schemas/ConceptueelObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "uitgevoerdDoor": {
+      "type": "array",
+      "description": "Agent die actief deelnam aan de Activiteit. Impiceert informele of wettelijke verantwoordelijkheid voor de uitgevoerde Activiteit. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organisatie"
+          },
+          {
+            "$ref": "#/components/schemas/Persoon"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organisatie": "#/components/schemas/Organisatie",
+            "Persoon": "#/components/schemas/Persoon"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "beschrijving": {
+      "type": "array",
+      "description": "Beschrijving van de Entiteit. Lijst van Taalstring items.",
+      "items": {
+        "$ref": "#/components/schemas/Productie.beschrijving"
+      },
+      "minItems": 1
+    },
+    "type": {
+      "type": "array",
+      "description": "Type van de Entiteit. Laat toe om een Entiteit (en dus ook zijn subklassen) verder (of anders) te specialiseren, typisch volgens een of ander hiërarchisch systeem, bijvoorbeeld een taxonomie of een thesaurus. Lijst van TypeEntiteit items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeEntiteit"
+      },
+      "minItems": 1
+    },
+    "bestaatUit": {
+      "type": "array",
+      "description": "Verwijzing naar een andere Gebeurtenis die tijdens deze Gebeurtenis plaatsvond. Bijvoorbeeld een voorstelling in het kader van een festival, een activiteit in het kader van immaterieel erfgoed etc. Lijst van Tijdvak items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Tijdvak"
+          },
+          {
+            "$ref": "#/components/schemas/Gebeurtenis"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Tijdvak": "#/components/schemas/Tijdvak",
+            "Gebeurtenis": "#/components/schemas/Gebeurtenis"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "plaats": {
+      "type": "array",
+      "description": "Locatie waar de Gebeurtenis plaatsvond. Lijst van Locatie items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Locatie"
+          },
+          {
+            "$ref": "#/components/schemas/Plaats"
+          },
+          {
+            "$ref": "#/components/schemas/BelgischAdres"
+          },
+          {
+            "$ref": "#/components/schemas/RuimtelijkObject"
+          },
+          {
+            "$ref": "#/components/schemas/GeografischeNaam"
+          },
+          {
+            "$ref": "#/components/schemas/Adresvoorstelling"
+          },
+          {
+            "$ref": "#/components/schemas/Geometrie"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Locatie": "#/components/schemas/Locatie",
+            "Plaats": "#/components/schemas/Plaats",
+            "BelgischAdres": "#/components/schemas/BelgischAdres",
+            "RuimtelijkObject": "#/components/schemas/RuimtelijkObject",
+            "GeografischeNaam": "#/components/schemas/GeografischeNaam",
+            "Adresvoorstelling": "#/components/schemas/Adresvoorstelling",
+            "Geometrie": "#/components/schemas/Geometrie"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "identificator": {
+      "type": "array",
+      "description": "Identificator van de Entiteit. Bij implementatie in RDF is de uri van de Entiteit de identificator. In de eerste plaats bedoeld voor algemeen gebruikte identificatoren, hoeft niet noodzakelijk een technisch id te zijn maar kan bijvoorbeeld ook een naam zijn. Lijst van Identificator items.",
+      "items": {
+        "$ref": "#/components/schemas/Identificator"
+      },
+      "minItems": 1
+    },
+    "tijd": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/TemporeleEntiteit"
+        },
+        {
+          "$ref": "#/components/schemas/Moment"
+        },
+        {
+          "$ref": "#/components/schemas/Periode"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "TemporeleEntiteit": "#/components/schemas/TemporeleEntiteit",
+          "Moment": "#/components/schemas/Moment",
+          "Periode": "#/components/schemas/Periode"
+        }
+      }
+    },
+    "classificatie": {
+      "type": "array",
+      "description": "De Activiteit waarbij de Entiteit werd geklassificeerd. Lijst van Classificatie items.",
+      "items": {
+        "$ref": "#/components/schemas/Classificatie"
+      },
+      "minItems": 1
+    },
+    "lidVan": {
+      "type": "array",
+      "description": "Set waartoe de Entiteit behoort. Lijst van Set items.",
+      "items": {
+        "$ref": "#/components/schemas/Set"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "product",
+    "uitgevoerdDoor",
+    "plaats"
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "title": "InformationObject",
+  "type": "object",
+  "description": "An intangible object that includes information, that is, data or data to which meaning has been given in some way. An Information Object is about something (it is propositional) and conveys that through symbols (characters, signs, etc.) or aggregations thereof.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse InformationObject)",
+      "pattern": "^InformationObject$"
+    },
+    "language": {
+      "type": "array",
+      "description": "Language in which the InformationObject is set. In principle, this refers to a natural language. Natural languages can be designated with an ISO-639 code (for example, \"nl\" or \"nld\" or \"dut\" for Dutch). In that case, use xsd:language as the type of the Literal. Lijst van Literal items.",
+      "items": {
+        "$ref": "#/components/schemas/InformationObject.language"
+      },
+      "minItems": 1
+    },
+    "rightsHolder": {
+      "type": "array",
+      "description": "Agent who holds a right to the Information Object. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organization"
+          },
+          {
+            "$ref": "#/components/schemas/Person"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organization": "#/components/schemas/Organization",
+            "Person": "#/components/schemas/Person"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "isSubjectTo": {
+      "type": "array",
+      "description": "Law to which the Information Object is subject. Lijst van Law items.",
+      "items": {
+        "$ref": "#/components/schemas/Law"
+      },
+      "minItems": 1
+    },
+    "about": {
+      "type": "array",
+      "description": "The subject of the Information Object. Specialization of the attribute \"refers to\", intended to describe the main subject of the Information Object, for example a story about the First World War. The attribute \"refers to\" can additionally be used to link to things that appear in the story, such as a person, location, or specific object. Lijst van Entity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EquipmentThing"
+          },
+          {
+            "$ref": "#/components/schemas/ConceptualObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "EquipmentThing": "#/components/schemas/EquipmentThing",
+            "ConceptualObject": "#/components/schemas/ConceptualObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "refersTo": {
+      "type": "array",
+      "description": "Entity to which the InformationObject refers. Specialization of the attribute \"goes over\", intended to refer to things that are covered in an InformationObject. For example, if the InformationObject is a story, the people, locations, or other objects that appear in the story. To describe the main subject of the story, such as \"World War I\", the attribute \"goes over\" can be used. Lijst van Entity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EquipmentThing"
+          },
+          {
+            "$ref": "#/components/schemas/ConceptualObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "EquipmentThing": "#/components/schemas/EquipmentThing",
+            "ConceptualObject": "#/components/schemas/ConceptualObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "contains": {
+      "type": "array",
+      "description": "Non-structural part of an Information Object. The Information Object being included can also stand alone or be included by other Information Objects. For example, the same text can be part of publication A but also of another publication B. Lijst van SymbolischObject items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SymbolischObject"
+          },
+          {
+            "$ref": "#/components/schemas/InformationObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "SymbolischObject": "#/components/schemas/SymbolischObject",
+            "InformationObject": "#/components/schemas/InformationObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "hasComponent": {
+      "type": "array",
+      "description": "Structural part of the Conceptual Object. That part is itself a Conceptual Object. Examples are text fragments or clippings. Lijst van ConceptualObject items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/InformationObject"
+          },
+          {
+            "$ref": "#/components/schemas/Set"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "InformationObject": "#/components/schemas/InformationObject",
+            "Set": "#/components/schemas/Set"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "carrier": {
+      "type": "array",
+      "description": "The Material Thing that carries the Information Object. For example, the copy of a book in which the story is printed or the individual print of an art edition. Lijst van EquipmentThing items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MaterialObject"
+          },
+          {
+            "$ref": "#/components/schemas/Man-MadeObject"
+          },
+          {
+            "$ref": "#/components/schemas/MaterialHuman-MadeThing"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MaterialObject": "#/components/schemas/MaterialObject",
+            "Man-MadeObject": "#/components/schemas/Man-MadeObject",
+            "MaterialHuman-MadeThing": "#/components/schemas/MaterialHuman-MadeThing"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "title": {
+      "type": "array",
+      "description": "Title of the Conceptual Object. Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/InformationObject.title"
+      },
+      "minItems": 1
+    },
+    "influenceOrDerivative": {
+      "type": "array",
+      "description": "Reference to another Thing that has been influenced by the ConceptualObject or derived from the ConceptualObject. Lijst van Thing items.",
+      "items": {
+        "$ref": "#/components/schemas/Thing"
+      },
+      "minItems": 1
+    },
+    "creation": {
+      "type": "array",
+      "description": "The Activity in which the Conceptual Object was created. Lijst van Creation items.",
+      "items": {
+        "$ref": "#/components/schemas/Creation"
+      },
+      "minItems": 1
+    },
+    "dimension": {
+      "type": "array",
+      "description": "Describes a Dimension of the Man-Made Object. For example, for an intangible object such as text, the length of the text in words, or for an image, the number of pixels. Lijst van Dimension items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Dimension"
+          },
+          {
+            "$ref": "#/components/schemas/AmountOfMoney"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Dimension": "#/components/schemas/Dimension",
+            "AmountOfMoney": "#/components/schemas/AmountOfMoney"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "description": {
+      "type": "array",
+      "description": "Description of the Entity. Lijst van LanguageString items.",
+      "items": {
+        "$ref": "#/components/schemas/InformationObject.description"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "type": "array",
+      "description": "The Activity for which the Entity was classified. Lijst van Classification items.",
+      "items": {
+        "$ref": "#/components/schemas/Classification"
+      },
+      "minItems": 1
+    },
+    "identifier": {
+      "type": "array",
+      "description": "Identifier of the Entity. When implemented in RDF, the URI of the Entity is the identifier. Primarily intended for commonly used identifiers, it does not necessarily have to be a technical ID but can also be, for example, a name. Lijst van Identifier items.",
+      "items": {
+        "$ref": "#/components/schemas/Identifier"
+      },
+      "minItems": 1
+    },
+    "type": {
+      "type": "array",
+      "description": "Type of Entity. Allows an Entity (and thus its subclasses) to be further (or otherwise) specialized, typically according to some hierarchical system, for example a taxonomy or a thesaurus. Lijst van TypeEntity items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeEntity"
+      },
+      "minItems": 1
+    },
+    "memberOf": {
+      "type": "array",
+      "description": "Set to which the Entity belongs. Lijst van Set items.",
+      "items": {
+        "$ref": "#/components/schemas/Set"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "creation"
+  ]
+}

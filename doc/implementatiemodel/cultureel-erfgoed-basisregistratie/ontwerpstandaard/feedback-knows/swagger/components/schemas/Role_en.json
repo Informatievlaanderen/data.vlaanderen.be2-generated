@@ -1,0 +1,75 @@
+{
+  "title": "Role",
+  "type": "object",
+  "description": "Nature of the Agent's participation in the Activity.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Role)",
+      "pattern": "^Role$"
+    },
+    "role": {
+      "type": "array",
+      "description": "Nature of the Roll. Lijst van TypeRole items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeRole"
+      },
+      "minItems": 1
+    },
+    "activity": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Activity"
+        },
+        {
+          "$ref": "#/components/schemas/Acquisition"
+        },
+        {
+          "$ref": "#/components/schemas/Production"
+        },
+        {
+          "$ref": "#/components/schemas/Creation"
+        },
+        {
+          "$ref": "#/components/schemas/Classification"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Activity": "#/components/schemas/Activity",
+          "Acquisition": "#/components/schemas/Acquisition",
+          "Production": "#/components/schemas/Production",
+          "Creation": "#/components/schemas/Creation",
+          "Classification": "#/components/schemas/Classification"
+        }
+      }
+    },
+    "agent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organization"
+        },
+        {
+          "$ref": "#/components/schemas/Person"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organization": "#/components/schemas/Organization",
+          "Person": "#/components/schemas/Person"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type",
+    "activity",
+    "agent"
+  ]
+}

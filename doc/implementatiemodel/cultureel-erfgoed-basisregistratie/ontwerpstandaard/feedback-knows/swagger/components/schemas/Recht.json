@@ -1,0 +1,98 @@
+{
+  "title": "Recht",
+  "type": "object",
+  "description": "Omvat wettelijke privileges met betrekking tot materiële en immateriële dingen en hun afgeleiden.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Recht)",
+      "pattern": "^Recht$"
+    },
+    "titel": {
+      "type": "array",
+      "description": "Titel van het Recht. Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Recht.titel"
+      },
+      "minItems": 1
+    },
+    "identificator": {
+      "type": "array",
+      "description": "Identificator van de Entiteit. Bij implementatie in RDF is de uri van de Entiteit de Identificator. In de eerste plaats bedoeld voor algemeen gebruikte identificatoren, hoeft niet noodzakelijk een technisch id te zijn maar kan bijvoorbeeld ook een naam zijn. Lijst van Identificator items.",
+      "items": {
+        "$ref": "#/components/schemas/Identificator"
+      },
+      "minItems": 1
+    },
+    "isVanToepassingOp": {
+      "type": "array",
+      "description": "Entiteit waarop het Recht van toepassing is. In dit geval concreet een set, Informatieobject of MensgemaaktObject. Bijvoorbeeld het feit dat een afbeelding (Informatieobject) in public domain is, of dat een onroerend erfgoed (Mensgemaakt Object) beschermd is. Lijst van Entiteit items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MaterieelDing"
+          },
+          {
+            "$ref": "#/components/schemas/ConceptueelObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MaterieelDing": "#/components/schemas/MaterieelDing",
+            "ConceptueelObject": "#/components/schemas/ConceptueelObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "geldigheid": {
+      "$ref": "#/components/schemas/Periode"
+    },
+    "beschrijving": {
+      "type": "array",
+      "description": "Beschrijving van het Recht. Lijst van Beschrijving items.",
+      "items": {
+        "$ref": "#/components/schemas/Beschrijving"
+      },
+      "minItems": 1
+    },
+    "type": {
+      "type": "array",
+      "description": "Soort Recht. Lijst van TypeRecht items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeRecht"
+      },
+      "minItems": 1
+    },
+    "isInBezitVan": {
+      "type": "array",
+      "description": "Recht waarover een Agent beschikt. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organisatie"
+          },
+          {
+            "$ref": "#/components/schemas/Persoon"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organisatie": "#/components/schemas/Organisatie",
+            "Persoon": "#/components/schemas/Persoon"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "title": "Event",
+  "type": "object",
+  "description": "Distinguishable, defined, and coherent process or interaction that produces a cultural, social, or material effect.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Event)",
+      "pattern": "^Event$"
+    },
+    "description": {
+      "type": "array",
+      "description": "Description of the Entity. Lijst van LanguageString items.",
+      "items": {
+        "$ref": "#/components/schemas/Event.description"
+      },
+      "minItems": 1
+    },
+    "type": {
+      "type": "array",
+      "description": "Type of Entity. Allows an Entity (and thus its subclasses) to be further (or otherwise) specialized, typically according to some hierarchical system, for example a taxonomy or a thesaurus. Lijst van TypeEntity items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeEntity"
+      },
+      "minItems": 1
+    },
+    "consistsOf": {
+      "type": "array",
+      "description": "Reference to another Event that occurred during this Event. For example, a performance as part of a festival, an activity related to intangible heritage, etc. Lijst van Period items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Period"
+          },
+          {
+            "$ref": "#/components/schemas/Event"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Period": "#/components/schemas/Period",
+            "Event": "#/components/schemas/Event"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "place": {
+      "type": "array",
+      "description": "Location where the Event took place. Lijst van Location items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Location"
+          },
+          {
+            "$ref": "#/components/schemas/Location"
+          },
+          {
+            "$ref": "#/components/schemas/GeographicName"
+          },
+          {
+            "$ref": "#/components/schemas/AddressRepresentation"
+          },
+          {
+            "$ref": "#/components/schemas/Geometry"
+          },
+          {
+            "$ref": "#/components/schemas/BelgianAddress"
+          },
+          {
+            "$ref": "#/components/schemas/SpatialObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Location": "#/components/schemas/Location",
+            "GeographicName": "#/components/schemas/GeographicName",
+            "AddressRepresentation": "#/components/schemas/AddressRepresentation",
+            "Geometry": "#/components/schemas/Geometry",
+            "BelgianAddress": "#/components/schemas/BelgianAddress",
+            "SpatialObject": "#/components/schemas/SpatialObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "identifier": {
+      "type": "array",
+      "description": "Identifier of the Entity. When implemented in RDF, the URI of the Entity is the identifier. Primarily intended for commonly used identifiers, it does not necessarily have to be a technical ID but can also be, for example, a name. Lijst van Identifier items.",
+      "items": {
+        "$ref": "#/components/schemas/Identifier"
+      },
+      "minItems": 1
+    },
+    "time": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/TemporalEntity"
+        },
+        {
+          "$ref": "#/components/schemas/Moment"
+        },
+        {
+          "$ref": "#/components/schemas/Period"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "TemporalEntity": "#/components/schemas/TemporalEntity",
+          "Moment": "#/components/schemas/Moment",
+          "Period": "#/components/schemas/Period"
+        }
+      }
+    },
+    "classification": {
+      "type": "array",
+      "description": "The Activity for which the Entity was classified. Lijst van Classification items.",
+      "items": {
+        "$ref": "#/components/schemas/Classification"
+      },
+      "minItems": 1
+    },
+    "memberOf": {
+      "type": "array",
+      "description": "Set to which the Entity belongs. Lijst van Set items.",
+      "items": {
+        "$ref": "#/components/schemas/Set"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "place"
+  ]
+}

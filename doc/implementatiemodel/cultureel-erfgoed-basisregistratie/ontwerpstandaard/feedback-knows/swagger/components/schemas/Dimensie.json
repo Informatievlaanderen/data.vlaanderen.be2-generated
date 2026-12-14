@@ -1,0 +1,56 @@
+{
+  "title": "Dimensie",
+  "type": "object",
+  "description": "Kwantificeerbare eigenschap van een Entiteit.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Dimensie)",
+      "pattern": "^Dimensie$"
+    },
+    "waarde": {
+      "$ref": "#/components/schemas/Dimensie.waarde"
+    },
+    "beschrijving": {
+      "type": "array",
+      "description": "Beschrijving van de Dimensie. Bijvoorbeeld om grootheid en eenheid verder te beschrijven of als deze niet gekend zijn. Lijst van Beschrijving items.",
+      "items": {
+        "$ref": "#/components/schemas/Beschrijving"
+      },
+      "minItems": 1
+    },
+    "eenheid": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Concept"
+        },
+        {
+          "$ref": "#/components/schemas/Grootheid"
+        },
+        {
+          "$ref": "#/components/schemas/Eenheid"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Concept": "#/components/schemas/Concept",
+          "Grootheid": "#/components/schemas/Grootheid",
+          "Eenheid": "#/components/schemas/Eenheid"
+        }
+      }
+    },
+    "type": {
+      "$ref": "#/components/schemas/TypeGrootheid"
+    }
+  },
+  "required": [
+    "@type",
+    "waarde",
+    "type"
+  ]
+}

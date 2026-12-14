@@ -1,0 +1,46 @@
+{
+  "title": "Identifier",
+  "type": "object",
+  "description": "Information used to uniquely identify an object.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Identifier)",
+      "pattern": "^Identifier$"
+    },
+    "identifier": {
+      "$ref": "#/components/schemas/Identifier.identifier"
+    },
+    "assignedDoorString": {
+      "$ref": "#/components/schemas/Identifier.assignedDoorString"
+    },
+    "grantedOn": {
+      "$ref": "#/components/schemas/Identifier.grantedOn"
+    },
+    "awardedBy": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organization"
+        },
+        {
+          "$ref": "#/components/schemas/Person"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organization": "#/components/schemas/Organization",
+          "Person": "#/components/schemas/Person"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type",
+    "identifier"
+  ]
+}

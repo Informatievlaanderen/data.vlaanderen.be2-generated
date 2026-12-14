@@ -1,0 +1,75 @@
+{
+  "title": "Rol",
+  "type": "object",
+  "description": "Aard van de deelname van de Agent aan de Activiteit.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Rol)",
+      "pattern": "^Rol$"
+    },
+    "rol": {
+      "type": "array",
+      "description": "Aard van de Rol. Lijst van TypeRol items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeRol"
+      },
+      "minItems": 1
+    },
+    "activiteit": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Activiteit"
+        },
+        {
+          "$ref": "#/components/schemas/Creatie"
+        },
+        {
+          "$ref": "#/components/schemas/Productie"
+        },
+        {
+          "$ref": "#/components/schemas/Verwerving"
+        },
+        {
+          "$ref": "#/components/schemas/Classificatie"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Activiteit": "#/components/schemas/Activiteit",
+          "Creatie": "#/components/schemas/Creatie",
+          "Productie": "#/components/schemas/Productie",
+          "Verwerving": "#/components/schemas/Verwerving",
+          "Classificatie": "#/components/schemas/Classificatie"
+        }
+      }
+    },
+    "agent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        },
+        {
+          "$ref": "#/components/schemas/Persoon"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Organisatie": "#/components/schemas/Organisatie",
+          "Persoon": "#/components/schemas/Persoon"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type",
+    "activiteit",
+    "agent"
+  ]
+}

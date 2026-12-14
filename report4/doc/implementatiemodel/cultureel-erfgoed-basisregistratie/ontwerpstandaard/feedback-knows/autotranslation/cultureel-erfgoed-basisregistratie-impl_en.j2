@@ -1,0 +1,46 @@
+{% extends "impl_en.j2" %}
+
+{% block summary %}
+<p><b>Context and purpose</b></p>
+<p>The OSLO Cultural Heritage iteration was launched for several reasons. First, a new version was developed for some standards reused in <a href="https://data.vlaanderen.be/doc/applicatieprofiel/cultureel-erfgoed-object/">OSLO Cultural Heritage Object</a> and <a href="https://data.vlaanderen.be/doc/applicatieprofiel/cultureel-erfgoed-event/">OSLO Cultural Heritage Event</a>, such as CIDOC-CRM and FRBRoo. 
+    Therefore, the OSLO model had to be aligned again with the most recent version of these standards. Secondly, the specificity of some domains of the cultural heritage sector, such as archives and intangible cultural heritage, was insufficient
+    covered by the existing application profiles. Additionally, the OSLO model was too extensive and difficult to interpret for many cultural heritage institutions, making its usability less optimal. </p>
+<p>The aim of this iteration process was therefore to develop an implementation model based on existing application profiles, in which the scope is strictly limited to the basic data relevant for exchange within (and with) the cultural
+    heritage sector. It is neither feasible nor useful to cover the full complexity of all domains in the cultural heritage sector with a single OSLO model. Taking into account the updates made to reused standards, the implementation model was
+    based on and/or tested against the following standards and versions: <a href="https://cidoc-crm.org//html/cidoc_crm_v7.1.3.html">CIDOC-CRM</a>, <a href="https://cidoc-crm.org//extensions/lrmoo/html/LRMoo_v1.0.html">LRMoo</a>, and <a href="https://linked.art/model/ v0.9.5">Linked Art</a>.</p>
+<p>In addition to a scope change and update of reused standards, the implementation model was tested against practice by developing concrete data examples for all subdomains of the cultural heritage sector. It was also verified that the implementation model
+    does not conflict with existing implementations of the application profiles. Finally, during this iteration process, extra emphasis was placed on documentation, making it easier for the cultural heritage sector to get started with this implementation model and data exchange
+    within and with the cultural heritage sector.</p>
+<p><b>Cultural heritage</b></p>
+<p>Cultural heritage refers to tangible heritage, such as museum objects and immovable heritage; intangible heritage, such as publications, intangible heritage practices, as well as intangible aspects of tangible heritage, such as text, image, the
+    file or the idea expressed by it. In addition, collections of material or intangible heritage, such as archives, and activities, such as exhibitions or performances, can also be cultural heritage.</p>
+<p>To model these six different forms of cultural heritage, several concepts from CIDOC-CRM and LinkedArt were reused: Entity, Conceptual Object, Material Thing, InformationObject, Man-madeObject, and Set. Below is
+    Briefly explained how these classes can be used for different subdomains of the cultural heritage sector:</p>
+    <ul>
+<p><li>Publication: A publication or publication is an example of an Information Object. Characteristics of a publication are an author, ISBN number, number of pages (dimension), and so on. When one wants to exchange data about a physical copy of the publication, 
+    the link must be made with a Man-made Object that is the carrier of the Information Object. For a more detailed characterization of information about publications, look at LRMoo. The publication is then presented as an Information Object
+    of the type Manifestation, an instance is a Man-made Object of the type Item. The implementation model is designed so that the complexity of LRMoo can be easily traced or mapped to data conforming to this generic implementation model.</p>
+<p><li>Archive: Archives are groupings of tangible and/or intangible heritage. They often form part of a hierarchy. The lowest level at which data is maintained and/or exchanged must be represented using Information Objects or Man-made
+    Objects. Each grouping of these in an archive or archive collection is described with the Set class. Mapping on more specialized models such as <a href="https://www.ica.org/standards/RiC/RiC-O_1-0-2.html">Records in Context</a> is possible, where RecordSet, for example, corresponds to Set, Record, and
+    RecordPart with Information Object and Instantiation with HumanCreatedObject. The implementation model is designed so that the complexity of RiC can be easily mapped or reduced to data according to this generic implementation model.</p>
+<p><li>Museal object: A museum object, such as a painting, sculpture, or other object with a certain heritage value, is an example of a Man-made Object. A Man-made Object can consist of different parts that are also Man-made Objects
+    such as a set consisting of several cups and plates or a painted polyptych.</p>
+<p><li>Exhibition: Exhibitions can be considered Activities. Since Activities are a subclass of Events, exhibitions can be characterized by a time, place, identifier, and description. The Person
+    or Organization organizing the exhibition can be described with the attribute "executed by". Via the attribute "usedObject" of Activity, the link can be made with Man-made Objects that are part of or are used
+    at the exhibition. For a more detailed elaboration of cultural participation in an Activity, it is best to look at <a href="https://data.vlaanderen.be/doc/applicatieprofiel/cultuurparticipatie">OSLO Cultural Participation</a>.</p>
+<p><li>Immovable heritage: Immovable heritage, such as a building, garden, domain, and parts or combinations thereof, is also a Man-made Object. A collection of immovable heritage considered as a whole by an Agent is described as
+    Set, but also as a Man-made Object if it materially manifests, for example because it is geographically defined.</p>
+<p><li>Intangible heritage practice: An intangible heritage practice can be described as a Conceptual Object. A theme can be assigned to this Conceptual Object using the inherited attribute "type". The Conceptual Object can be linked
+    are related to Man-made Objects used in intangible heritage practices or activities carried out in this context. For further specialization, LRMoo should also be looked at here, where heritage practices can further
+    are specialized as Work of Expression and activities such as processions like Performance.</p></li></li></li></li></li></li></ul>
+<p><b>Cultural Heritage Events</b></p>
+<p>Some Events or Activities that take place within the framework of Heritage also have a place in this implementation model. This concerns the Creation/Production of heritage objects or their management (Acquisition, Preservation, Classification).</p>
+<p><b>Time and space</b></p>
+<p>The implementation model also paid extra attention to modeling options for place and time. Above all, flexibility is needed for modeling time. For some cultural heritage objects, for example, it is not possible to be accurate
+    indicated when they were created. The model provides a time indication in <a href="https://www.loc.gov/standards/datetime/">EDTF</a> for those cases, allowing uncertainty to be indicated when a date or period is only an estimate.</p>
+<p><b>Rights</b></p>
+<p>Certain rights may apply to the objects described in this implementation model, e.g. ownership or copyright, a protected status, or the stamp of 'masterpiece'. The Right class describes the type of rights over which
+    it's possible. And of course, it's possible to specify the rights holders. For ownership, there's a shortcut for this: the association "owner" between an object and an Agent (Person or Organization). A truly in-depth elaboration of these rights themselves is out of scope for this implementation model.</p>
+{% endblock %}
+
+

@@ -1,0 +1,56 @@
+{
+  "title": "Dimension",
+  "type": "object",
+  "description": "Quantifiable property of an Entity.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Dimension)",
+      "pattern": "^Dimension$"
+    },
+    "value": {
+      "$ref": "#/components/schemas/Dimension.value"
+    },
+    "description": {
+      "type": "array",
+      "description": "Description of the Dimension. For example, to further describe quantity and unity or if these are not known. Lijst van Description items.",
+      "items": {
+        "$ref": "#/components/schemas/Description"
+      },
+      "minItems": 1
+    },
+    "unit": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Concept"
+        },
+        {
+          "$ref": "#/components/schemas/Greatness"
+        },
+        {
+          "$ref": "#/components/schemas/Unit"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Concept": "#/components/schemas/Concept",
+          "Greatness": "#/components/schemas/Greatness",
+          "Unit": "#/components/schemas/Unit"
+        }
+      }
+    },
+    "type": {
+      "$ref": "#/components/schemas/TypeQuantity"
+    }
+  },
+  "required": [
+    "@type",
+    "value",
+    "type"
+  ]
+}

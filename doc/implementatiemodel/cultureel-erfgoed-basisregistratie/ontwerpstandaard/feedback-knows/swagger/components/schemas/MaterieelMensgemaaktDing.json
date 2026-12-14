@@ -1,0 +1,237 @@
+{
+  "title": "MaterieelMensgemaaktDing",
+  "type": "object",
+  "description": "Persistente fysieke items van om het even welke omvang doelbewust gemaakt door menselijke activiteit.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse MaterieelMensgemaaktDing)",
+      "pattern": "^MaterieelMensgemaaktDing$"
+    },
+    "isOvergedragenBijVerwerving": {
+      "type": "array",
+      "description": "De Activiteit waarbij de eigendomstitel van het Materieel Ding werd overgedragen.\t. Lijst van Verwerving items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Verwerving"
+          },
+          {
+            "$ref": "#/components/schemas/Aankoop"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Verwerving": "#/components/schemas/Verwerving",
+            "Aankoop": "#/components/schemas/Aankoop"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "isOnderworpenAan": {
+      "type": "array",
+      "description": "Recht waaraan het Materieel Ding is onderworpen. Lijst van Recht items.",
+      "items": {
+        "$ref": "#/components/schemas/Recht"
+      },
+      "minItems": 1
+    },
+    "conditie": {
+      "type": "array",
+      "description": "Beschrijft de Conditie waarin het Materieel Ding zich bevindt. Lijst van Conditie items.",
+      "items": {
+        "$ref": "#/components/schemas/Conditie"
+      },
+      "minItems": 1
+    },
+    "dimensie": {
+      "type": "array",
+      "description": "Omvang van het Materieel Ding. Bijvoorbeeld de afmetingen. Lijst van Dimensie items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Dimensie"
+          },
+          {
+            "$ref": "#/components/schemas/Geldbedrag"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Dimensie": "#/components/schemas/Dimensie",
+            "Geldbedrag": "#/components/schemas/Geldbedrag"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "gaatOver": {
+      "type": "array",
+      "description": "Het onderwerp van het Materieel Ding. Lijst van Entiteit items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MaterieelDing"
+          },
+          {
+            "$ref": "#/components/schemas/ConceptueelObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MaterieelDing": "#/components/schemas/MaterieelDing",
+            "ConceptueelObject": "#/components/schemas/ConceptueelObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "bestaatUit": {
+      "type": "array",
+      "description": "Materieel Ding dat deel uitmaakt van het Materieel Ding. Merk op dat componenten van een MaterieelDing deel kunnen uitmaken van een ander MaterieelDing. Lijst van MaterieelDing items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MaterieelMensgemaaktDing"
+          },
+          {
+            "$ref": "#/components/schemas/MaterieelObject"
+          },
+          {
+            "$ref": "#/components/schemas/MensgemaaktObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MaterieelMensgemaaktDing": "#/components/schemas/MaterieelMensgemaaktDing",
+            "MaterieelObject": "#/components/schemas/MaterieelObject",
+            "MensgemaaktObject": "#/components/schemas/MensgemaaktObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "beinvloedOfAfgeleidDing": {
+      "type": "array",
+      "description": "Referentie naar een ander Ding waarop het MaterieelDing een invloed heeft gehad of dat van het MaterieelDing is afgeleid. Lijst van Ding items.",
+      "items": {
+        "$ref": "#/components/schemas/Ding"
+      },
+      "minItems": 1
+    },
+    "materiaal": {
+      "type": "array",
+      "description": "Beschrijft het Materiaal waaruit het Materieel Ding bestaat. Lijst van TypeMateriaal items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeMateriaal"
+      },
+      "minItems": 1
+    },
+    "draagt": {
+      "type": "array",
+      "description": "InformatieObject dat gedragen wordt door het Materieel Ding. Bijvoorbeeld de tekst die in het indivudueel exemplaar van een boek staat of de afbeelding op een individuele cdrom. Lijst van InformatieObject items.",
+      "items": {
+        "$ref": "#/components/schemas/InformatieObject"
+      },
+      "minItems": 1
+    },
+    "eigenaar": {
+      "type": "array",
+      "description": "De Agent die het Materieel Ding bezit. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organisatie"
+          },
+          {
+            "$ref": "#/components/schemas/Persoon"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organisatie": "#/components/schemas/Organisatie",
+            "Persoon": "#/components/schemas/Persoon"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "beheerder": {
+      "type": "array",
+      "description": "De Agent die het Materieel Ding bewaart. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organisatie"
+          },
+          {
+            "$ref": "#/components/schemas/Persoon"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organisatie": "#/components/schemas/Organisatie",
+            "Persoon": "#/components/schemas/Persoon"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "beschrijving": {
+      "type": "array",
+      "description": "Beschrijving van de Entiteit. Lijst van Taalstring items.",
+      "items": {
+        "$ref": "#/components/schemas/MaterieelMensgemaaktDing.beschrijving"
+      },
+      "minItems": 1
+    },
+    "classificatie": {
+      "type": "array",
+      "description": "De Activiteit waarbij de Entiteit werd geklassificeerd. Lijst van Classificatie items.",
+      "items": {
+        "$ref": "#/components/schemas/Classificatie"
+      },
+      "minItems": 1
+    },
+    "identificator": {
+      "type": "array",
+      "description": "Identificator van de Entiteit. Bij implementatie in RDF is de uri van de Entiteit de identificator. In de eerste plaats bedoeld voor algemeen gebruikte identificatoren, hoeft niet noodzakelijk een technisch id te zijn maar kan bijvoorbeeld ook een naam zijn. Lijst van Identificator items.",
+      "items": {
+        "$ref": "#/components/schemas/Identificator"
+      },
+      "minItems": 1
+    },
+    "type": {
+      "type": "array",
+      "description": "Type van de Entiteit. Laat toe om een Entiteit (en dus ook zijn subklassen) verder (of anders) te specialiseren, typisch volgens een of ander hiërarchisch systeem, bijvoorbeeld een taxonomie of een thesaurus. Lijst van TypeEntiteit items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeEntiteit"
+      },
+      "minItems": 1
+    },
+    "lidVan": {
+      "type": "array",
+      "description": "Set waartoe de Entiteit behoort. Lijst van Set items.",
+      "items": {
+        "$ref": "#/components/schemas/Set"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "dimensie",
+    "materiaal"
+  ]
+}

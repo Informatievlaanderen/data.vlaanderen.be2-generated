@@ -1,0 +1,145 @@
+{
+  "title": "Gebeurtenis",
+  "type": "object",
+  "description": "Onderscheidbaar, afgelijnd en samenhangend proces of interactie dat een cultureel, sociaal of materieel effect teweeg brengt.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Gebeurtenis)",
+      "pattern": "^Gebeurtenis$"
+    },
+    "beschrijving": {
+      "type": "array",
+      "description": "Beschrijving van de Entiteit. Lijst van Taalstring items.",
+      "items": {
+        "$ref": "#/components/schemas/Gebeurtenis.beschrijving"
+      },
+      "minItems": 1
+    },
+    "type": {
+      "type": "array",
+      "description": "Type van de Entiteit. Laat toe om een Entiteit (en dus ook zijn subklassen) verder (of anders) te specialiseren, typisch volgens een of ander hiërarchisch systeem, bijvoorbeeld een taxonomie of een thesaurus. Lijst van TypeEntiteit items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeEntiteit"
+      },
+      "minItems": 1
+    },
+    "bestaatUit": {
+      "type": "array",
+      "description": "Verwijzing naar een andere Gebeurtenis die tijdens deze Gebeurtenis plaatsvond. Bijvoorbeeld een voorstelling in het kader van een festival, een activiteit in het kader van immaterieel erfgoed etc. Lijst van Tijdvak items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Tijdvak"
+          },
+          {
+            "$ref": "#/components/schemas/Gebeurtenis"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Tijdvak": "#/components/schemas/Tijdvak",
+            "Gebeurtenis": "#/components/schemas/Gebeurtenis"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "plaats": {
+      "type": "array",
+      "description": "Locatie waar de Gebeurtenis plaatsvond. Lijst van Locatie items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Locatie"
+          },
+          {
+            "$ref": "#/components/schemas/Plaats"
+          },
+          {
+            "$ref": "#/components/schemas/BelgischAdres"
+          },
+          {
+            "$ref": "#/components/schemas/RuimtelijkObject"
+          },
+          {
+            "$ref": "#/components/schemas/GeografischeNaam"
+          },
+          {
+            "$ref": "#/components/schemas/Adresvoorstelling"
+          },
+          {
+            "$ref": "#/components/schemas/Geometrie"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Locatie": "#/components/schemas/Locatie",
+            "Plaats": "#/components/schemas/Plaats",
+            "BelgischAdres": "#/components/schemas/BelgischAdres",
+            "RuimtelijkObject": "#/components/schemas/RuimtelijkObject",
+            "GeografischeNaam": "#/components/schemas/GeografischeNaam",
+            "Adresvoorstelling": "#/components/schemas/Adresvoorstelling",
+            "Geometrie": "#/components/schemas/Geometrie"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "identificator": {
+      "type": "array",
+      "description": "Identificator van de Entiteit. Bij implementatie in RDF is de uri van de Entiteit de identificator. In de eerste plaats bedoeld voor algemeen gebruikte identificatoren, hoeft niet noodzakelijk een technisch id te zijn maar kan bijvoorbeeld ook een naam zijn. Lijst van Identificator items.",
+      "items": {
+        "$ref": "#/components/schemas/Identificator"
+      },
+      "minItems": 1
+    },
+    "tijd": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/TemporeleEntiteit"
+        },
+        {
+          "$ref": "#/components/schemas/Moment"
+        },
+        {
+          "$ref": "#/components/schemas/Periode"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "TemporeleEntiteit": "#/components/schemas/TemporeleEntiteit",
+          "Moment": "#/components/schemas/Moment",
+          "Periode": "#/components/schemas/Periode"
+        }
+      }
+    },
+    "classificatie": {
+      "type": "array",
+      "description": "De Activiteit waarbij de Entiteit werd geklassificeerd. Lijst van Classificatie items.",
+      "items": {
+        "$ref": "#/components/schemas/Classificatie"
+      },
+      "minItems": 1
+    },
+    "lidVan": {
+      "type": "array",
+      "description": "Set waartoe de Entiteit behoort. Lijst van Set items.",
+      "items": {
+        "$ref": "#/components/schemas/Set"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "plaats"
+  ]
+}

@@ -1,0 +1,642 @@
+{
+  "@context": {
+    "Acquisition": "http://www.cidoc-crm.org/cidoc-crm/E8_Acquisition",
+    "Acquisition.transferFrom": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P24_transferred_title_of",
+      "@type": "@id"
+    },
+    "Acquisition.transferredFrom": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P23_transferred_title_from",
+      "@type": "@id"
+    },
+    "Acquisition.transferredTo": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P22_transferred_title_to",
+      "@type": "@id"
+    },
+    "Activity": "http://www.cidoc-crm.org/cidoc-crm/E7_Activity",
+    "Activity.about": {
+      "@container": "@set",
+      "@id": "http://purl.org/dc/elements/1.1/subject",
+      "@type": "@id"
+    },
+    "Activity.executedBy": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P14_carried_out_by",
+      "@type": "@id"
+    },
+    "Activity.usedObject": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P16_used_specific_object",
+      "@type": "@id"
+    },
+    "Activity.usedTechnique": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P32_used_general_technique",
+      "@type": "@id"
+    },
+    "AddressRepresentation": "http://www.w3.org/ns/locn#Address",
+    "AddressRepresentation.addressArea": {
+      "@id": "http://www.w3.org/ns/locn#addressArea",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "AddressRepresentation.administrativeUnitLevel1": {
+      "@id": "http://www.w3.org/ns/locn#adminUnitL1",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "AddressRepresentation.administrativeUnitLevel2": {
+      "@id": "http://www.w3.org/ns/locn#adminUnitL2",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "AddressRepresentation.busNumber": {
+      "@id": "https://data.vlaanderen.be/ns/adres#Adresvoorstelling.busnummer",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "AddressRepresentation.country": {
+      "@id": "https://data.vlaanderen.be/ns/adres#land",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "AddressRepresentation.fullAddress": {
+      "@id": "http://www.w3.org/ns/locn#fullAddress",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "AddressRepresentation.houseNumber": {
+      "@id": "https://data.vlaanderen.be/ns/adres#Adresvoorstelling.huisnummer",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "AddressRepresentation.locationIndication": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/locn#locatorDesignator",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "AddressRepresentation.locationName": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/locn#locatorName",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "AddressRepresentation.municipalityName": {
+      "@id": "https://data.vlaanderen.be/ns/adres#gemeentenaam",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "AddressRepresentation.p.O.Box": {
+      "@id": "http://www.w3.org/ns/locn#poBox",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "AddressRepresentation.postName": {
+      "@id": "http://www.w3.org/ns/locn#postName",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "AddressRepresentation.postalCode": {
+      "@id": "http://www.w3.org/ns/locn#postCode",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "AddressRepresentation.refersTo": {
+      "@id": "https://data.vlaanderen.be/ns/adres#verwijstNaar",
+      "@type": "@id"
+    },
+    "AddressRepresentation.streetName": {
+      "@id": "http://www.w3.org/ns/locn#thoroughfare",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "Agent": "http://purl.org/dc/terms/Agent",
+    "Agent.has": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P75_possesses",
+      "@type": "@id"
+    },
+    "Agent.identifier": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/adms#identifier",
+      "@type": "@id"
+    },
+    "Amendment": "http://www.cidoc-crm.org/cidoc-crm/E11_Modification",
+    "AmountOfMoney": "http://www.cidoc-crm.org/cidoc-crm/E97_Monetary_Amount",
+    "AmountOfMoney.currency": {
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P180_has_currency",
+      "@type": "@id"
+    },
+    "Award": "http://www.cidoc-crm.org/cidoc-crm/E13_Attribute_Assignment",
+    "BeginningExistence": "http://www.cidoc-crm.org/cidoc-crm/E63_Beginning_of_Existence",
+    "BelgianAddress": "https://data.vlaanderen.be/ns/adres#Adres",
+    "Birth": "https://data.vlaanderen.be/ns/persoon#Geboorte",
+    "Birth.date": {
+      "@id": "https://data.vlaanderen.be/ns/persoon#datum",
+      "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "Classification": "http://www.cidoc-crm.org/cidoc-crm/E17_Type_Assignment",
+    "Classification.assignedType": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P42_assigned",
+      "@type": "@id"
+    },
+    "Classification.typedEntity": {
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P41_classified",
+      "@type": "@id"
+    },
+    "Concept": "http://www.w3.org/2004/02/skos/core#Concept",
+    "ConceptualObject": "http://www.cidoc-crm.org/cidoc-crm/E28_Conceptual_Object",
+    "ConceptualObject.creation": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P94i_was_created_by",
+      "@type": "@id"
+    },
+    "ConceptualObject.dimension": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P43_has_dimension",
+      "@type": "@id"
+    },
+    "ConceptualObject.hasComponent": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P148_has_component",
+      "@type": "@id"
+    },
+    "ConceptualObject.influenceOrDerivative": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P130i_features_are_also_found_on",
+      "@type": "@id"
+    },
+    "ConceptualObject.title": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P102_has_title",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "Condition": "http://www.cidoc-crm.org/cidoc-crm/E3_Condition_State",
+    "Condition.description": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+      "@type": "@id"
+    },
+    "Condition.period": {
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span",
+      "@type": "@id"
+    },
+    "Condition.type": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+      "@type": "@id"
+    },
+    "ContactInfo": "https://schema.org/ContactPoint",
+    "ContactInfo.address": {
+      "@id": "http://www.w3.org/ns/locn#address",
+      "@type": "@id"
+    },
+    "ContactInfo.contactName": {
+      "@id": "http://xmlns.com/foaf/0.1/name",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "ContactInfo.email": {
+      "@id": "https://schema.org/email",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "ContactInfo.fax": {
+      "@id": "https://schema.org/faxNumber",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "ContactInfo.formOfAddress": {
+      "@id": "http://www.w3.org/2006/vcard/ns#honorific-prefix",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "ContactInfo.telephone": {
+      "@id": "https://schema.org/telephone",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "ContactInfo.website": {
+      "@id": "http://xmlns.com/foaf/0.1/page",
+      "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+    },
+    "Creation": "http://www.cidoc-crm.org/cidoc-crm/E65_Creation",
+    "Creation.creation": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P94_has_created",
+      "@type": "@id"
+    },
+    "Currency": "http://qudt.org/schema/qudt/CurrencyUnit",
+    "DateTime": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "Death": "https://data.vlaanderen.be/ns/persoon#Overlijden",
+    "Death.date": {
+      "@id": "https://data.vlaanderen.be/ns/persoon#datum",
+      "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "Description": "https://data.vlaanderen.be/ns/cultureel-erfgoed#Beschrijving",
+    "Description.text": {
+      "@id": "https://data.vlaanderen.be/ns/cultureel-erfgoed#tekst",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "Description.type": {
+      "@id": "https://data.vlaanderen.be/ns/cultureel-erfgoed#type",
+      "@type": "@id"
+    },
+    "Dimension": "http://www.cidoc-crm.org/cidoc-crm/E54_Dimension",
+    "Dimension.description": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+      "@type": "@id"
+    },
+    "Dimension.type": {
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+      "@type": "@id"
+    },
+    "Dimension.unit": {
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P91_has_unit",
+      "@type": "@id"
+    },
+    "Dimension.value": {
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P90_has_value",
+      "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "EDTF": "http://id.loc.gov/datatypes/edtf/EDTF",
+    "Entity": "http://www.cidoc-crm.org/cidoc-crm/E1_CRM_Entity",
+    "Entity.classification": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P41i_was_classified_by",
+      "@type": "@id"
+    },
+    "Entity.description": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "Entity.identifier": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/adms#identifier",
+      "@type": "@id"
+    },
+    "Entity.memberOf": {
+      "@container": "@set",
+      "@id": "https://linked.art/ns/terms/member_of",
+      "@type": "@id"
+    },
+    "Entity.type": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+      "@type": "@id"
+    },
+    "EquipmentThing": "http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing",
+    "EquipmentThing.about": {
+      "@container": "@set",
+      "@id": "http://purl.org/dc/elements/1.1/subject",
+      "@type": "@id"
+    },
+    "EquipmentThing.administrator": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper",
+      "@type": "@id"
+    },
+    "EquipmentThing.carries": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P128_carries",
+      "@type": "@id"
+    },
+    "EquipmentThing.condition": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P44_has_condition",
+      "@type": "@id"
+    },
+    "EquipmentThing.consistsOf": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P46_is_composed_of",
+      "@type": "@id"
+    },
+    "EquipmentThing.dimension": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P43_has_dimension",
+      "@type": "@id"
+    },
+    "EquipmentThing.influenceOrDerivative": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P130i_features_are_also_found_on",
+      "@type": "@id"
+    },
+    "EquipmentThing.isSubjectTo": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P104_is_subject_to",
+      "@type": "@id"
+    },
+    "EquipmentThing.isTransferredUponAcquisition": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P24i_changed_ownership_through",
+      "@type": "@id"
+    },
+    "EquipmentThing.material": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P45_consists_of",
+      "@type": "@id"
+    },
+    "EquipmentThing.owner": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P52_has_current_owner",
+      "@type": "@id"
+    },
+    "Event": "http://www.cidoc-crm.org/cidoc-crm/E5_Event",
+    "Event.consistsOf": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P9_consists_of",
+      "@type": "@id"
+    },
+    "Event.description": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "Event.identifier": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/adms#identifier",
+      "@type": "@id"
+    },
+    "Event.place": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at",
+      "@type": "@id"
+    },
+    "Event.time": {
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span",
+      "@type": "@id"
+    },
+    "Event.type": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+      "@type": "@id"
+    },
+    "GeographicName": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+    "Geometry": "http://www.w3.org/ns/locn#Geometry",
+    "Geometry.gML": {
+      "@id": "http://www.opengis.net/ont/geosparql#asGML",
+      "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "Geometry.wKT": {
+      "@id": "http://www.opengis.net/ont/geosparql#asWKT",
+      "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "Greatness": "http://qudt.org/schema/qudt/QuantityKind",
+    "Identifier": "http://www.w3.org/ns/adms#Identifier",
+    "Identifier.assignedDoorString": {
+      "@id": "http://www.w3.org/ns/adms#schemaAgency",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "Identifier.awardedBy": {
+      "@id": "http://purl.org/dc/terms/creator",
+      "@type": "@id"
+    },
+    "Identifier.grantedOn": {
+      "@id": "http://purl.org/dc/terms/issued",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "Identifier.identifier": {
+      "@id": "http://www.w3.org/2004/02/skos/core#notation",
+      "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "InformationObject": "http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object",
+    "InformationObject.about": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P129_is_about",
+      "@type": "@id"
+    },
+    "InformationObject.carrier": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P128i_is_carried_by",
+      "@type": "@id"
+    },
+    "InformationObject.contains": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P165_incorporates",
+      "@type": "@id"
+    },
+    "InformationObject.hasComponent": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P148_has_component",
+      "@type": "@id"
+    },
+    "InformationObject.isSubjectTo": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P104_is_subject_to",
+      "@type": "@id"
+    },
+    "InformationObject.language": {
+      "@container": "@set",
+      "@id": "http://purl.org/dc/terms/language",
+      "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "InformationObject.refersTo": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P67_refers_to",
+      "@type": "@id"
+    },
+    "InformationObject.rightsHolder": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P105_right_held_by",
+      "@type": "@id"
+    },
+    "LangString": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+    "Law": "http://www.cidoc-crm.org/cidoc-crm/E30_Right",
+    "Law.description": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+      "@type": "@id"
+    },
+    "Law.identifier": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/adms#identifier",
+      "@type": "@id"
+    },
+    "Law.isFromApplyTo": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P104i_applies_to",
+      "@type": "@id"
+    },
+    "Law.isInPossessOf": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P75i_is_possessed_by",
+      "@type": "@id"
+    },
+    "Law.title": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P102_has_title",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "Law.type": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+      "@type": "@id"
+    },
+    "Law.validity": {
+      "@id": "http://purl.org/dc/terms/valid",
+      "@type": "@id"
+    },
+    "LegalObject": "http://www.cidoc-crm.org/cidoc-crm/E72_Legal_Object",
+    "Literal": "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "Location": "http://www.w3.org/ns/prov#Location",
+    "Location.geometry": {
+      "@id": "http://www.w3.org/ns/locn#geometry",
+      "@type": "@id"
+    },
+    "Location.identifier": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/adms#identifier",
+      "@type": "@id"
+    },
+    "Location.placeName": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/2000/01/rdf-schema#label",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "Man-MadeObject": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+    "Man-MadeObject.depicts": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P62_depicts",
+      "@type": "@id"
+    },
+    "Man-MadeObject.location": {
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P55_has_current_location",
+      "@type": "@id"
+    },
+    "Man-MadeObject.permanentLocation": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P54_has_current_permanent_location",
+      "@type": "@id"
+    },
+    "Man-MadeObject.production": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P108i_was_produced_by",
+      "@type": "@id"
+    },
+    "Man-MadeObject.title": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P102_has_title",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "Man-MadeThing": "http://www.cidoc-crm.org/cidoc-crm/E71_Human-Made_Thing",
+    "MaterialHuman-MadeThing": "http://www.cidoc-crm.org/cidoc-crm/E24_Physical_Human-Made_Thing",
+    "MaterialObject": "http://www.cidoc-crm.org/cidoc-crm/E19_Physical_Object",
+    "Moment": "http://www.w3.org/2006/time#Instant",
+    "Moment.inEdtf": {
+      "@id": "https://periodo.github.io/edtf-ontology/edtfo.ttl#inEDTFDateTime",
+      "@type": "http://id.loc.gov/datatypes/edtf/EDTF"
+    },
+    "Moment.inXsdDateTime": {
+      "@id": "http://www.w3.org/2006/time#inXSDDateTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "Organization": "http://www.w3.org/ns/org#Organization",
+    "Organization.contactInfo": {
+      "@container": "@set",
+      "@id": "https://schema.org/contactPoint",
+      "@type": "@id"
+    },
+    "Organization.preferredName": {
+      "@id": "http://www.w3.org/2004/02/skos/core#prefLabel",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "Period": "http://www.w3.org/2006/time#ProperInterval",
+    "Period.inEdtf": {
+      "@id": "https://periodo.github.io/edtf-ontology/edtfo.ttl#hasEDTFDateTimeDescription",
+      "@type": "http://id.loc.gov/datatypes/edtf/EDTF"
+    },
+    "Period.of": {
+      "@id": "http://www.w3.org/2006/time#hasBeginning",
+      "@type": "@id"
+    },
+    "Period.upTo": {
+      "@id": "http://www.w3.org/2006/time#hasEnd",
+      "@type": "@id"
+    },
+    "Person": "http://www.w3.org/ns/person#Person",
+    "Person.contactInfo": {
+      "@id": "https://schema.org/contactPoint",
+      "@type": "@id"
+    },
+    "Person.firstName": {
+      "@container": "@set",
+      "@id": "http://xmlns.com/foaf/0.1/givenName",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "Person.fullName": {
+      "@id": "https://data.vlaanderen.be/ns/persoon#volledigeNaam",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "Person.hasBirth": {
+      "@id": "https://data.vlaanderen.be/ns/persoon#heeftGeboorte",
+      "@type": "@id"
+    },
+    "Person.hasDeath": {
+      "@id": "https://data.vlaanderen.be/ns/persoon#heeftOverlijden",
+      "@type": "@id"
+    },
+    "Person.surname": {
+      "@id": "http://xmlns.com/foaf/0.1/familyName",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "Production": "http://www.cidoc-crm.org/cidoc-crm/E12_Production",
+    "Production.product": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P108_has_produced",
+      "@type": "@id"
+    },
+    "PropositionalObject": "http://www.cidoc-crm.org/cidoc-crm/E89_Propositional_Object",
+    "Purchase": "http://www.cidoc-crm.org/cidoc-crm/E96_Purchase",
+    "Purchase.hasPurchasePrice": {
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P179_had_sales_price",
+      "@type": "@id"
+    },
+    "Role": "https://data.vlaanderen.be/ns/cultureel-erfgoed#Rol",
+    "Role.activity": {
+      "@id": "https://data.vlaanderen.be/ns/cultureel-erfgoed#Rol.activiteit",
+      "@type": "@id"
+    },
+    "Role.agent": {
+      "@id": "https://data.vlaanderen.be/ns/cultureel-erfgoed#Rol.agent",
+      "@type": "@id"
+    },
+    "Role.role": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P14.1_in_the_role_of",
+      "@type": "@id"
+    },
+    "Set": "https://linked.art/ns/terms/Set",
+    "Set.about": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P129_is_about",
+      "@type": "@id"
+    },
+    "Set.hasComponent": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P148_has_component",
+      "@type": "@id"
+    },
+    "Set.hasMember": {
+      "@container": "@set",
+      "@id": "https://linked.art/ns/terms/has_member",
+      "@type": "@id"
+    },
+    "Set.isSubjectTo": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P104_is_subject_to",
+      "@type": "@id"
+    },
+    "Set.refersTo": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P67_refers_to",
+      "@type": "@id"
+    },
+    "Set.rightsHolder": {
+      "@container": "@set",
+      "@id": "http://www.cidoc-crm.org/cidoc-crm/P105_right_held_by",
+      "@type": "@id"
+    },
+    "SpatialObject": "https://data.vlaanderen.be/ns/generiek#RuimtelijkObject",
+    "String": "http://www.w3.org/2001/XMLSchema#string",
+    "SymbolicObject": "http://www.cidoc-crm.org/cidoc-crm/E90_Symbolic_Object",
+    "TemporalEntity": "http://www.w3.org/2006/time#TemporalEntity",
+    "Thing": "http://www.cidoc-crm.org/cidoc-crm/E70_Thing",
+    "TypeCondition": "http://www.w3.org/2004/02/skos/core#Concept",
+    "TypeEntity": "http://www.w3.org/2004/02/skos/core#Concept",
+    "TypeMaterial": "http://www.w3.org/2004/02/skos/core#Concept",
+    "TypeQuantity": "http://www.w3.org/2004/02/skos/core#Concept",
+    "TypeRight": "http://www.w3.org/2004/02/skos/core#Concept",
+    "TypeRole": "http://www.w3.org/2004/02/skos/core#Concept",
+    "TypeTechnology": "http://www.w3.org/2004/02/skos/core#Concept",
+    "URI": "http://www.w3.org/2001/XMLSchema#anyURI",
+    "Unit": "http://qudt.org/schema/qudt/Unit"
+  }
+}

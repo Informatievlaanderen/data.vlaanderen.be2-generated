@@ -1,0 +1,258 @@
+{
+  "title": "InformatieObject",
+  "type": "object",
+  "description": "Immaterieel object dat informatie omvat, het is te zeggen gegevens of data waaraan op één of andere manier betekenis is gegeven. Een Informatieobject gaat ergens over (het is propositioneel) en brengt dat over door middel van symbolen (karakters, tekens etc.) of aggregaties daarvan.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse InformatieObject)",
+      "pattern": "^InformatieObject$"
+    },
+    "taal": {
+      "type": "array",
+      "description": "Taal waarin het InformatieObject gesteld is. In principe wordt hiermee een natuurlijke taal bedoeld. Natuurlijke talen kunnen worden aangeduid met een ISO-639-code (bijvoorbeeld \"nl\" of \"nld\" of \"dut\" voor Nederlands). Gebruik in dat geval xsd:language als type van de Literal. Lijst van Literal items.",
+      "items": {
+        "$ref": "#/components/schemas/InformatieObject.taal"
+      },
+      "minItems": 1
+    },
+    "rechtenhouder": {
+      "type": "array",
+      "description": "Agent die een Recht bezit op het InformatieObject. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organisatie"
+          },
+          {
+            "$ref": "#/components/schemas/Persoon"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organisatie": "#/components/schemas/Organisatie",
+            "Persoon": "#/components/schemas/Persoon"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "isOnderworpenAan": {
+      "type": "array",
+      "description": "Recht waaraan het InformatieObject is onderworpen. Lijst van Recht items.",
+      "items": {
+        "$ref": "#/components/schemas/Recht"
+      },
+      "minItems": 1
+    },
+    "gaatOver": {
+      "type": "array",
+      "description": "Het onderwerp van het InformatieObject. Specialisatie van het attribuut \"verwijst naar\", bedoeld om het hoofdonderwerp van het InformatieObject te beschrijven, bijvoorbeeld een verhaal dat gaat over de Eerste Wereldoorlog. Het attribuut \"verwijst naar\" kan aanvullend gebruikt worden om de link te leggen met zaken die in het verhaal voorkomen, zoals een persoon, locatie of specifiek object. Lijst van Entiteit items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MaterieelDing"
+          },
+          {
+            "$ref": "#/components/schemas/ConceptueelObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MaterieelDing": "#/components/schemas/MaterieelDing",
+            "ConceptueelObject": "#/components/schemas/ConceptueelObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "verwijstNaar": {
+      "type": "array",
+      "description": "Entiteit waarnaar het InformatieObject verwijst. Specialisatie van het attribuut \"gaat over\", bedoeld om te verwijzen naar zaken die in een InformatieObject aan bod komen. Bijvoorbeeld als het InformatieObject een verhaal is, de personen, locaties of andere objecten die in het verhaal voorkomen. Om het hoofdonderwerp van het verhaal te beschrijven daarentegen, zoals bijvoorbeeld \"Eerste Wereldoorlog\", kan gebruik gemaakt worden van het attribuut \"gaat over\". Lijst van Entiteit items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MaterieelDing"
+          },
+          {
+            "$ref": "#/components/schemas/ConceptueelObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MaterieelDing": "#/components/schemas/MaterieelDing",
+            "ConceptueelObject": "#/components/schemas/ConceptueelObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "bevat": {
+      "type": "array",
+      "description": "Niet-structureel deel van een Informatieobject. Het Informatieobject dat wordt omvat kan ook op zichzelf staan of omvat worden door andere Informatieobjecten. Bijvoorbeeld eenzelfde tekst kan deel uitmaken van publicatie A maar ook van een andere publicatie B. Lijst van SymbolischObject items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SymbolischObject"
+          },
+          {
+            "$ref": "#/components/schemas/InformatieObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "SymbolischObject": "#/components/schemas/SymbolischObject",
+            "InformatieObject": "#/components/schemas/InformatieObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "heeftComponent": {
+      "type": "array",
+      "description": "Structureel onderdeel van het Conceptueel Object. Dat onderdeel is zelf een Conceptueel Object. Voorbeelden zijn tekstfragmenten of knipsels. Lijst van ConceptueelObject items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/InformatieObject"
+          },
+          {
+            "$ref": "#/components/schemas/Set"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "InformatieObject": "#/components/schemas/InformatieObject",
+            "Set": "#/components/schemas/Set"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "drager": {
+      "type": "array",
+      "description": "Het Materieel Ding dat het InformatieObject draagt. Bijvoorbeeld het exemplaar van een boek waarin het verhaal is afgedrukt of de individuele print van een kunsteditie. Lijst van MaterieelDing items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MaterieelMensgemaaktDing"
+          },
+          {
+            "$ref": "#/components/schemas/MaterieelObject"
+          },
+          {
+            "$ref": "#/components/schemas/MensgemaaktObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MaterieelMensgemaaktDing": "#/components/schemas/MaterieelMensgemaaktDing",
+            "MaterieelObject": "#/components/schemas/MaterieelObject",
+            "MensgemaaktObject": "#/components/schemas/MensgemaaktObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "titel": {
+      "type": "array",
+      "description": "Titel van het Conceptueel Object. Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/InformatieObject.titel"
+      },
+      "minItems": 1
+    },
+    "beinvloedOfAfgeleidDing": {
+      "type": "array",
+      "description": "Referentie naar een ander Ding waarop het ConceptueelObject een invloed heeft gehad of dat van het ConceptueelObject is afgeleid. Lijst van Ding items.",
+      "items": {
+        "$ref": "#/components/schemas/Ding"
+      },
+      "minItems": 1
+    },
+    "creatie": {
+      "type": "array",
+      "description": "De Activiteit waarbij het Conceptueel Object werd gecreëerd. Lijst van Creatie items.",
+      "items": {
+        "$ref": "#/components/schemas/Creatie"
+      },
+      "minItems": 1
+    },
+    "dimensie": {
+      "type": "array",
+      "description": "Beschrijft een Dimensie van het Mensgemaakt Object. Bijvoorbeeld voor een immaterieel object zoals een tekst de lengte van de tekst in woorden of voor een afbeelding het aantal pixels. Lijst van Dimensie items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Dimensie"
+          },
+          {
+            "$ref": "#/components/schemas/Geldbedrag"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Dimensie": "#/components/schemas/Dimensie",
+            "Geldbedrag": "#/components/schemas/Geldbedrag"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "beschrijving": {
+      "type": "array",
+      "description": "Beschrijving van de Entiteit. Lijst van Taalstring items.",
+      "items": {
+        "$ref": "#/components/schemas/InformatieObject.beschrijving"
+      },
+      "minItems": 1
+    },
+    "classificatie": {
+      "type": "array",
+      "description": "De Activiteit waarbij de Entiteit werd geklassificeerd. Lijst van Classificatie items.",
+      "items": {
+        "$ref": "#/components/schemas/Classificatie"
+      },
+      "minItems": 1
+    },
+    "identificator": {
+      "type": "array",
+      "description": "Identificator van de Entiteit. Bij implementatie in RDF is de uri van de Entiteit de identificator. In de eerste plaats bedoeld voor algemeen gebruikte identificatoren, hoeft niet noodzakelijk een technisch id te zijn maar kan bijvoorbeeld ook een naam zijn. Lijst van Identificator items.",
+      "items": {
+        "$ref": "#/components/schemas/Identificator"
+      },
+      "minItems": 1
+    },
+    "type": {
+      "type": "array",
+      "description": "Type van de Entiteit. Laat toe om een Entiteit (en dus ook zijn subklassen) verder (of anders) te specialiseren, typisch volgens een of ander hiërarchisch systeem, bijvoorbeeld een taxonomie of een thesaurus. Lijst van TypeEntiteit items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeEntiteit"
+      },
+      "minItems": 1
+    },
+    "lidVan": {
+      "type": "array",
+      "description": "Set waartoe de Entiteit behoort. Lijst van Set items.",
+      "items": {
+        "$ref": "#/components/schemas/Set"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "creatie"
+  ]
+}

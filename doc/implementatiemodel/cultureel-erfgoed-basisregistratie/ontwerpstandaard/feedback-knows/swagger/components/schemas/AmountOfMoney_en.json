@@ -1,0 +1,78 @@
+{
+  "title": "AmountOfMoney",
+  "type": "object",
+  "description": "A specific amount of money, expressed in a particular currency.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse AmountOfMoney)",
+      "pattern": "^AmountOfMoney$"
+    },
+    "currency": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Concept"
+        },
+        {
+          "$ref": "#/components/schemas/Greatness"
+        },
+        {
+          "$ref": "#/components/schemas/Unit"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Concept": "#/components/schemas/Concept",
+          "Greatness": "#/components/schemas/Greatness",
+          "Unit": "#/components/schemas/Unit"
+        }
+      }
+    },
+    "value": {
+      "$ref": "#/components/schemas/AmountOfMoney.value"
+    },
+    "description": {
+      "type": "array",
+      "description": "Description of the Dimension. For example, to further describe quantity and unity or if these are not known. Lijst van Description items.",
+      "items": {
+        "$ref": "#/components/schemas/Description"
+      },
+      "minItems": 1
+    },
+    "unit": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Concept"
+        },
+        {
+          "$ref": "#/components/schemas/Greatness"
+        },
+        {
+          "$ref": "#/components/schemas/Unit"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Concept": "#/components/schemas/Concept",
+          "Greatness": "#/components/schemas/Greatness",
+          "Unit": "#/components/schemas/Unit"
+        }
+      }
+    },
+    "type": {
+      "$ref": "#/components/schemas/TypeQuantity"
+    }
+  },
+  "required": [
+    "@type",
+    "currency",
+    "value",
+    "type"
+  ]
+}

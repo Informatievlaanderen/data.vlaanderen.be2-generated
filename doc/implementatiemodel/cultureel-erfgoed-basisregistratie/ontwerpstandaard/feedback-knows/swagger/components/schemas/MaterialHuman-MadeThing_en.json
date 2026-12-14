@@ -1,0 +1,237 @@
+{
+  "title": "MaterialHuman-MadeThing",
+  "type": "object",
+  "description": "Persistent physical items of any size deliberately created by human activity.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse MaterialHuman-MadeThing)",
+      "pattern": "^MaterialHuman-MadeThing$"
+    },
+    "isTransferredUponAcquisition": {
+      "type": "array",
+      "description": "The Activity by which the ownership title of the Material Thing was transferred. . Lijst van Acquisition items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Acquisition"
+          },
+          {
+            "$ref": "#/components/schemas/Purchase"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Acquisition": "#/components/schemas/Acquisition",
+            "Purchase": "#/components/schemas/Purchase"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "isSubjectTo": {
+      "type": "array",
+      "description": "Law to which the Material Thing is subject. Lijst van Law items.",
+      "items": {
+        "$ref": "#/components/schemas/Law"
+      },
+      "minItems": 1
+    },
+    "condition": {
+      "type": "array",
+      "description": "Describes the condition in which the Material Thing is located. Lijst van Condition items.",
+      "items": {
+        "$ref": "#/components/schemas/Condition"
+      },
+      "minItems": 1
+    },
+    "dimension": {
+      "type": "array",
+      "description": "Size of the Material Thing. For example, the dimensions. Lijst van Dimension items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Dimension"
+          },
+          {
+            "$ref": "#/components/schemas/AmountOfMoney"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Dimension": "#/components/schemas/Dimension",
+            "AmountOfMoney": "#/components/schemas/AmountOfMoney"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "about": {
+      "type": "array",
+      "description": "The subject of the Material Thing. Lijst van Entity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EquipmentThing"
+          },
+          {
+            "$ref": "#/components/schemas/ConceptualObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "EquipmentThing": "#/components/schemas/EquipmentThing",
+            "ConceptualObject": "#/components/schemas/ConceptualObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "consistsOf": {
+      "type": "array",
+      "description": "Material Thing that is part of the Material Thing. Note that components of one Equipment Thing may be part of another Equipment Thing. Lijst van EquipmentThing items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MaterialObject"
+          },
+          {
+            "$ref": "#/components/schemas/Man-MadeObject"
+          },
+          {
+            "$ref": "#/components/schemas/MaterialHuman-MadeThing"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MaterialObject": "#/components/schemas/MaterialObject",
+            "Man-MadeObject": "#/components/schemas/Man-MadeObject",
+            "MaterialHuman-MadeThing": "#/components/schemas/MaterialHuman-MadeThing"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "influenceOrDerivative": {
+      "type": "array",
+      "description": "Reference to another Thing on which the MaterieelDing has had an influence or that is derived from the MaterieelDing. Lijst van Thing items.",
+      "items": {
+        "$ref": "#/components/schemas/Thing"
+      },
+      "minItems": 1
+    },
+    "material": {
+      "type": "array",
+      "description": "Describes the Material from which the Material Thing is made. Lijst van TypeMaterial items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeMaterial"
+      },
+      "minItems": 1
+    },
+    "carries": {
+      "type": "array",
+      "description": "Information Object carried by the Material Thing. For example, the text found in the individual copy of a book or the image on an individual CD-ROM. Lijst van InformationObject items.",
+      "items": {
+        "$ref": "#/components/schemas/InformationObject"
+      },
+      "minItems": 1
+    },
+    "owner": {
+      "type": "array",
+      "description": "The Agent who owns the Material Thing. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organization"
+          },
+          {
+            "$ref": "#/components/schemas/Person"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organization": "#/components/schemas/Organization",
+            "Person": "#/components/schemas/Person"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "administrator": {
+      "type": "array",
+      "description": "The Agent who keeps the Material Thing. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organization"
+          },
+          {
+            "$ref": "#/components/schemas/Person"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organization": "#/components/schemas/Organization",
+            "Person": "#/components/schemas/Person"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "description": {
+      "type": "array",
+      "description": "Description of the Entity. Lijst van LanguageString items.",
+      "items": {
+        "$ref": "#/components/schemas/MaterialHuman-MadeThing.description"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "type": "array",
+      "description": "The Activity for which the Entity was classified. Lijst van Classification items.",
+      "items": {
+        "$ref": "#/components/schemas/Classification"
+      },
+      "minItems": 1
+    },
+    "identifier": {
+      "type": "array",
+      "description": "Identifier of the Entity. When implemented in RDF, the URI of the Entity is the identifier. Primarily intended for commonly used identifiers, it does not necessarily have to be a technical ID but can also be, for example, a name. Lijst van Identifier items.",
+      "items": {
+        "$ref": "#/components/schemas/Identifier"
+      },
+      "minItems": 1
+    },
+    "type": {
+      "type": "array",
+      "description": "Type of Entity. Allows an Entity (and thus its subclasses) to be further (or otherwise) specialized, typically according to some hierarchical system, for example a taxonomy or a thesaurus. Lijst van TypeEntity items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeEntity"
+      },
+      "minItems": 1
+    },
+    "memberOf": {
+      "type": "array",
+      "description": "Set to which the Entity belongs. Lijst van Set items.",
+      "items": {
+        "$ref": "#/components/schemas/Set"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "dimension",
+    "material"
+  ]
+}

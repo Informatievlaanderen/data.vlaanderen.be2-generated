@@ -1,0 +1,98 @@
+{
+  "title": "Law",
+  "type": "object",
+  "description": "Includes statutory privileges regarding tangible and intangible things and their derivatives.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Law)",
+      "pattern": "^Law$"
+    },
+    "title": {
+      "type": "array",
+      "description": "Title of the Law. Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Law.title"
+      },
+      "minItems": 1
+    },
+    "identifier": {
+      "type": "array",
+      "description": "Identifier of the Entity. When implemented in RDF, the URI of the Entity is the Identifier. Primarily intended for commonly used identifiers, it does not necessarily have to be a technical ID but can also be, for example, a name. Lijst van Identifier items.",
+      "items": {
+        "$ref": "#/components/schemas/Identifier"
+      },
+      "minItems": 1
+    },
+    "isFromApplyTo": {
+      "type": "array",
+      "description": "Entity to which the Law applies. In this case, concretely a set, Information Object or Man-made Object. For example, the fact that an image (Information Object) is in the public domain, or that immovable heritage (Man-made Object) is protected. Lijst van Entity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EquipmentThing"
+          },
+          {
+            "$ref": "#/components/schemas/ConceptualObject"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "EquipmentThing": "#/components/schemas/EquipmentThing",
+            "ConceptualObject": "#/components/schemas/ConceptualObject"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "validity": {
+      "$ref": "#/components/schemas/Period"
+    },
+    "description": {
+      "type": "array",
+      "description": "Description of the Law. Lijst van Description items.",
+      "items": {
+        "$ref": "#/components/schemas/Description"
+      },
+      "minItems": 1
+    },
+    "type": {
+      "type": "array",
+      "description": "Kind of right. Lijst van TypeRight items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeRight"
+      },
+      "minItems": 1
+    },
+    "isInPossessOf": {
+      "type": "array",
+      "description": "Rights held by an Agent. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Organization"
+          },
+          {
+            "$ref": "#/components/schemas/Person"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Organization": "#/components/schemas/Organization",
+            "Person": "#/components/schemas/Person"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

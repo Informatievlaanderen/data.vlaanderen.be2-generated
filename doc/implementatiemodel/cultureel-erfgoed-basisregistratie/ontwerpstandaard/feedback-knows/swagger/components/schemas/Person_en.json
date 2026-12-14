@@ -1,0 +1,91 @@
+{
+  "title": "Person",
+  "type": "object",
+  "description": "Natural person.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Person)",
+      "pattern": "^Person$"
+    },
+    "surname": {
+      "$ref": "#/components/schemas/Person.surname"
+    },
+    "firstName": {
+      "type": "array",
+      "description": "Name given to a child at birth. Distinguishes the child from other children in the family. Lijst van String items.",
+      "items": {
+        "$ref": "#/components/schemas/Person.firstName"
+      },
+      "minItems": 1
+    },
+    "fullName": {
+      "$ref": "#/components/schemas/Person.fullName"
+    },
+    "contactInfo": {
+      "$ref": "#/components/schemas/ContactInfo"
+    },
+    "hasDeath": {
+      "$ref": "#/components/schemas/Death"
+    },
+    "hasBirth": {
+      "$ref": "#/components/schemas/Birth"
+    },
+    "identifier": {
+      "type": "array",
+      "description": "Identifier of the Entity. When implemented in RDF, the URI of the Entity is the identifier. Primarily intended for commonly used identifiers, it does not necessarily have to be a technical ID but can also be, for example, a name. Lijst van Identifier items.",
+      "items": {
+        "$ref": "#/components/schemas/Identifier"
+      },
+      "minItems": 1
+    },
+    "has": {
+      "type": "array",
+      "description": "Right that an agent owns. For example, for owners or custodians of cultural heritage. Lijst van Law items.",
+      "items": {
+        "$ref": "#/components/schemas/Law"
+      },
+      "minItems": 1
+    },
+    "description": {
+      "type": "array",
+      "description": "Description of the Entity. Lijst van LanguageString items.",
+      "items": {
+        "$ref": "#/components/schemas/Person.description"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "type": "array",
+      "description": "The Activity for which the Entity was classified. Lijst van Classification items.",
+      "items": {
+        "$ref": "#/components/schemas/Classification"
+      },
+      "minItems": 1
+    },
+    "type": {
+      "type": "array",
+      "description": "Type of Entity. Allows an Entity (and thus its subclasses) to be further (or otherwise) specialized, typically according to some hierarchical system, for example a taxonomy or a thesaurus. Lijst van TypeEntity items.",
+      "items": {
+        "$ref": "#/components/schemas/TypeEntity"
+      },
+      "minItems": 1
+    },
+    "memberOf": {
+      "type": "array",
+      "description": "Set to which the Entity belongs. Lijst van Set items.",
+      "items": {
+        "$ref": "#/components/schemas/Set"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "surname"
+  ]
+}
