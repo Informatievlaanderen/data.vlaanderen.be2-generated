@@ -4,13 +4,7 @@
 
 #||# command: oslo-generator-rdf --input /tmp/workspace/report4/doc/vocabularium/transactie/pieter/merged/merged_transactie_nl.jsonld --output /tmp/workspace/target/doc/vocabularium/transactie/pieter/voc/transactie_nl.ttl --contentType text/turtle --silent false --language nl  
 
-Error: No package was defined in the OSLO RDF file.
-
-    at RdfVocabularyGenerationService.run (/usr/local/lib/oslo/packages/oslo-generator-rdf-vocabulary/lib/RdfVocabularyGenerationService.js:37:19)
-
-    at /usr/local/lib/oslo/packages/oslo-core/lib/interfaces/AppRunner.js:37:33
-
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+2026-12-15T10:12:06.393Z error: Unable to find assigned URI for range of property [urn:oslo-toolchain:118da3fc94f8a746b99a91c3d397d44d81de565646ebc0eb61795ef71d3d05f2](all-transactie.jsonld#L3141).
 
 #||# command: node /app/report_lines_links.js -i /tmp/workspace/report4/doc/vocabularium/transactie/pieter/all-transactie.jsonld -o /tmp/reportlines  
 
