@@ -2,6 +2,24 @@
 
 #||# -------------------------------------  
 
+#||#  update the translation file from the memory
+
+#||# 
+
+#||# command: node /app/translation-json-generator.js -i /tmp/workspace/report4/doc/implementatiemodel/cultureel-erfgoed-basisregistratie/ontwerpstandaard/feedback-knows/all-cultureel-erfgoed-basisregistratie.jsonld -t /tmp/workspace/autotranslation/doc/implementatiemodel/cultureel-erfgoed-basisregistratie/ontwerpstandaard/feedback-knows/cultureel-erfgoed-basisregistratie_en.json -m nl -g en-t-nl -o /tmp/workspace/report4/doc/implementatiemodel/cultureel-erfgoed-basisregistratie/ontwerpstandaard/feedback-knows/translation_input/cultureel-erfgoed-basisregistratie_en.json -p '#||# '  
+
+#||# start reading  
+
+#||# done  
+
+#||# start processing  
+
+#||# create new translation file with existing translations included  
+
+#||# Write complete  
+
+#||# the file was saved to: /tmp/workspace/report4/doc/implementatiemodel/cultureel-erfgoed-basisregistratie/ontwerpstandaard/feedback-knows/translation_input/cultureel-erfgoed-basisregistratie_en.json  
+
 #||# 
 
 #||#  autotranslate the translation file for language en
@@ -16,121 +34,7 @@
 
 #||# start translating json  
 
-#||# Number of calls: 119  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-#||# Retry translation  
-
-#||# Retry translation  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-#||# Retry translation  
-
-#||# Retry translation  
-
-#||# Retry translation  
-
-#||# Retry translation  
-
-#||# Retry translation  
-
-#||# Retry translation  
-
-#||# Retry translation  
-
-#||# Retry translation  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-#||# Retry translation  
-
-An error occured while translating text, thrown by Azure Translator  
-
-error The server rejected the request because the client has exceeded request limits.  
-
-#||# Retry translation  
-
-#||# Retry translation  
-
-#||# Retry translation  
-
-#||# Retry translation  
-
-#||# Retry translation  
-
-#||# Retry translation  
-
-#||# Retry translation  
-
-#||# Retry translation  
+#||# Number of calls: 0  
 
 #||# start writing file /tmp/workspace/report4/doc/implementatiemodel/cultureel-erfgoed-basisregistratie/ontwerpstandaard/feedback-knows/autotranslation/cultureel-erfgoed-basisregistratie_en.json  
 
@@ -140,19 +44,11 @@ error The server rejected the request because the client has exceeded request li
 
 #||# 
 
-#||# command: node /app/autotranslateJ2.js -i cultureel-erfgoed-basisregistratie-impl.j2 -o /tmp/workspace/report4/doc/implementatiemodel/cultureel-erfgoed-basisregistratie/ontwerpstandaard/feedback-knows/autotranslation/cultureel-erfgoed-basisregistratie-impl_en.j2 -s *** -m nl -g en -p '#||# '  
+#||# 
 
-start reading file cultureel-erfgoed-basisregistratie-impl.j2
+#||#  autotranslate the J2 templates for language en
 
-#||#  start converting filename in extend blocks
-
-#||# impl
-
-#||#  filename does not contains language reference
-
-start translating blocks
-
-start writing file /tmp/workspace/report4/doc/implementatiemodel/cultureel-erfgoed-basisregistratie/ontwerpstandaard/feedback-knows/autotranslation/cultureel-erfgoed-basisregistratie-impl_en.j2
+#||# 
 
 #||# 
 
@@ -160,59 +56,11 @@ start writing file /tmp/workspace/report4/doc/implementatiemodel/cultureel-erfgo
 
 #||# 
 
-#||# command: node /app/autotranslateJ2.js -i cultureel-erfgoed-event-ap.j2 -o /tmp/workspace/report4/doc/implementatiemodel/cultureel-erfgoed-basisregistratie/ontwerpstandaard/feedback-knows/autotranslation/cultureel-erfgoed-event-ap_en.j2 -s *** -m nl -g en -p '#||# '  
-
-start reading file cultureel-erfgoed-event-ap.j2
-
-#||#  start converting filename in extend blocks
-
-#||# ap2
-
-#||#  filename does not contains language reference
-
-start translating blocks
-
-start writing file /tmp/workspace/report4/doc/implementatiemodel/cultureel-erfgoed-basisregistratie/ontwerpstandaard/feedback-knows/autotranslation/cultureel-erfgoed-event-ap_en.j2
-
 #||# 
 
 #||#  autotranslate the J2 templates for language en
 
 #||# 
-
-#||# command: node /app/autotranslateJ2.js -i cultureel-erfgoed-object-ap.j2 -o /tmp/workspace/report4/doc/implementatiemodel/cultureel-erfgoed-basisregistratie/ontwerpstandaard/feedback-knows/autotranslation/cultureel-erfgoed-object-ap_en.j2 -s *** -m nl -g en -p '#||# '  
-
-start reading file cultureel-erfgoed-object-ap.j2
-
-#||#  start converting filename in extend blocks
-
-#||# ap2
-
-#||#  filename does not contains language reference
-
-start translating blocks
-
-start writing file /tmp/workspace/report4/doc/implementatiemodel/cultureel-erfgoed-basisregistratie/ontwerpstandaard/feedback-knows/autotranslation/cultureel-erfgoed-object-ap_en.j2
-
-#||# 
-
-#||#  autotranslate the J2 templates for language en
-
-#||# 
-
-#||# command: node /app/autotranslateJ2.js -i cultureel-erfgoed-voc.j2 -o /tmp/workspace/report4/doc/implementatiemodel/cultureel-erfgoed-basisregistratie/ontwerpstandaard/feedback-knows/autotranslation/cultureel-erfgoed-voc_en.j2 -s *** -m nl -g en -p '#||# '  
-
-start reading file cultureel-erfgoed-voc.j2
-
-#||#  start converting filename in extend blocks
-
-#||# voc2
-
-#||#  filename does not contains language reference
-
-start translating blocks
-
-start writing file /tmp/workspace/report4/doc/implementatiemodel/cultureel-erfgoed-basisregistratie/ontwerpstandaard/feedback-knows/autotranslation/cultureel-erfgoed-voc_en.j2
 
 #||# command: node /app/report_lines_links.js -i /tmp/workspace/report4/doc/implementatiemodel/cultureel-erfgoed-basisregistratie/ontwerpstandaard/feedback-knows/all-cultureel-erfgoed-basisregistratie.jsonld -o /tmp/reportlines  
 
