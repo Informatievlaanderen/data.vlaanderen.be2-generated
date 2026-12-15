@@ -4,11 +4,11 @@
 
 #||# command: oslo-webuniversum-json-generator --input /tmp/workspace/report4/doc/vocabularium/transactie/pieter/merged/merged_transactie_nl.jsonld --output /tmp/workspace/report4/html/doc/vocabularium/transactie/pieter/html/int_transactie_nl.json --specificationType Vocabulary --language nl --publicationEnvironment https://data.dev-vlaanderen.be  
 
-2026-12-15T07:52:44.075Z info: Unable to find the assigned URI for external class http://xmlns.com/foaf/0.1/name which acts as a parent. Using original URI as fallback.
+2026-12-15T08:04:32.673Z info: Unable to find the assigned URI for external class http://xmlns.com/foaf/0.1/name which acts as a parent. Using original URI as fallback.
 
-2026-12-15T07:52:44.077Z info: Unable to find the assigned URI for external class http://xmlns.com/foaf/0.1/givenName which acts as a parent. Using original URI as fallback.
+2026-12-15T08:04:32.675Z info: Unable to find the assigned URI for external class http://xmlns.com/foaf/0.1/givenName which acts as a parent. Using original URI as fallback.
 
-2026-12-15T07:52:44.079Z info: Unable to find the assigned URI for external class http://xmlns.com/foaf/0.1/name which acts as a parent. Using original URI as fallback.
+2026-12-15T08:04:32.675Z info: Unable to find the assigned URI for external class http://xmlns.com/foaf/0.1/name which acts as a parent. Using original URI as fallback.
 
 Error: Unable to find the assigned URI for range http://www.w3.org/2004/02/skos/core#Concept of attribute [urn:oslo-toolchain:48fd69595541e6947938e337da557594782da17d83ad17d831419c196b9aea7d](all-transactie.jsonld#L3018).
 

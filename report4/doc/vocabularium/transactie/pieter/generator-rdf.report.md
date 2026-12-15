@@ -4,11 +4,11 @@
 
 #||# command: oslo-generator-rdf --input /tmp/workspace/report4/doc/vocabularium/transactie/pieter/merged/merged_transactie_nl.jsonld --output /tmp/workspace/target/doc/vocabularium/transactie/pieter/voc/transactie_nl.ttl --contentType text/turtle --silent false --language nl  
 
-2026-12-15T07:52:43.642Z error: Unable to find assigned URI for range of property [urn:oslo-toolchain:48fd69595541e6947938e337da557594782da17d83ad17d831419c196b9aea7d](all-transactie.jsonld#L3018).
+2026-12-15T08:04:28.128Z error: Unable to find assigned URI for range of property [urn:oslo-toolchain:48fd69595541e6947938e337da557594782da17d83ad17d831419c196b9aea7d](all-transactie.jsonld#L3018).
 
-2026-12-15T07:52:43.644Z error: Unable to find assigned URI for range of property [urn:oslo-toolchain:4478a45dd3d1ffe1ef388769a6093741f31c84e409082a6bf2ba86b643489125](all-transactie.jsonld#L3069).
+2026-12-15T08:04:28.129Z error: Unable to find assigned URI for range of property [urn:oslo-toolchain:4478a45dd3d1ffe1ef388769a6093741f31c84e409082a6bf2ba86b643489125](all-transactie.jsonld#L3069).
 
-2026-12-15T07:52:43.644Z error: Unable to find assigned URI for range of property [urn:oslo-toolchain:118da3fc94f8a746b99a91c3d397d44d81de565646ebc0eb61795ef71d3d05f2](all-transactie.jsonld#L3120).
+2026-12-15T08:04:28.129Z error: Unable to find assigned URI for range of property [urn:oslo-toolchain:118da3fc94f8a746b99a91c3d397d44d81de565646ebc0eb61795ef71d3d05f2](all-transactie.jsonld#L3120).
 
 #||# command: node /app/report_lines_links.js -i /tmp/workspace/report4/doc/vocabularium/transactie/pieter/all-transactie.jsonld -o /tmp/reportlines  
 
