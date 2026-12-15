@@ -551,7 +551,6 @@ error: missing '/tmp/generated/doc/vocabularium/toestemming/ontwerpstandaard/too
 Directory check
 
 index.html check
-error: missing '/tmp/generated/doc/vocabularium/transactie/pieter/index.html'
 
 #||#    + checking /home/circleci/project/config/dev/vastgoed.publication.json
 #||# 

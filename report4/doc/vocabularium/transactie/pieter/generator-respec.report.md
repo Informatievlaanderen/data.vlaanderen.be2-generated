@@ -4,7 +4,5 @@
 
 #||# command: oslo-generator-respec --input /tmp/workspace/report4/doc/vocabularium/transactie/pieter/merged/merged_transactie_nl.jsonld --output /tmp/workspace/target/doc/vocabularium/transactie/pieter/respec-index_nl.html --specificationType Vocabulary --specificationName --silent false --language nl  
 
-2026-12-15T10:21:25.992Z error: Unable to find the assigned URI of range (http://www.w3.org/2004/02/skos/core#Concept) of attribute [urn:oslo-toolchain:118da3fc94f8a746b99a91c3d397d44d81de565646ebc0eb61795ef71d3d05f2](all-transactie.jsonld#L3192).
-
 #||# command: node /app/report_lines_links.js -i /tmp/workspace/report4/doc/vocabularium/transactie/pieter/all-transactie.jsonld -o /tmp/reportlines  
 
