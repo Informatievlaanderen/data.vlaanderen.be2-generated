@@ -152,6 +152,8 @@
 #||#  
 #||#   + adding supporting /home/circleci/project/config/dev/toestemming.publication.json
 #||#  
+#||#   + adding supporting /home/circleci/project/config/dev/transactie.publication.json
+#||#  
 #||#   + adding supporting /home/circleci/project/config/dev/vastgoed.publication.json
 #||#  
 #||#   + adding supporting /home/circleci/project/config/dev/verkeersborden.publication.json
@@ -166,11 +168,11 @@
 #||#  
 #||#   + adding supporting /home/circleci/project/config/dev/voorwaarden-dienstverlening.publication.json
 #||#  
+#||#   + adding supporting /home/circleci/project/config/dev/weg.publication.json
+#||#  
 #||#   + adding supporting /home/circleci/project/config/dev/vrachtwagenparkeren.publication.json
 #||#  
 #||#   + adding supporting /home/circleci/project/config/dev/waterkwaliteit.publication.json
-#||#  
-#||#   + adding supporting /home/circleci/project/config/dev/weg.publication.json
 #||#  
 #||#   + adding supporting /home/circleci/project/config/dev/wegenvignetregistratie-im.publication.json
 #||#  

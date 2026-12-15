@@ -546,6 +546,13 @@ Directory check
 index.html check
 error: missing '/tmp/generated/doc/vocabularium/toestemming/ontwerpstandaard/toolchain4/index.html'
 
+#||#    + checking /home/circleci/project/config/dev/transactie.publication.json
+#||# 
+Directory check
+
+index.html check
+error: missing '/tmp/generated/doc/vocabularium/transactie/pieter/index.html'
+
 #||#    + checking /home/circleci/project/config/dev/vastgoed.publication.json
 #||# 
 Directory check
@@ -590,6 +597,14 @@ Directory check
 
 index.html check
 
+#||#    + checking /home/circleci/project/config/dev/weg.publication.json
+#||# 
+Directory check
+
+index.html check
+error: missing '/tmp/generated/doc/vocabularium/weg/ontwerpstandaard/toolchain4/index.html'
+error: missing '/tmp/generated/doc/applicatieprofiel/wegenregister/ontwerpstandaard/toolchain4/index.html'
+
 #||#    + checking /home/circleci/project/config/dev/vrachtwagenparkeren.publication.json
 #||# 
 Directory check
@@ -602,14 +617,6 @@ Directory check
 
 index.html check
 error: missing '/tmp/generated/doc/applicatieprofiel/waterkwaliteit/ontwerpstandaard/toolchain4/index.html'
-
-#||#    + checking /home/circleci/project/config/dev/weg.publication.json
-#||# 
-Directory check
-
-index.html check
-error: missing '/tmp/generated/doc/vocabularium/weg/ontwerpstandaard/toolchain4/index.html'
-error: missing '/tmp/generated/doc/applicatieprofiel/wegenregister/ontwerpstandaard/toolchain4/index.html'
 
 #||#    + checking /home/circleci/project/config/dev/wegenvignetregistratie-im.publication.json
 #||# 
